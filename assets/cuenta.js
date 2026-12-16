@@ -29,7 +29,7 @@
   if (!SITIO) { console.error('cuenta.js: falta window.KOPI_SITIO'); return; }
 
   const CONFIG = {
-    dominio: 'https://eu-south-2yunp5zgur.auth.eu-south-2.amazoncognito.com',
+    dominio: 'https://login.kopitools.link',   // login unificado de Kopi (login gestionado de Cognito con la marca de Kopi)
     clientId: '4fmvo9933fn16s18d0snjqm22q',   // App Client público kopi-study-client (PKCE, sin secreto)
     api: 'https://api.kopitools.link',
   };
