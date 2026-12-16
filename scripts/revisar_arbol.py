@@ -34,7 +34,11 @@ MESES_VOLATIL = 6
 RAIZ_AUDIO = __import__('pathlib').Path(__file__).resolve().parent.parent
 CAMPOS = {'id', 'nombre', 'nombreEs', 'nombreCorto', 'tipo', 'padre', 'area', 'accesos', 'color', 'frase', 'estado',
           'evaluable', 'prioridad', 'volatil', 'alias', 'relacionados', 'externo', 'revisado', 'audio',
-          'certificaciones'}
+          'certificaciones', 'sitio'}
+# Webs hermanas (mismo origen y mismo formato): un nodo con "sitio" tiene su ficha y sus preguntas allí.
+# En Tech Trainer, el área de IA vive en AI Trainer; en AI Trainer, los temas de Tech Trainer con los que
+# se relaciona son nodos sueltos (sin padre) con "sitio": "tech-trainer".
+SITIOS = {'tech-trainer': RAIZ.parent / 'tech-trainer', 'ai-trainer': RAIZ.parent / 'ai-trainer'}
 
 errores, avisos = [], []
 
@@ -164,6 +168,31 @@ def revisar_glosario(por_id):
                 error(f'glosario: fuente sin https en {cid}')
 
 
+def revisar_sitio(n, por_id, paginas, preguntas_por_tema, hermanas):
+    """Nodo que vive en una web hermana: existe allí, con el mismo estado y, si está publicado, con su ficha.
+    Aquí solo puede tener una página de redirección (data-redirige) y nunca preguntas."""
+    nid, sitio = n['id'], n['sitio']
+    if sitio not in SITIOS or SITIOS[sitio] == RAIZ:
+        error(f'{nid}: sitio no válido {sitio!r}')
+        return
+    if nid in preguntas_por_tema:
+        error(f'{nid}: vive en {sitio}, sus preguntas están allí')
+    if nid in paginas and 'data-redirige' not in (TEMAS / f'{nid}.html').read_text(encoding='utf-8'):
+        error(f'{nid}: vive en {sitio}; temas/{nid}.html solo puede ser una redirección (data-redirige)')
+    destino = SITIOS[sitio]
+    if not (destino / 'data' / 'nodos.json').exists():
+        return  # la otra web no está clonada al lado: no se puede comprobar
+    if sitio not in hermanas:
+        hermanas[sitio] = {x['id']: x for x in json.loads((destino / 'data' / 'nodos.json').read_text(encoding='utf-8'))}
+    alli = hermanas[sitio].get(nid)
+    if not alli or alli.get('sitio'):
+        error(f'{nid}: no existe en {sitio}')
+    elif alli.get('estado') != n.get('estado'):
+        error(f'{nid}: estado {n.get("estado")!r} distinto del de {sitio} ({alli.get("estado")!r}); vuelve a importar')
+    elif alli.get('estado') == 'publicado' and not (destino / 'temas' / f'{nid}.html').exists():
+        error(f'{nid}: publicado pero {sitio} no tiene temas/{nid}.html')
+
+
 def revisar():
     nodos = json.loads(NODOS.read_text(encoding='utf-8'))
     por_id = {}
@@ -194,6 +223,8 @@ def revisar():
                 error(f'{n["id"]}: la raíz no tiene padre')
             continue
         padre = n.get('padre')
+        if n.get('sitio') and padre is None:
+            continue  # nodo suelto de una web hermana (solo para relacionados y accesos)
         if padre not in por_id:
             error(f'{n["id"]}: padre inexistente {padre!r}')
             continue
@@ -232,8 +263,12 @@ def revisar():
     paginas = {f.stem for f in TEMAS.glob('*.html')} if TEMAS.exists() else set()
     hoy = datetime.date.today()
 
+    hermanas = {}
     for n in nodos:
         nid, tipo = n['id'], n.get('tipo')
+        if n.get('sitio') and 'padre' not in n:
+            revisar_sitio(n, por_id, paginas, preguntas_por_tema, hermanas)
+            continue
         nivel_frase = tipo == 'area' or (n.get('padre') in por_id and por_id[n['padre']].get('tipo') == 'area')
 
         if tipo == 'area':
@@ -280,6 +315,8 @@ def revisar():
         for rel in n.get('relacionados', []):
             if rel not in por_id or rel == nid:
                 error(f'{nid}: relacionado no válido {rel!r}')
+            elif por_id[rel].get('sitio') and 'padre' not in por_id[rel]:
+                pass  # nodo suelto de una web hermana: la reciprocidad se comprueba allí
             elif nid not in por_id[rel].get('relacionados', []):
                 error(f'{nid}: relacionado {rel} no es recíproco')
 
@@ -290,6 +327,10 @@ def revisar():
             elif externo.get('sitio') == 'aws-trainer' and externo.get('id') and aws_ids is not None \
                     and externo['id'] not in aws_ids:
                 error(f'{nid}: el servicio {externo["id"]!r} no existe en aws-trainer')
+
+        if n.get('sitio'):
+            revisar_sitio(n, por_id, paginas, preguntas_por_tema, hermanas)
+            continue
 
         if tipo != 'tema':
             # Áreas y bloques también tienen ficha (de presentación) desde el 2026-11-03: pueden
@@ -333,8 +374,9 @@ def revisar():
         if nid in preguntas_por_tema and not n.get('evaluable'):
             error(f'{nid}: tiene preguntas pero evaluable es false')
 
-    # Al revés: cada servicio de aws-trainer tiene que estar en el mapa (docs/PLAN.md 5.6).
-    if aws_ids is not None:
+    # Al revés: cada servicio de aws-trainer tiene que estar en el mapa (docs/PLAN.md 5.6). Solo en la web
+    # que importa la rama de AWS (Tech Trainer); AI Trainer no tiene nodos externos.
+    if aws_ids is not None and any(isinstance(n.get('externo'), dict) for n in nodos):
         enlazados = {n['externo'].get('id') for n in nodos if isinstance(n.get('externo'), dict)}
         faltan = sorted(aws_ids - enlazados)
         if faltan:

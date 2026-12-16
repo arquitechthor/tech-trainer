@@ -75,7 +75,7 @@
         : [datos.porId.get(cont.dataset.quiz)].filter(Boolean);
       const grupos = (await Promise.all(temas.map(async (n) => {
         try {
-          const preguntas = await D.json(`data/preguntas/${encodeURIComponent(n.id)}.json`);
+          const preguntas = await D.json(`${D.prefijoSitio(n)}data/preguntas/${encodeURIComponent(n.id)}.json`);
           return { id: n.id, nombre: D.nombreTexto(n), preguntas, ids: preguntas.map((p) => p.id) };
         } catch {
           return null;

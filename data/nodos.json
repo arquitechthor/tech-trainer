@@ -7075,7 +7075,8 @@
     "frase": "Modelos de lenguaje, agentes, integración en aplicaciones, producción y gobierno de la IA.",
     "estado": "publicado",
     "volatil": true,
-    "revisado": "2026-11-03"
+    "revisado": "2026-11-03",
+    "sitio": "ai-trainer"
   },
   {
     "id": "artificial-intelligence",
@@ -7094,7 +7095,8 @@
       "IA",
       "AI"
     ],
-    "audio": true
+    "audio": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "machine-learning",
@@ -7115,7 +7117,8 @@
     "relacionados": [
       "aws-machine-learning"
     ],
-    "audio": true
+    "audio": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "deep-learning",
@@ -7133,7 +7136,8 @@
     "alias": [
       "DL"
     ],
-    "audio": true
+    "audio": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "generative-ai",
@@ -7150,7 +7154,8 @@
     "revisado": "2026-11-03",
     "alias": [
       "GenAI"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "llms",
@@ -7166,7 +7171,8 @@
     "revisado": "2026-11-13",
     "alias": [
       "LLM"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "tokens-context-window",
@@ -7189,7 +7195,8 @@
       "Token",
       "Ventana de contexto",
       "max_tokens"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "sampling-parameters",
@@ -7216,7 +7223,8 @@
       "Top-p",
       "Top-k",
       "Muestreo"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "inference-vs-training",
@@ -7227,7 +7235,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "hallucinations",
@@ -7251,7 +7260,8 @@
       "Alucinación",
       "Grounding",
       "Anclaje"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "model-selection",
@@ -7273,7 +7283,8 @@
     "revisado": "2026-11-20",
     "alias": [
       "Elegir modelo"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "reasoning-models",
@@ -7291,7 +7302,8 @@
     "relacionados": [
       "sampling-parameters",
       "model-selection"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "prompt-engineering",
@@ -7316,7 +7328,8 @@
       "Chain-of-thought",
       "Cadena de pensamiento",
       "Prompt negativo"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "system-prompt",
@@ -7330,7 +7343,8 @@
     "volatil": true,
     "relacionados": [
       "prompt-engineering"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "few-shot-prompting",
@@ -7341,7 +7355,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "context-engineering",
@@ -7352,7 +7367,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "rag",
@@ -7377,7 +7393,8 @@
     "alias": [
       "Retrieval-Augmented Generation",
       "Knowledge Bases"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "chunking",
@@ -7388,7 +7405,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "semantic-hybrid-search",
@@ -7402,7 +7420,8 @@
     "volatil": true,
     "relacionados": [
       "embeddings"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "reranking",
@@ -7413,7 +7432,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "fine-tuning",
@@ -7438,7 +7458,8 @@
       "LoRA",
       "PEFT",
       "Preentrenamiento continuo"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "model-evaluation-metrics",
@@ -7468,7 +7489,8 @@
       "BERTScore",
       "LLM-as-a-judge",
       "Matriz de confusión"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "ai-agents",
@@ -7482,7 +7504,8 @@
     "evaluable": true,
     "prioridad": 2,
     "volatil": true,
-    "revisado": "2026-11-13"
+    "revisado": "2026-11-13",
+    "sitio": "ai-trainer"
   },
   {
     "id": "tool-calling",
@@ -7506,7 +7529,8 @@
       "Function calling",
       "Llamada a herramientas",
       "@Tool"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "agent-loop",
@@ -7517,7 +7541,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "agent-memory",
@@ -7528,7 +7553,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "multi-agent-orchestration",
@@ -7539,7 +7565,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "human-in-the-loop",
@@ -7550,7 +7577,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "ai-assisted-software-engineering",
@@ -7559,7 +7587,8 @@
     "tipo": "bloque",
     "padre": "ai",
     "area": "ai",
-    "frase": "Programar con asistentes y agentes: especificaciones, contexto, pruebas y revisión."
+    "frase": "Programar con asistentes y agentes: especificaciones, contexto, pruebas y revisión.",
+    "sitio": "ai-trainer"
   },
   {
     "id": "ai-coding-assistants",
@@ -7570,7 +7599,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "agentic-development",
@@ -7581,7 +7611,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "spec-driven-development",
@@ -7592,7 +7623,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "project-context-files",
@@ -7603,7 +7635,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "skills-subagents",
@@ -7614,7 +7647,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "ai-powered-testing",
@@ -7625,7 +7659,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "reviewing-ai-generated-code",
@@ -7636,7 +7671,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "ai-integration",
@@ -7648,7 +7684,8 @@
     "frase": "Llamar a modelos desde una aplicación: APIs, embeddings, vectores, MCP y Java.",
     "estado": "publicado",
     "volatil": true,
-    "revisado": "2026-11-13"
+    "revisado": "2026-11-13",
+    "sitio": "ai-trainer"
   },
   {
     "id": "model-apis",
@@ -7659,7 +7696,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "structured-outputs",
@@ -7684,7 +7722,8 @@
       "Salidas estructuradas",
       "JSON Schema",
       "Modo JSON"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "streaming",
@@ -7695,7 +7734,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "prompt-caching",
@@ -7708,9 +7748,10 @@
     "prioridad": 2,
     "volatil": true,
     "relacionados": [
-      "caching",
-      "tokens-context-window"
-    ]
+      "tokens-context-window",
+      "caching"
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "rate-limits-retries-fallbacks",
@@ -7724,16 +7765,17 @@
     "prioridad": 2,
     "volatil": true,
     "relacionados": [
-      "resilience-patterns",
       "evals",
-      "llm-cost-latency"
+      "llm-cost-latency",
+      "resilience-patterns"
     ],
     "revisado": "2026-11-27",
     "alias": [
       "Error 429",
       "Backoff exponencial",
       "Reintentos"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "embeddings",
@@ -7749,7 +7791,8 @@
       "semantic-hybrid-search",
       "vector-databases",
       "rag"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "vector-databases",
@@ -7763,7 +7806,8 @@
     "volatil": true,
     "relacionados": [
       "embeddings"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "pgvector",
@@ -7777,7 +7821,8 @@
     "volatil": true,
     "relacionados": [
       "postgresql"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "mcp",
@@ -7792,7 +7837,8 @@
     "relacionados": [
       "mcp-java-sdk",
       "tool-calling"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "ai-java-ecosystem",
@@ -7804,7 +7850,8 @@
     "frase": "Bibliotecas para que una aplicación de la JVM hable con modelos y servidores MCP.",
     "estado": "publicado",
     "volatil": true,
-    "revisado": "2026-11-07"
+    "revisado": "2026-11-07",
+    "sitio": "ai-trainer"
   },
   {
     "id": "spring-ai",
@@ -7812,9 +7859,6 @@
     "tipo": "tema",
     "padre": "ai-java-ecosystem",
     "area": "ai",
-    "accesos": [
-      "spring-framework"
-    ],
     "frase": "Modelos de lenguaje en aplicaciones Java con las piezas y convenciones de siempre.",
     "estado": "publicado",
     "evaluable": true,
@@ -7827,7 +7871,11 @@
       "rag",
       "structured-outputs"
     ],
-    "revisado": "2026-11-07"
+    "revisado": "2026-11-07",
+    "accesos": [
+      "spring-framework"
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "langchain4j",
@@ -7851,7 +7899,8 @@
       "AI Services",
       "ChatModel",
       "Quarkus LangChain4j"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "mcp-java-sdk",
@@ -7866,7 +7915,8 @@
     "relacionados": [
       "mcp",
       "spring-ai"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "llmops",
@@ -7875,7 +7925,8 @@
     "tipo": "bloque",
     "padre": "ai",
     "area": "ai",
-    "frase": "Evaluar, trazar y vigilar coste y latencia de las funciones con modelos en vivo."
+    "frase": "Evaluar, trazar y vigilar coste y latencia de las funciones con modelos en vivo.",
+    "sitio": "ai-trainer"
   },
   {
     "id": "evals",
@@ -7899,7 +7950,8 @@
       "Evaluaciones",
       "Golden dataset",
       "LLM como juez"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "llm-tracing",
@@ -7914,7 +7966,8 @@
     "relacionados": [
       "opentelemetry",
       "distributed-tracing"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "llm-cost-latency",
@@ -7929,7 +7982,8 @@
     "relacionados": [
       "model-selection",
       "rate-limits-retries-fallbacks"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "ai-security-governance",
@@ -7938,7 +7992,8 @@
     "tipo": "bloque",
     "padre": "ai",
     "area": "ai",
-    "frase": "Inyección de prompts, fugas de datos, guardarraíles y normativa europea sobre IA."
+    "frase": "Inyección de prompts, fugas de datos, guardarraíles y normativa europea sobre IA.",
+    "sitio": "ai-trainer"
   },
   {
     "id": "prompt-injection",
@@ -7952,7 +8007,8 @@
     "volatil": true,
     "relacionados": [
       "prompt-engineering"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "owasp-llm-top-10",
@@ -7966,7 +8022,8 @@
     "volatil": true,
     "relacionados": [
       "owasp-top-10"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "sensitive-data-leakage",
@@ -7977,7 +8034,8 @@
     "estado": "pendiente",
     "evaluable": true,
     "prioridad": 2,
-    "volatil": true
+    "volatil": true,
+    "sitio": "ai-trainer"
   },
   {
     "id": "least-privilege-agents",
@@ -7991,7 +8049,8 @@
     "volatil": true,
     "relacionados": [
       "authorization"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "guardrails",
@@ -8005,7 +8064,8 @@
     "volatil": true,
     "relacionados": [
       "responsible-ai"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "responsible-ai",
@@ -8032,7 +8092,8 @@
       "Model cards",
       "Fichas de modelo",
       "Sesgo"
-    ]
+    ],
+    "sitio": "ai-trainer"
   },
   {
     "id": "eu-ai-act",
@@ -8049,6 +8110,7 @@
     ],
     "relacionados": [
       "responsible-ai"
-    ]
+    ],
+    "sitio": "ai-trainer"
   }
 ]

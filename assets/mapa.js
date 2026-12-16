@@ -470,6 +470,8 @@
         else if (pa) chips.push(`<span class="badge badge-actualizada">En curso: ${pa.aciertos} de ${pa.total} acertadas</span>`);
       }
       else chips.push(n.estado === 'publicado' ? '<span class="badge badge-publicado">Publicado</span>' : '<span class="badge badge-pendiente">Próximamente</span>');
+      // Temas que viven en una web hermana (el área de IA, en AI Trainer): mismo progreso, ficha allí.
+      if (D.nombreSitio(n)) chips.push(`<a class="badge badge-externo" href="${D.esc(D.urlFicha(n))}">↗ Ficha en ${D.esc(D.nombreSitio(n))}</a>`);
       if (n.audio && n.estado === 'publicado') chips.push(`<a class="badge badge-publicado" href="${D.esc(D.urlFicha(n))}">🎧 Resumen en audio en su ficha</a>`);
       if (!n.evaluable && !n.externo) chips.push('<span class="badge badge-pendiente">Solo autoevaluación</span>');
       if (n.prioridad === 1) chips.push('<span class="badge badge-esencial">Lo esencial</span>');

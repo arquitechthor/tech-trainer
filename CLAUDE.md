@@ -43,6 +43,13 @@ no third-party requests).
   badges, "Superados en AWS Trainer" per branch, and in the radar the `aws` block counts as **one**
   topic of the Cloud area. It never touches "Mi nivel". aws-trainer has a copy of `telarana.js`
   (`AwsTelarana`, in its Mi progreso): fix the drawing in both repos.
+- **AI area lives in AI Trainer** (`../ai-trainer`, since 2026-12-16): every node under `ai` carries
+  `"sitio": "ai-trainer"` and is rebuilt by `python scripts/importar_ai.py` from `../ai-trainer/data/nodos.json`
+  (don't hand-edit them; edit there, then import and run the validator). `SpiderDatos.urlFicha()` sends them to
+  `../ai-trainer/temas/<id>.html` and `quiz.js` loads their questions from there (`D.prefijoSitio`), so the map,
+  the radar and branch evaluations keep working with the same `spider.*` progress. Their old `temas/<id>.html`
+  here are redirect pages (`data-redirige`); the validator accepts only those. The map panel shows "↗ Ficha en
+  AI Trainer". AI Trainer copies most of this repo's ficha code: keep shared fixes in sync.
 - `docs/tecnologias.md`: the original tree, kept as history. `scripts/importar_arbol.py` built
   `nodos.json` from it and refuses to overwrite it without `--forzar` (that would lose manual edits).
 - `assets/datos.js` (`window.SpiderDatos`): shared loader. Resolves every path against the site
@@ -149,7 +156,7 @@ no third-party requests).
 Every page shares the same `<nav>` and footer as `kopi-web`, `aws-trainer` and
 `arquitechthor.github.io` (policy "Mismo menú y pie" in `../kopi-docs/politicas.md`): "Inicio"
 first, "Arquitechthor" last, no call-to-action button, active link via `aria-current`, and the footer
-ends with `.footer-sitios` (Kopi Tools · AWS Trainer · Tech Trainer · Kopi Chess · Prompt Quest · Arquitechthor). Copy the `<nav>` and
+ends with `.footer-sitios` (Kopi Tools · AWS Trainer · Tech Trainer · AI Trainer · English Trainer · Italian Trainer · Kopi Chess · Prompt Quest · Arquitechthor). Copy the `<nav>` and
 `<footer>` from an existing page when creating a new one.
 
 ## Commands
@@ -158,6 +165,7 @@ ends with `.footer-sitios` (Kopi Tools · AWS Trainer · Tech Trainer · Kopi Ch
 python -m http.server 8765        # fetch() of the JSON files fails on file://
 python scripts/versionar.py       # after changing any assets/*.js or styles.css: stamps ?v=<hash> in every page
 python scripts/importar_aws.py    # after aws-trainer publishes a service or changes a category
+python scripts/importar_ai.py     # after ai-trainer adds, renames, publishes or moves a topic
 python scripts/revisar_arbol.py   # validator: run after ANY change to nodos.json, temas/, data/preguntas/ or data/glosario.json
 ```
 

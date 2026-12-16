@@ -151,7 +151,22 @@
   function urlFicha(nodo) {
     if (nodo.externo) return url(nodo.externo.url);
     if (nodo.tipo === 'raiz') return url('index.html');
-    return nodo.estado === 'publicado' ? url(`temas/${nodo.id}.html`) : url(`tema.html?id=${encodeURIComponent(nodo.id)}`);
+    const base = prefijoSitio(nodo);
+    return nodo.estado === 'publicado' ? url(`${base}temas/${nodo.id}.html`) : url(`${base}tema.html?id=${encodeURIComponent(nodo.id)}`);
+  }
+
+  /**
+   * Webs hermanas (mismo origen, mismas claves spider.* y mismo formato de fichas y preguntas): un nodo
+   * con "sitio" vive en otra de ellas. Tech Trainer tiene así el área de IA, que vive en AI Trainer, y
+   * AI Trainer los temas de Tech Trainer con los que se relaciona. Su ficha y sus preguntas se piden allí.
+   */
+  const SITIOS = { 'tech-trainer': '../tech-trainer/', 'ai-trainer': '../ai-trainer/' };
+  const NOMBRES_SITIO = { 'tech-trainer': 'Tech Trainer', 'ai-trainer': 'AI Trainer' };
+  function prefijoSitio(nodo) {
+    return (nodo && nodo.sitio && SITIOS[nodo.sitio]) || '';
+  }
+  function nombreSitio(nodo) {
+    return (nodo && nodo.sitio && NOMBRES_SITIO[nodo.sitio]) || '';
   }
 
   /**
@@ -268,7 +283,7 @@
 
   window.SpiderDatos = {
     url, json, cargar, temasDe, esc, nombreHtml, nombreTexto, iconoArea, leer, guardar, formatoFecha,
-    leerProgreso, guardarProgreso, leerProgresoAws, progresoAws, urlFicha, cargarGlosario, tieneFicha, lecturaDe, marcarLeida, hoy,
+    leerProgreso, guardarProgreso, leerProgresoAws, progresoAws, urlFicha, prefijoSitio, nombreSitio, cargarGlosario, tieneFicha, lecturaDe, marcarLeida, hoy,
     leerCola, ordenCola, posicionEnCola, ponerEnCola,
     claves: CLAVES,
   };

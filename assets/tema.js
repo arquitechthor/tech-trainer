@@ -93,10 +93,11 @@
       const marca = acceso ? ' ↗' : '';
       const nube = h.externo ? '☁ ' : '';
       const pendiente = !h.externo && h.estado !== 'publicado';
+      const fuera = D.nombreSitio(h) ? `<p class="caja-frase text-faint">↗ Ficha en ${D.esc(D.nombreSitio(h))}</p>` : '';
       return `<section class="caja${acceso ? ' acceso' : ''}" role="listitem" style="--c:${D.esc((A.area(datos, h) || {}).color || 'var(--cyan)')}">
         <div class="caja-cab"><h3 class="caja-titulo"><a class="caja-enlace" href="${D.esc(D.urlFicha(h))}">${D.esc(nube)}${D.nombreHtml(h).replace(/^([^<]*)/, `$1${marca}`)}</a>${marcaLeida(h)}</h3></div>
         ${h.frase ? `<p class="caja-frase">${D.esc(h.frase)}</p>` : ''}
-        ${pendiente ? '<p class="caja-frase text-faint">Ficha próximamente</p>' : ''}
+        ${pendiente ? '<p class="caja-frase text-faint">Ficha próximamente</p>' : ''}${fuera}
       </section>`;
     }).join('')}</div>`;
   } else if (contiene) {
@@ -107,7 +108,7 @@
   const relacionados = (n.relacionados || []).map((r) => datos.porId.get(r)).filter(Boolean);
   if (rel && relacionados.length) {
     rel.innerHTML = `<ul class="ficha-relacionados">${relacionados.map((r) =>
-      `<li><a class="chip" href="${D.esc(D.urlFicha(r))}">${D.esc(D.nombreTexto(r))}${marcaLeida(r)}</a></li>`).join('')}</ul>`;
+      `<li><a class="chip" href="${D.esc(D.urlFicha(r))}"${D.nombreSitio(r) ? ` title="Ficha en ${D.esc(D.nombreSitio(r))}"` : ''}>${D.esc(D.nombreTexto(r))}${D.nombreSitio(r) ? ' ↗' : ''}${marcaLeida(r)}</a></li>`).join('')}</ul>`;
   } else if (rel) {
     rel.closest('[data-seccion-relacionados]')?.remove();
   }

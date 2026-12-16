@@ -396,6 +396,8 @@ Los nombres de los niveles 1 y 2 reciben traducción (`nombreEs`) y se muestran 
 
 ### 4.2.1 Cambios al árbol (registro)
 
+- **2026-12-16:** el área `ai` (62 nodos) pasa a vivir en AI Trainer (`../ai-trainer`); aquí se importa con `scripts/importar_ai.py` y cada nodo lleva `"sitio": "ai-trainer"`. Los cambios a la IA se documentan ahora en `../ai-trainer/CLAUDE.md`.
+
 Cambios hechos sobre `docs/tecnologias.md` antes de la importación. Tras la Fase 1 los cambios se
 hacen en `data/nodos.json` y se anotan aquí igualmente.
 
@@ -1180,6 +1182,7 @@ aunque casi todo esté en "Próximamente", porque la autoevaluación ya funciona
 
 | Fecha | Qué se hizo |
 |---|---|
+| 2026-12-16 | **El área de IA se muda a AI Trainer** (petición del usuario): repo nuevo `ai-trainer` con los 62 nodos de `ai`, sus 25 fichas, 223 preguntas, 2 imágenes y la parte de IA del glosario, portada en tarjetas al estilo de AWS Trainer y certificaciones AIF-C01, CCAO-F, CCDV-F y CCAR-F. Aquí el área se queda en el mapa con `"sitio": "ai-trainer"` (`scripts/importar_ai.py`), `datos.js` (`prefijoSitio`/`nombreSitio`), `quiz.js` y `tema.js` resuelven fichas y preguntas allí, las fichas de IA son redirecciones (`data-redirige`) y el validador entiende los nodos con `sitio`. Mismo progreso (`spider.*`) y misma cuenta Kopi. Pie con AI Trainer, English Trainer e Italian Trainer. |
 | 2026-12-03 | **Desambiguación de «bean»** (petición del usuario: «¿Bean es de Java o de Spring?»): fichas `javabeans`, `cdi`, `ejb` y `jmx` (30 preguntas) y 2 preguntas más en `spring-core`; tabla de los seis significados en Spring Core, concepto `bean` en el glosario, secciones sobre beans en Quarkus, `Introspector` en Reflexión. Contrastado con la especificación CDI 4.1 y la página de CDI 5.0, las guías de CDI de Quarkus, Weld, Jakarta EE 11 y 12, Enterprise Beans 4.0, la API de `java.beans` y `java.management` y la documentación de JMX de Spring Boot. Tablas en `.table-wrap`; 375 px sin scroll horizontal. |
 | 2026-12-03 | **Fichas de classpath, reflexión y Spring Core** (petición del usuario, para entender cómo arranca Spring Boot): `temas/classpath.html`, `temas/reflection.html` y `temas/spring-core.html`, 27 preguntas (la opción más larga es la correcta en 4, 4 y 2 de 9), contrastadas con el manual de `java` y la API de `ClassLoader` del JDK 25, los tutoriales de Oracle, JEP 403 y la documentación de Spring Framework 7 y Spring Boot 4. Chrome sin ventana: cabecera, cuestionario y 375 px sin scroll horizontal. |
 | 2026-11-30 | **Deep Learning con resumen en audio** (petición del usuario): recurso de Kopi `4871666d-…` (comprobado: `AUDIO`, «Deep Learning»), `"audio": true` en `nodos.json`, bloque antes de «Qué es» y `audio-kopi.js` en `temas/deep-learning.html`. |

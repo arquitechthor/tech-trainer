@@ -1,128 +1,15 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-redirige="ai-trainer">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ingeniería de IA — Tech Trainer</title>
-<meta name="description" content="Qué es la ingeniería de IA, por qué la necesita hoy un ingeniero de software y por dónde empezar a estudiarla.">
-<link rel="canonical" href="https://arquitechthor.github.io/tech-trainer/temas/ai.html">
-<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../styles.css?v=a8202567">
+<title>Ingeniería de IA — ahora en AI Trainer</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://arquitechthor.github.io/ai-trainer/temas/ai.html">
+<meta http-equiv="refresh" content="0; url=../../ai-trainer/temas/ai.html">
+<script>location.replace('../../ai-trainer/temas/ai.html' + location.search + location.hash);</script>
 </head>
 <body>
-<a class="saltar" href="#contenido">Saltar al contenido</a>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="nav-brand" href="../index.html">
-      <img class="nav-logo" src="../assets/logo.svg" alt="" width="32" height="32">
-      Tech Trainer
-    </a>
-    <div class="nav-links">
-      <a href="../index.html">Inicio</a>
-      <a href="../index.html#mapa">Telaraña</a>
-      <a href="../glosario.html">Glosario</a>
-      <a href="../cola.html">Cola</a>
-      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
-    </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
-  </div>
-</nav>
-
-<main id="contenido" tabindex="-1" data-ficha="ai">
-<section class="page-section" style="padding-top:32px">
-  <div class="container">
-    <header class="ficha-cab" id="ficha-cab"></header>
-
-    <article class="doc">
-      <h2 id="que-es">Qué es</h2>
-      <p>La <strong>ingeniería de IA</strong> es el oficio de construir software que funciona con modelos de IA dentro: elegir el
-        modelo, darle el contexto adecuado, conectarlo con datos y herramientas, medir si responde bien, llevarlo a producción
-        y mantenerlo seguro. No es entrenar modelos desde cero (eso es investigación o ciencia de datos), sino
-        <strong>integrarlos</strong> en aplicaciones reales con las mismas exigencias que cualquier otro sistema: pruebas,
-        observabilidad, costes y seguridad.</p>
-      <p>El área agrupa cinco partes: los fundamentos (qué son la IA, el ML, el deep learning, la IA generativa, los LLM y los
-        agentes), la ingeniería de software asistida por IA (programar con asistentes y agentes), la integración en
-        aplicaciones (API de modelos, embeddings, bases vectoriales, MCP), la IA en producción (evaluaciones, trazas, coste y
-        latencia) y la seguridad y el gobierno (inyección de prompts, fugas de datos, regulación).</p>
-
-      <h2 id="por-que">Por qué importa</h2>
-      <p>Desde que los LLM se ofrecen como API, añadir capacidades de lenguaje a una aplicación (resumir, clasificar, extraer
-        datos, responder preguntas sobre documentos, automatizar tareas) ya no exige un equipo de investigación: es trabajo de
-        ingeniería de software. Por eso las ofertas de empleo de backend piden cada vez más experiencia integrando modelos, y
-        por eso el propio trabajo de programar está cambiando con los asistentes y agentes de código.</p>
-      <p>A la vez, es la parte del mapa que <strong>más rápido cambia</strong>: modelos, precios y herramientas se renuevan
-        cada pocos meses. Por eso sus fichas se marcan como volátiles y se revisan cada seis meses. Lo que dura son los
-        conceptos: qué es un modelo, cómo se le da contexto, cómo se evalúa y cómo se protege.</p>
-
-      <h2 id="por-donde-empezar">Por dónde empezar</h2>
-      <ol>
-        <li><a href="artificial-intelligence.html">Inteligencia artificial</a>: el vocabulario y cómo encajan IA, ML, deep learning e IA generativa.</li>
-        <li><a href="machine-learning.html">Machine Learning</a> y <a href="deep-learning.html">Deep Learning</a>: qué es entrenar un <a class="concepto" data-concepto="modelo">modelo</a> y por qué las redes neuronales lo cambiaron todo.</li>
-        <li><a href="generative-ai.html">IA generativa</a> y <a href="llms.html">LLMs</a>: cómo funcionan los modelos que generan texto y cuáles son sus límites.</li>
-        <li><a href="prompt-engineering.html">Prompt Engineering</a> y <a href="rag.html">RAG</a>: cómo darles instrucciones y conocimiento propio.</li>
-        <li><a href="ai-agents.html">Agentes de IA</a>: modelos que usan <a class="concepto" data-concepto="herramienta">herramientas</a> en bucle para cumplir un objetivo.</li>
-        <li>Después, la integración en aplicaciones, la puesta en producción y la seguridad.</li>
-      </ol>
-
-      <section data-seccion-contiene>
-        <h2 id="contiene">Qué contiene</h2>
-        <div id="ficha-contiene"></div>
-      </section>
-
-      <h2 id="fuentes">Fuentes</h2>
-      <ul>
-        <li><a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noopener">What is artificial intelligence (AI)?</a> (IBM, consultada el 03/11/2026).</li>
-        <li><a href="https://www.ibm.com/think/topics/generative-ai" target="_blank" rel="noopener">What is generative AI?</a> (IBM, consultada el 03/11/2026).</li>
-        <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a> (Anthropic, consultada el 03/11/2026).</li>
-      </ul>
-    </article>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <img class="nav-logo" src="../assets/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px;">
-        © 2026 Héctor Guzmán · Proyecto personal
-      </div>
-      <div class="footer-links">
-        <a href="../aviso-legal.html">Aviso legal</a>
-        <a href="https://github.com/arquitechthor/tech-trainer">Código fuente</a>
-      </div>
-    </div>
-    <p class="footer-legal">
-      Sitio personal, educativo y sin fines comerciales: sin publicidad, sin cookies y sin
-      seguimiento. No está afiliado, patrocinado ni respaldado por los titulares de las tecnologías,
-      productos o certificaciones que trata, no es material oficial de ninguno de ellos y no
-      contiene preguntas reales de examen. Los nombres de tecnologías y productos son marcas de sus
-      respectivos titulares. Contenido original bajo
-      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license">CC BY-SA 4.0</a>
-      · <a href="../aviso-legal.html">Aviso legal y privacidad</a>.
-    </p>
-    <nav class="footer-sitios" aria-label="Webs de Héctor Guzmán">
-      <a href="https://kopitools.link">Kopi Tools</a>
-      <a href="https://arquitechthor.github.io/aws-trainer/">AWS Trainer</a>
-      <a href="https://arquitechthor.github.io/tech-trainer/" aria-current="true">Tech Trainer</a>
-      <a href="https://arquitechthor.github.io/#kopi-chess">Kopi Chess</a>
-      <a href="https://arquitechthor.github.io/#prompt-quest">Prompt Quest</a>
-      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
-    </nav>
-  </div>
-</footer>
-
-<script src="../assets/nav.js?v=34297645" defer></script>
-<script src="../assets/datos.js?v=8e5b79d7" defer></script>
-<script src="../assets/cuenta.js?v=d2019a11" defer></script>
-<script src="../assets/arbol.js?v=068f8919" defer></script>
-<script src="../assets/siglas.js?v=334348b2" defer></script>
-<script src="../assets/preguntas.js?v=e8eed833" defer></script>
-<script src="../assets/quiz.js?v=3eaab1de" defer></script>
-<script src="../assets/lectura.js?v=92e5613b" defer></script>
-<script src="../assets/tema.js?v=f7bc3a92" defer></script>
+<p>Esta ficha se ha mudado a <a href="../../ai-trainer/temas/ai.html">AI Trainer: Ingeniería de IA</a>.</p>
 </body>
 </html>
