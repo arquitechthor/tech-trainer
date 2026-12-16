@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository context
 
-`arquitechthor-spider` is one of the independent git repos in the `kopi/` workspace (see
-`../CLAUDE.md`). Its public name is **Tech Spider**: a static study site that shows the
+`tech-trainer` is one of the independent git repos in the `kopi/` workspace (see
+`../CLAUDE.md`). Its public name is **Tech Trainer**: a static study site that shows the
 technologies of a software engineer as an interactive "spider web" map, with notes and quizzes per
 topic and, later, topic certifications (Java OCP, Spring, Scrum…). Its only (optional) runtime dependency on the
 shared Kopi AWS backend is saving study progress in the user's Kopi account (`assets/cuenta.js`);
 without an account the site works fully offline from `localStorage`. It is published with **GitHub Pages** from `main` / root at
-`https://arquitechthor.github.io/arquitechthor-spider/`; every push to `main` redeploys it (no
+`https://arquitechthor.github.io/tech-trainer/`; every push to `main` redeploys it (no
 workflow file; `.nojekyll` makes Pages serve files as-is). Work directly on `main`, no PRs
 (policy "Desarrollo directo a main" in `../kopi-docs/politicas.md`).
 
@@ -21,7 +21,7 @@ the end of every work session. Any change to the tree is also logged in its sect
 
 ## Stack and layout
 
-Plain HTML/CSS/JS, **no framework, no build, no package.json** (same approach as `aws-cert-study`,
+Plain HTML/CSS/JS, **no framework, no build, no package.json** (same approach as `aws-trainer`,
 whose `styles.css`, `nav.js` and page skeleton were copied; the repos stay independent, so copy,
 don't link). Third-party libraries, if ever needed, go as local copies in `assets/vendor/` (no CDN,
 no third-party requests).
@@ -33,28 +33,28 @@ no third-party requests).
   presentation page (what it is, its acronyms, why it matters, where to start) and is evaluated as
   a branch. A block becomes a topic when it has knowledge its children don't cover; avoid burying
   topics deep in the tree (siblings + the parent's ficha explains the hierarchy). Each topic exists **once**;
-  appearances elsewhere are `accesos`. AWS topics are `externo` links to `aws-cert-study` and are
+  appearances elsewhere are `accesos`. AWS topics are `externo` links to `aws-trainer` and are
   never evaluated here. Optional fields are omitted when empty.
 - **AWS branch is generated** (`docs/PLAN.md` 5.6): `python scripts/importar_aws.py` rebuilds `aws`
-  from `../aws-cert-study/data/servicios.json` + `categorias.json` (all 177 services, 19 categories),
+  from `../aws-trainer/data/servicios.json` + `categorias.json` (all 177 services, 19 categories),
   keeping ids and manual fields (name, alias, accesos, relacionados, prioridad). Don't hand-edit nodes
   under `aws`; the validator fails if a service is missing. `SpiderDatos.progresoAws()` reads
-  aws-cert-study's `apuntes-aws.progreso` (same origin) **read-only**: ✓ on passed services, panel
-  badges, "Superados en Apuntes AWS" per branch, and in the radar the `aws` block counts as **one**
-  topic of the Cloud area. It never touches "Mi nivel". aws-cert-study has a copy of `telarana.js`
+  aws-trainer's `apuntes-aws.progreso` (same origin) **read-only**: ✓ on passed services, panel
+  badges, "Superados en AWS Trainer" per branch, and in the radar the `aws` block counts as **one**
+  topic of the Cloud area. It never touches "Mi nivel". aws-trainer has a copy of `telarana.js`
   (`AwsTelarana`, in its Mi progreso): fix the drawing in both repos.
 - `docs/tecnologias.md`: the original tree, kept as history. `scripts/importar_arbol.py` built
   `nodos.json` from it and refuses to overwrite it without `--forzar` (that would lose manual edits).
 - `assets/datos.js` (`window.SpiderDatos`): shared loader. Resolves every path against the site
   root derived from its own `<script src>`, so pages work at any depth and under the
-  `/arquitechthor-spider/` subpath. **Always use relative paths**, never `/data/...`. It also builds
+  `/tech-trainer/` subpath. **Always use relative paths**, never `/data/...`. It also builds
   `hijos` (own children first, then accesos), `temasDe()` and wraps `localStorage` (keys `spider.*`,
   every access in try/catch: the site must work with storage blocked).
 - `assets/iconos/areas/<id>.svg`: our own stroke icons (`currentColor`), painted with the area color
   as a CSS mask (`SpiderDatos.iconoArea`). **No third-party logos** (Java, Spring, Docker… are
   trademarks).
 - `assets/logo.svg` (+ `favicon-32.png`, `apple-touch-icon.png` rendered from it with headless
-  Chrome): site logo, excluded from the CC BY-SA license like in aws-cert-study.
+  Chrome): site logo, excluded from the CC BY-SA license like in aws-trainer.
 - `index.html`: the home page is the map. `assets/mapa.js` is the controller (state in the URL as
   `?n=<focused node>&s=<selected node>` with history, plus the view `q`, `color=nivel`, `estado`,
   `esencial=1` kept with `replaceState`; breadcrumbs, detail panel, self-assessment in
@@ -92,7 +92,7 @@ no third-party requests).
   "Qué contiene" (children as Cajas-style boxes) and "Relacionados"; never write those by hand.
   `SpiderDatos.urlFicha(nodo)` gives the right link for any node.
 - Evaluation: `data/preguntas/<tema>.json` (format in `docs/PLAN.md` 4.3), `assets/preguntas.js`
-  (`SpiderPreguntas`, copied from aws-cert-study) and `assets/quiz.js`: `<div class="quiz"
+  (`SpiderPreguntas`, copied from aws-trainer) and `assets/quiz.js`: `<div class="quiz"
   data-quiz="<id>">` at the end of a topic, or `data-rama="<id>"` in `evaluacion.html?id=` (all
   published evaluable topics of the branch, grouped). Progress per topic in `spider.progreso`.
 - `data/glosario.json`: **acronyms** (`en`, `es`, optional `enlace` to a node or concept) and
@@ -105,10 +105,10 @@ no third-party requests).
   the evaluation, "Qué contiene", "Relacionados", "Fuentes" and `[data-sin-lectura]`. Acronyms are
   spelled out unless their glossary entry has `leer` (how to pronounce it: `"RAG": { "leer": "rag" }`).
   Speed and voice in `spider.lectura`. New fichas must load it before `tema.js` (see the template).
-- **Audio summaries from Kopi** (same as aws-cert-study): a topic with `"audio": true` in `nodos.json` shows,
+- **Audio summaries from Kopi** (same as aws-trainer): a topic with `"audio": true` in `nodos.json` shows,
   right before "Qué es", `<figure class="audio-recurso" data-kopi="<Kopi resource id>">` (copy it from
   `temas/hexagonal-architecture.html`) and loads `assets/audio-kopi.js` after `lectura.js`. The script is a copy
-  of aws-cert-study's (keep both identical except the header comment): on "▶ Escuchar" it fetches the
+  of aws-trainer's (keep both identical except the header comment): on "▶ Escuchar" it fetches the
   public `GET https://api.kopitools.link/public/knowledge/resources/{id}` and plays its `fileUrl` (presigned S3,
   1 h, renewed on error). Audios never go in the repo. Before adding one, check the resource with `curl` on that
   URL (`tipo` must be `AUDIO` and `title`/`originalName` must match the topic). The map panel shows a 🎧 badge
@@ -130,7 +130,7 @@ no third-party requests).
 - Study queue: `spider.cola` (`{ id: "<ISO date-time added>" }`, an object so the first account sync can merge it),
   helpers `SpiderDatos.leerCola/ordenCola/posicionEnCola/ponerEnCola`. `tema.js` adds "＋ Añadir a la cola" (shows the
   position once queued; clicking again removes it) on written fichas; `cola.html` + `assets/cola.js` ("Cola" in the nav,
-  noindex) lists them oldest first with date added, read state and "Quitar". aws-cert-study has the same feature.
+  noindex) lists them oldest first with date added, read state and "Quitar". aws-trainer has the same feature.
 - `assets/cuenta.js` (`SpiderCuenta`) + `cuenta.html` (+ `assets/pagina-cuenta.js`): optional **Kopi
   account** (`docs/PLAN.md` 4.5.1). Login with Cognito's managed login page, Authorization Code + PKCE,
   no library; `cuenta.html` is the redirect URI. Backend in `../../kopi/kopi-media-admin`
@@ -140,16 +140,16 @@ no third-party requests).
   `simulacros`, `cola` (never device prefs); per-key change time in `spider.sincronizacion`, newest wins per
   key, union on the first sync. `datos.js` `guardar()` fires `spider:guardado`; applied remote changes
   fire `spider:sincronizado` (the map repaints). Session in `kopi.estudio.sesion` (shared with the
-  other study sites on purpose). Every page that loads `datos.js` must load `cuenta.js` right after it (also `aviso-legal.html`): `cuenta.js` adds the nav link to `cuenta.html` right before "Arquitechthor" ("Guardar progreso" signed out, "Mi cuenta" signed in; `aria-current="page"` on `cuenta.html`). If the nav has a submenu marked `data-cuenta-destino` (aws-cert-study's "Mi estudio"), the link goes at the end of it instead.
-  While `CONFIG.dominio`/`clientId` are empty the account is not offered. `aws-cert-study` has a copy
+  other study sites on purpose). Every page that loads `datos.js` must load `cuenta.js` right after it (also `aviso-legal.html`): `cuenta.js` adds the nav link to `cuenta.html` right before "Arquitechthor" ("Guardar progreso" signed out, "Mi cuenta" signed in; `aria-current="page"` on `cuenta.html`). If the nav has a submenu marked `data-cuenta-destino` (aws-trainer's "Mi estudio"), the link goes at the end of it instead.
+  While `CONFIG.dominio`/`clientId` are empty the account is not offered. `aws-trainer` has a copy
   of `cuenta.js` where only the `SITIO` block differs: change both when touching the shared part.
 - `aviso-legal.html`: legal notice, trademarks, license and privacy. Keep it consistent with any
   new feature (anything stored in `localStorage` must be covered by its privacy section).
 
-Every page shares the same `<nav>` and footer as `kopi-web`, `aws-cert-study` and
+Every page shares the same `<nav>` and footer as `kopi-web`, `aws-trainer` and
 `arquitechthor.github.io` (policy "Mismo menú y pie" in `../kopi-docs/politicas.md`): "Inicio"
 first, "Arquitechthor" last, no call-to-action button, active link via `aria-current`, and the footer
-ends with `.footer-sitios` (Kopi Tools · Apuntes AWS · Tech Spider · Kopi Chess · Prompt Quest · Arquitechthor). Copy the `<nav>` and
+ends with `.footer-sitios` (Kopi Tools · AWS Trainer · Tech Trainer · Kopi Chess · Prompt Quest · Arquitechthor). Copy the `<nav>` and
 `<footer>` from an existing page when creating a new one.
 
 ## Commands
@@ -157,7 +157,7 @@ ends with `.footer-sitios` (Kopi Tools · Apuntes AWS · Tech Spider · Kopi Che
 ```bash
 python -m http.server 8765        # fetch() of the JSON files fails on file://
 python scripts/versionar.py       # after changing any assets/*.js or styles.css: stamps ?v=<hash> in every page
-python scripts/importar_aws.py    # after aws-cert-study publishes a service or changes a category
+python scripts/importar_aws.py    # after aws-trainer publishes a service or changes a category
 python scripts/revisar_arbol.py   # validator: run after ANY change to nodos.json, temas/, data/preguntas/ or data/glosario.json
 ```
 

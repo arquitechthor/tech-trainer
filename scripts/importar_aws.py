@@ -1,12 +1,12 @@
-"""Regenera la rama "Amazon Web Services" de data/nodos.json desde aws-cert-study (docs/PLAN.md 5.6).
+"""Regenera la rama "Amazon Web Services" de data/nodos.json desde aws-trainer (docs/PLAN.md 5.6).
 
 Uso:
     python scripts/importar_aws.py            # escribe data/nodos.json
     python scripts/importar_aws.py --comprobar  # solo dice si está al día (código 1 si no)
 
-aws-cert-study es la única fuente de los servicios de AWS: aquí cada servicio es un nodo `externo`
+aws-trainer es la única fuente de los servicios de AWS: aquí cada servicio es un nodo `externo`
 (sin guía ni preguntas propias) bajo el bloque `aws`, agrupado en las mismas categorías que usa
-aquella web (data/categorias.json). Se ejecuta otra vez cuando aws-cert-study publica un servicio
+aquella web (data/categorias.json). Se ejecuta otra vez cuando aws-trainer publica un servicio
 nuevo o cambia una categoría; el validador (revisar_arbol.py) avisa si falta alguno.
 
 Qué conserva de los nodos que ya existen (para no perder ediciones a mano): nombre, alias,
@@ -22,13 +22,13 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 NODOS = RAIZ / 'data' / 'nodos.json'
-AWS = RAIZ.parent / 'aws-cert-study' / 'data'
+AWS = RAIZ.parent / 'aws-trainer' / 'data'
 
 BLOQUE_AWS = 'aws'
 AREA = 'cloud'
-URL_SITIO = '../aws-cert-study/'
+URL_SITIO = '../aws-trainer/'
 
-# Categoría de aws-cert-study -> id del bloque que ya existía (los ids publicados no se renombran).
+# Categoría de aws-trainer -> id del bloque que ya existía (los ids publicados no se renombran).
 BLOQUES_EXISTENTES = {
     'computacion': 'aws-compute',
     'almacenamiento': 'aws-storage',
@@ -45,7 +45,7 @@ IDS_BLOQUE = {
     'frontend-web-movil': 'aws-frontend-web-mobile',
 }
 
-# Nombre en español del bloque cuando el de aws-cert-study (el de la consola de AWS) se queda sin traducir.
+# Nombre en español del bloque cuando el de aws-trainer (el de la consola de AWS) se queda sin traducir.
 # Aquí se traduce como el resto de bloques (docs/PLAN.md, "Idioma") y para que no parezca otra cosa que el
 # tema `machine-learning` ("Aprendizaje automático"), con el que está enlazado en `relacionados`.
 NOMBRE_ES_BLOQUE = {
@@ -129,7 +129,7 @@ def generar(nodos, servicios, categorias):
             sid = s['id']
             previo = por_id.get(sid)
             if previo and not previo.get('externo'):
-                sys.exit(f'ERROR: el id {sid!r} ya es un nodo propio de Tech Spider; resuélvelo a mano')
+                sys.exit(f'ERROR: el id {sid!r} ya es un nodo propio de Tech Trainer; resuélvelo a mano')
             corto = nombre_corto(s['nombre'])
             n = {
                 'id': sid,
@@ -140,7 +140,7 @@ def generar(nodos, servicios, categorias):
                 'estado': 'pendiente',
                 'evaluable': False,
                 'prioridad': previo['prioridad'] if previo else PRIORIDAD_NUEVOS,
-                'externo': {'sitio': 'aws-cert-study', 'id': sid, 'url': url_servicio(s)},
+                'externo': {'sitio': 'aws-trainer', 'id': sid, 'url': url_servicio(s)},
             }
             if s.get('audio'):
                 n['externo']['audio'] = True  # su guía tiene resumen en audio (🎧 en el panel)
@@ -169,11 +169,11 @@ def generar(nodos, servicios, categorias):
     for i in sobran:
         n = por_id[i]
         if n.get('externo') and n['externo'].get('id') not in ids_aws:
-            print(f'AVISO: {i} ya no existe en aws-cert-study y se quita del mapa')
+            print(f'AVISO: {i} ya no existe en aws-trainer y se quita del mapa')
         elif n.get('tipo') == 'bloque':
             print(f'AVISO: el bloque {i} ya no corresponde a ninguna categoría y se quita')
         else:
-            sys.exit(f'ERROR: {i} está en la rama AWS pero no es un servicio de aws-cert-study; muévelo a mano')
+            sys.exit(f'ERROR: {i} está en la rama AWS pero no es un servicio de aws-trainer; muévelo a mano')
 
     # Reconstruir la lista: la rama AWS va justo detrás del bloque `aws`, y lo de fuera, en su sitio.
     reemplazo = {n['id']: n for n in fuera}

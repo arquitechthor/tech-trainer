@@ -26,7 +26,7 @@
   const COLOR_NIVEL = ['#f87171', '#fb923c', '#facc15', '#a3e635', '#4ade80'];
   const SIN_MARCAR = '#6b7490';
   const ESTADOS = {
-    publicado: 'con guía publicada', pendiente: 'próximamente', aws: 'con guía en Apuntes AWS',
+    publicado: 'con guía publicada', pendiente: 'próximamente', aws: 'con guía en AWS Trainer',
     audio: 'con resumen en audio',
     leida: 'con ficha leída', sinleer: 'con ficha sin leer', actualizada: 'actualizados desde que los leíste',
   };
@@ -192,7 +192,7 @@
     pintarMigas();
     pintarPanel();
     const actual = datos.porId.get(estado.s || estado.n);
-    document.title = actual.tipo === 'raiz' ? 'Tech Spider — Mapa de estudio de ingeniería de software' : `${D.nombreTexto(actual)} — Tech Spider`;
+    document.title = actual.tipo === 'raiz' ? 'Tech Trainer — Mapa de estudio de ingeniería de software' : `${D.nombreTexto(actual)} — Tech Trainer`;
     if (antes) anunciar();
   }
 
@@ -249,7 +249,7 @@
 
   /** ¿Cumple el tema el filtro Estado? Los de lectura solo cuentan fichas escritas. */
   function cumpleEstado(tema, filtro, leidas) {
-    // Resumen en audio: en su ficha ("audio": true) o en su guía de Apuntes AWS (externo.audio).
+    // Resumen en audio: en su ficha ("audio": true) o en su guía de AWS Trainer (externo.audio).
     if (filtro === 'audio') return Boolean(tema.audio || tema.externo?.audio);
     if (filtro === 'leida' || filtro === 'sinleer' || filtro === 'actualizada') {
       if (!D.tieneFicha(tema)) return false;
@@ -353,9 +353,9 @@
       if (coincide) extra += '. Coincide con la búsqueda';
       const l = D.lecturaDe(n, leidas);
       if (l) extra += l.actualizada ? '. Ficha actualizada desde que la leíste' : '. Ficha leída';
-      // Servicios de AWS: ✓ si se ha superado su test en Apuntes AWS (docs/PLAN.md 5.6).
+      // Servicios de AWS: ✓ si se ha superado su test en AWS Trainer (docs/PLAN.md 5.6).
       const pa = n.externo ? D.progresoAws(n, progAws) : null;
-      if (pa) extra += pa.finalizado ? '. Superado en Apuntes AWS' : `. En curso en Apuntes AWS: ${pa.aciertos} de ${pa.total} preguntas acertadas`;
+      if (pa) extra += pa.finalizado ? '. Superado en AWS Trainer' : `. En curso en AWS Trainer: ${pa.aciertos} de ${pa.total} preguntas acertadas`;
       marcarLeida(a, l || (pa && pa.finalizado ? { actualizada: false } : null));
       a.setAttribute('aria-label', a.dataset.etiqueta + extra);
     }
@@ -427,7 +427,7 @@
     // ✓ (o ↻ si se actualizó después) igual que en los nodos del mapa y en las fichas.
     const l = D.lecturaDe(n);
     const pa = n.externo ? D.progresoAws(n) : null;
-    const leida = pa && pa.finalizado ? ' <span class="marca-leida" title="Superado en Apuntes AWS">✓<span class="visually-hidden"> (superado en Apuntes AWS)</span></span>'
+    const leida = pa && pa.finalizado ? ' <span class="marca-leida" title="Superado en AWS Trainer">✓<span class="visually-hidden"> (superado en AWS Trainer)</span></span>'
       : !l ? ''
       : l.actualizada
         ? ' <span class="marca-leida actualizada" title="Actualizada desde que la leíste">↻<span class="visually-hidden"> (actualizada desde que la leíste)</span></span>'
@@ -463,10 +463,10 @@
     if (n.tipo === 'tema') {
       const chips = [];
       if (n.externo) {
-        chips.push('<span class="badge badge-externo">☁ Guía en Apuntes AWS</span>');
+        chips.push('<span class="badge badge-externo">☁ Guía en AWS Trainer</span>');
         if (n.externo.audio) chips.push(`<a class="badge badge-externo" href="${D.esc(D.urlFicha(n))}">🎧 Resumen en audio en su guía</a>`);
         const pa = D.progresoAws(n);
-        if (pa && pa.finalizado) chips.push(`<span class="badge badge-leida">✓ Superado en Apuntes AWS el ${D.esc(D.formatoFecha(pa.finalizado))}</span>`);
+        if (pa && pa.finalizado) chips.push(`<span class="badge badge-leida">✓ Superado en AWS Trainer el ${D.esc(D.formatoFecha(pa.finalizado))}</span>`);
         else if (pa) chips.push(`<span class="badge badge-actualizada">En curso: ${pa.aciertos} de ${pa.total} acertadas</span>`);
       }
       else chips.push(n.estado === 'publicado' ? '<span class="badge badge-publicado">Publicado</span>' : '<span class="badge badge-pendiente">Próximamente</span>');
@@ -495,7 +495,7 @@
     if (n.tipo !== 'raiz') {
       const acciones = [];
       if (n.externo) {
-        acciones.push(`<a class="btn btn-primary btn-sm" href="${D.esc(D.urlFicha(n))}">Ver la guía en Apuntes AWS ↗</a>`);
+        acciones.push(`<a class="btn btn-primary btn-sm" href="${D.esc(D.urlFicha(n))}">Ver la guía en AWS Trainer ↗</a>`);
       } else {
         const publicada = n.estado === 'publicado';
         acciones.push(`<a class="btn ${publicada ? 'btn-primary' : 'btn-secondary'} btn-sm" href="${D.esc(D.urlFicha(n))}">${publicada ? 'Leer la ficha' : 'Ficha (próximamente)'}</a>`);
@@ -524,7 +524,7 @@
       const ra = awsRama(n.id);
       if (ra.total) {
         const pct = Math.round((ra.superados / ra.total) * 100);
-        partes.push(`<h3>Superados en Apuntes AWS</h3>
+        partes.push(`<h3>Superados en AWS Trainer</h3>
           <p class="lectura-rama"><span class="barra-lectura" aria-hidden="true"><span style="width:${pct}%"></span></span>
           ${ra.superados} de ${ra.total}${ra.enCurso ? ` <span class="text-faint">(${ra.enCurso} en curso)</span>` : ''}</p>`);
       }
@@ -585,7 +585,7 @@
   /**
    * Bloques de AWS de un área (en la práctica, `aws` en Cloud Computing): cada uno cuenta como UN
    * tema en los tests del área, con la media de sus categorías y, en cada categoría, la media de la
-   * parte acertada de sus servicios en Apuntes AWS (sin empezar cuenta 0). Así sus 177 servicios no
+   * parte acertada de sus servicios en AWS Trainer (sin empezar cuenta 0). Así sus 177 servicios no
    * se comen la cifra del área (docs/PLAN.md 5.6). empezado: si hay algún servicio con progreso.
    */
   function awsDeArea(area, progAws) {

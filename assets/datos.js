@@ -2,7 +2,7 @@
  * Carga compartida del árbol (data/nodos.json) y utilidades comunes (window.SpiderDatos).
  * Las rutas se resuelven respecto a la raíz del sitio, calculada a partir de la URL de este mismo
  * script, así que funciona igual desde index.html que desde temas/<id>.html y bajo el subdirectorio
- * de GitHub Pages (/arquitechthor-spider/). Siempre rutas relativas, nunca "/data/...".
+ * de GitHub Pages (/tech-trainer/). Siempre rutas relativas, nunca "/data/...".
  */
 (function () {
   const RAIZ = new URL('../', document.currentScript.src);
@@ -146,7 +146,7 @@
   /**
    * Ficha de un nodo: temas/<id>.html si está publicada; si no, la ficha genérica
    * tema.html?id=<id> ("Próximamente", con su frase, lo que contiene y sus relacionados).
-   * Los externos (AWS) van a su guía en Apuntes AWS.
+   * Los externos (AWS) van a su guía en AWS Trainer.
    */
   function urlFicha(nodo) {
     if (nodo.externo) return url(nodo.externo.url);
@@ -228,7 +228,7 @@
   leidasPorCuestionario();
 
   /**
-   * Progreso de Apuntes AWS (aws-cert-study), en solo lectura: las dos webs comparten origen y, por
+   * Progreso de AWS Trainer (aws-trainer), en solo lectura: las dos webs comparten origen y, por
    * tanto, localStorage (docs/PLAN.md 5.6). Formato de aquella web: { "<servicio>": { aciertos: [ids],
    * fallos?, total, finalizado? } }; un servicio está superado ("finalizado") cuando se han acertado
    * todas sus preguntas. Aquí nunca se escribe.
@@ -243,7 +243,7 @@
     }
   }
 
-  /** Estado en Apuntes AWS de un nodo externo: null si no se ha empezado; si no, { aciertos, total, finalizado, parte }. */
+  /** Estado en AWS Trainer de un nodo externo: null si no se ha empezado; si no, { aciertos, total, finalizado, parte }. */
   function progresoAws(nodo, progreso = leerProgresoAws()) {
     const id = nodo && nodo.externo && nodo.externo.id;
     const p = id ? progreso[id] : null;

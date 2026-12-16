@@ -1,7 +1,7 @@
 /**
  * Siglas y conceptos con tooltip (window.SpiderSiglas), a partir de data/glosario.json.
  *
- * Igual que en aws-cert-study, cada sigla se escribe tal cual en el texto ("IA", "LLM") y se marca
+ * Igual que en aws-trainer, cada sigla se escribe tal cual en el texto ("IA", "LLM") y se marca
  * como <abbr class="sigla" data-s data-en data-es tabindex="0">; la primera de la página lleva
  * además su explicación oculta para lectores de pantalla (.sigla-exp). Diferencias:
  *   - Se marca al cargar la página (no hay paso previo en Python): basta con añadir la sigla al

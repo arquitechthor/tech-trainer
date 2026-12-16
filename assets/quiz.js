@@ -1,5 +1,5 @@
 /**
- * Evaluación (basado en assets/quiz.js de aws-cert-study). Dos usos:
+ * Evaluación (basado en assets/quiz.js de aws-trainer). Dos usos:
  *   <div class="quiz" data-quiz="<id>">  las preguntas de un tema (data/preguntas/<id>.json), al
  *                                        final de su ficha.
  *   <div class="quiz" data-rama="<id>">  "Evaluar esta rama": las de todos los temas publicados y

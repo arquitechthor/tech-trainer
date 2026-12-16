@@ -126,7 +126,7 @@ BLOQUES = {
     'Cloud Fundamentals': ('cloud-fundamentals', None, 'Fundamentos de la nube',
                            'IaaS, PaaS y SaaS, escalado elástico y alta disponibilidad: lo básico de la nube.'),
     'Amazon Web Services (AWS)': ('aws', None, 'Amazon Web Services (AWS)',
-                                  'Los servicios más usados del proveedor líder; sus guías están en Apuntes AWS.'),
+                                  'Los servicios más usados del proveedor líder; sus guías están en AWS Trainer.'),
     'Cloud Architecture': ('cloud-architecture', None, 'Arquitectura en la nube',
                            'Sin servidor, nativa de la nube, en varias regiones y con los costes bajo control.'),
     'Observability Fundamentals': ('observability-fundamentals', None, 'Fundamentos de observabilidad',
@@ -256,7 +256,7 @@ PRIORIDAD_1 = {
 }
 VOLATILES_FUERA_DE_IA = {'gdpr', 'modern-java', 'spring-boot'}
 EVALUABLES_AREA_12 = {'scrum'}
-AWS_ESTUDIO = '../aws-cert-study/'
+AWS_ESTUDIO = '../aws-trainer/'
 
 SIGLA = re.compile(r'\(([A-Z][A-Za-z0-9]*)\)')
 
@@ -323,7 +323,7 @@ def importar():
             if frase:
                 nodo['frase'] = frase
             if bid == 'aws':
-                nodo['externo'] = {'sitio': 'aws-cert-study', 'id': None, 'url': AWS_ESTUDIO}
+                nodo['externo'] = {'sitio': 'aws-trainer', 'id': None, 'url': AWS_ESTUDIO}
         else:
             if tiene_hijos and prof <= 1:
                 sys.exit(f'Falta "{nombre}" en BLOQUES (nodo de agrupación de nivel {prof + 1}).')
@@ -355,14 +355,14 @@ def importar():
         n['estado'] = 'pendiente'
         aws = dentro_aws(n)
         if aws:
-            n['externo'] = {'sitio': 'aws-cert-study', 'id': n['id'], 'url': f'{AWS_ESTUDIO}servicios/{n["id"]}.html'}
+            n['externo'] = {'sitio': 'aws-trainer', 'id': n['id'], 'url': f'{AWS_ESTUDIO}servicios/{n["id"]}.html'}
         n['evaluable'] = not aws and not (n['area'] == 'professional' and n['id'] not in EVALUABLES_AREA_12)
         n['prioridad'] = 1 if n['id'] in PRIORIDAD_1 else 2
         if n['area'] == 'ai' or n['id'] in VOLATILES_FUERA_DE_IA:
             n['volatil'] = True
 
-    # La CDK de IaC también es un servicio de AWS con guía en aws-cert-study
-    por_id['cdk']['externo'] = {'sitio': 'aws-cert-study', 'id': 'cdk', 'url': f'{AWS_ESTUDIO}servicios/cdk.html'}
+    # La CDK de IaC también es un servicio de AWS con guía en aws-trainer
+    por_id['cdk']['externo'] = {'sitio': 'aws-trainer', 'id': 'cdk', 'url': f'{AWS_ESTUDIO}servicios/cdk.html'}
     por_id['cdk']['evaluable'] = False
 
     # Alias: siglas entre paréntesis, nombres de las apariciones fusionadas y alias a mano

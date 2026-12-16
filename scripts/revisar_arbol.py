@@ -20,7 +20,7 @@ PREGUNTAS = RAIZ / 'data' / 'preguntas'
 GLOSARIO = RAIZ / 'data' / 'glosario.json'
 TEMAS = RAIZ / 'temas'
 ICONOS = RAIZ / 'assets' / 'iconos' / 'areas'
-AWS_SERVICIOS = RAIZ.parent / 'aws-cert-study' / 'data' / 'servicios.json'
+AWS_SERVICIOS = RAIZ.parent / 'aws-trainer' / 'data' / 'servicios.json'
 
 TIPOS = {'raiz', 'area', 'bloque', 'tema'}
 ID = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
@@ -287,9 +287,9 @@ def revisar():
         if externo is not None:
             if not isinstance(externo, dict) or not externo.get('url'):
                 error(f'{nid}: externo necesita al menos url')
-            elif externo.get('sitio') == 'aws-cert-study' and externo.get('id') and aws_ids is not None \
+            elif externo.get('sitio') == 'aws-trainer' and externo.get('id') and aws_ids is not None \
                     and externo['id'] not in aws_ids:
-                error(f'{nid}: el servicio {externo["id"]!r} no existe en aws-cert-study')
+                error(f'{nid}: el servicio {externo["id"]!r} no existe en aws-trainer')
 
         if tipo != 'tema':
             # Áreas y bloques también tienen ficha (de presentación) desde el 2026-11-03: pueden
@@ -333,12 +333,12 @@ def revisar():
         if nid in preguntas_por_tema and not n.get('evaluable'):
             error(f'{nid}: tiene preguntas pero evaluable es false')
 
-    # Al revés: cada servicio de aws-cert-study tiene que estar en el mapa (docs/PLAN.md 5.6).
+    # Al revés: cada servicio de aws-trainer tiene que estar en el mapa (docs/PLAN.md 5.6).
     if aws_ids is not None:
         enlazados = {n['externo'].get('id') for n in nodos if isinstance(n.get('externo'), dict)}
         faltan = sorted(aws_ids - enlazados)
         if faltan:
-            error(f'faltan {len(faltan)} servicios de aws-cert-study en el mapa ({", ".join(faltan[:5])}'
+            error(f'faltan {len(faltan)} servicios de aws-trainer en el mapa ({", ".join(faltan[:5])}'
                   f'{"…" if len(faltan) > 5 else ""}): ejecuta python scripts/importar_aws.py')
 
     for pagina in sorted(paginas - set(por_id)):

@@ -1,9 +1,9 @@
-# Tech Spider
+# Tech Trainer
 
 Mapa interactivo para estudiar las tecnologías de un *Software Engineer*: una telaraña de áreas,
 bloques y temas con apuntes, evaluaciones por tema y, más adelante, certificaciones temáticas
 (Java OCP, Spring, Scrum…). Web estática publicada con GitHub Pages en
-<https://arquitechthor.github.io/arquitechthor-spider/>.
+<https://arquitechthor.github.io/tech-trainer/>.
 
 El plan de diseño y construcción, con el estado actual, está en [`docs/PLAN.md`](docs/PLAN.md).
 

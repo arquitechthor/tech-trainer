@@ -66,12 +66,12 @@
 
       const conHijos = (datos.hijos.get(n.id) || []).length > 0;
       const destino = op.destinoDe(n, { acceso: it.acceso });
-      // ☁ (guía en Apuntes AWS) va delante del nombre; ↗ (acceso) detrás, como un enlace a otro sitio.
+      // ☁ (guía en AWS Trainer) va delante del nombre; ↗ (acceso) detrás, como un enlace a otro sitio.
       const marca = it.acceso ? ' ↗' : '';
       const nube = n.externo ? '☁ ' : '';
       let etiqueta = `${nombre(n)}. ${TIPO[n.tipo]}`;
       if (it.acceso) etiqueta += `, vive en ${nombre(datos.porId.get(n.padre))}`;
-      if (n.externo) etiqueta += ', guía en Apuntes AWS';
+      if (n.externo) etiqueta += ', guía en AWS Trainer';
       etiqueta += conHijos && !it.acceso ? `. Contiene ${datos.hijos.get(n.id).length}: pulsa para entrar` : '. Pulsa para ver el detalle';
 
       // Cabecera como la de las antiguas tarjetas de áreas: icono (solo en las áreas; más abajo
@@ -103,7 +103,7 @@
           const conNietos = (datos.hijos.get(m.id) || []).length > 0 && !nt.acceso;
           let et = `${nombre(m)}. ${TIPO[m.tipo]}`;
           if (nt.acceso) et += `, vive en ${nombre(datos.porId.get(m.padre))}`;
-          if (m.externo) et += ', guía en Apuntes AWS';
+          if (m.externo) et += ', guía en AWS Trainer';
           et += conNietos ? `. Contiene ${datos.hijos.get(m.id).length}: pulsa para entrar` : '. Pulsa para ver el detalle';
           const texto = (m.externo ? '☁ ' : '') + nombre(m) + (nt.acceso ? ' ↗' : '');
           const a = enlace(op.destinoDe(m, { acceso: nt.acceso }), op,

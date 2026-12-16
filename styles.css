@@ -1,6 +1,6 @@
 /* ============================================================
-   Tech Spider — arquitechthor.github.io/arquitechthor-spider
-   Paleta y componentes base copiados de aws-cert-study/styles.css
+   Tech Trainer — arquitechthor.github.io/tech-trainer
+   Paleta y componentes base copiados de aws-trainer/styles.css
    (que a su vez vienen de kopi-web): los repos son independientes.
    Reutiliza las variables de :root en vez de escribir colores a mano.
    ============================================================ */
@@ -320,7 +320,7 @@ abbr.sigla:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; 
 
 /* ── Mapa (portada) ──────────────────────────────────────── */
 .container-ancho { max-width: 1440px; }
-/* Portada: hero algo más bajo que el de aws-cert-study para que la telaraña asome. */
+/* Portada: hero algo más bajo que el de aws-trainer para que la telaraña asome. */
 .hero-compacto { padding: 48px 0 40px; }
 section.mapa { padding: 28px 0 48px; scroll-margin-top: 60px; }
 .mapa-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
@@ -731,7 +731,7 @@ footer { padding: 36px 0; border-top: 1px solid var(--border); }
 .footer-links a { font-size: 13.5px; color: var(--text-muted); }
 .footer-legal { margin: 20px 0 0; font-size: 12.5px; color: var(--text-faint); line-height: 1.55; max-width: 900px; }
 .footer-legal a { color: var(--text-muted); text-decoration: underline; }
-/* Línea común de webs al final del pie (igual en kopi-web, aws-cert-study, arquitechthor.github.io y Tech Spider) */
+/* Línea común de webs al final del pie (igual en kopi-web, aws-trainer, arquitechthor.github.io y Tech Trainer) */
 .footer-sitios {
   flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
   margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13.5px;

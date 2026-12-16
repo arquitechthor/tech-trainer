@@ -15,10 +15,10 @@
  * entra con una cuenta en este navegador, lo local y lo remoto se unen (nada se pierde).
  */
 (function () {
-  // Lo único que cambia entre webs de estudio (este fichero se copia tal cual en aws-cert-study).
+  // Lo único que cambia entre webs de estudio (este fichero se copia tal cual en aws-trainer).
   const SITIO = {
     datos: window.SpiderDatos,          // necesita url() y esc()
-    site: 'tech-spider',                // {site} de la API (STUDY_SITES en kopi-media-admin)
+    site: 'tech-spider',                // {site} de la API (STUDY_SITES en kopi-media-admin); id histórico, no cambiar
     claves: {                           // claves sincronizadas -> clave de localStorage
       progreso: 'spider.progreso',
       autoevaluacion: 'spider.autoevaluacion',
@@ -31,7 +31,7 @@
     claveSync: 'spider.sincronizacion',
     eventoGuardado: 'spider:guardado',  // lo lanza la web al guardar (detail: clave sincronizada)
     eventoSincronizado: 'spider:sincronizado',
-    nombre: 'Tech Spider',
+    nombre: 'Tech Trainer',
   };
   const D = SITIO.datos;
 
@@ -368,7 +368,7 @@
       a.dataset.cuentaMenu = '';
       if (document.querySelector('[data-cuenta]')) a.setAttribute('aria-current', 'page');
       // Si el menú tiene un submenú marcado con data-cuenta-destino (p. ej. "Mi estudio" en
-      // aws-cert-study), el enlace va al final de ese submenú; si no, antes de "Arquitechthor".
+      // aws-trainer), el enlace va al final de ese submenú; si no, antes de "Arquitechthor".
       const destino = links.querySelector('[data-cuenta-destino]');
       const ultimo = links.lastElementChild;
       if (destino) {

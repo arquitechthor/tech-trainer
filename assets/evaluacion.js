@@ -14,7 +14,7 @@
   }
   const temas = D.temasDe(datos, n.id).filter((t) => t.estado === 'publicado' && t.evaluable && !t.externo);
   const area = window.SpiderArbol.area(datos, n);
-  document.title = `Evaluar: ${D.nombreTexto(n)} — Tech Spider`;
+  document.title = `Evaluar: ${D.nombreTexto(n)} — Tech Trainer`;
   cab.innerHTML = `
     <p class="panel-tipo">Evaluar esta rama</p>
     <h1 class="ficha-titulo">${D.iconoArea(area)}<span>${D.nombreHtml(n)}</span></h1>

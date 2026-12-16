@@ -2774,9 +2774,9 @@
     "evaluable": false,
     "prioridad": 1,
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "cdk",
-      "url": "../aws-cert-study/servicios/cdk.html"
+      "url": "../aws-trainer/servicios/cdk.html"
     }
   },
   {
@@ -2944,11 +2944,11 @@
     "tipo": "bloque",
     "padre": "cloud",
     "area": "cloud",
-    "frase": "Todos sus servicios por categorías, cada uno con su guía y su test en Apuntes AWS.",
+    "frase": "Todos sus servicios por categorías, cada uno con su guía y su test en AWS Trainer.",
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": null,
-      "url": "../aws-cert-study/"
+      "url": "../aws-trainer/"
     }
   },
   {
@@ -3123,9 +3123,9 @@
       "Amazon Athena"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "athena",
-      "url": "../aws-cert-study/servicios/athena.html"
+      "url": "../aws-trainer/servicios/athena.html"
     }
   },
   {
@@ -3142,9 +3142,9 @@
       "AWS Clean Rooms"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "clean-rooms",
-      "url": "../aws-cert-study/servicios/clean-rooms.html"
+      "url": "../aws-trainer/servicios/clean-rooms.html"
     }
   },
   {
@@ -3161,9 +3161,9 @@
       "AWS Data Exchange"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "data-exchange",
-      "url": "../aws-cert-study/servicios/data-exchange.html"
+      "url": "../aws-trainer/servicios/data-exchange.html"
     }
   },
   {
@@ -3180,9 +3180,9 @@
       "Amazon Data Firehose"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "data-firehose",
-      "url": "../aws-cert-study/servicios/data-firehose.html"
+      "url": "../aws-trainer/servicios/data-firehose.html"
     }
   },
   {
@@ -3199,9 +3199,9 @@
       "Amazon EMR"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "emr",
-      "url": "../aws-cert-study/servicios/emr.html"
+      "url": "../aws-trainer/servicios/emr.html"
     }
   },
   {
@@ -3218,9 +3218,9 @@
       "AWS Glue"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "glue",
-      "url": "../aws-cert-study/servicios/glue.html"
+      "url": "../aws-trainer/servicios/glue.html"
     }
   },
   {
@@ -3237,9 +3237,9 @@
       "AWS Glue DataBrew"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "glue-databrew",
-      "url": "../aws-cert-study/servicios/glue-databrew.html"
+      "url": "../aws-trainer/servicios/glue-databrew.html"
     }
   },
   {
@@ -3256,9 +3256,9 @@
       "Amazon Kinesis Data Streams"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "kinesis-data-streams",
-      "url": "../aws-cert-study/servicios/kinesis-data-streams.html"
+      "url": "../aws-trainer/servicios/kinesis-data-streams.html"
     }
   },
   {
@@ -3275,9 +3275,9 @@
       "AWS Lake Formation"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "lake-formation",
-      "url": "../aws-cert-study/servicios/lake-formation.html"
+      "url": "../aws-trainer/servicios/lake-formation.html"
     }
   },
   {
@@ -3294,9 +3294,9 @@
       "Amazon Managed Service for Apache Flink"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "managed-service-for-apache-flink",
-      "url": "../aws-cert-study/servicios/managed-service-for-apache-flink.html"
+      "url": "../aws-trainer/servicios/managed-service-for-apache-flink.html"
     }
   },
   {
@@ -3313,9 +3313,9 @@
       "Amazon MSK"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "msk",
-      "url": "../aws-cert-study/servicios/msk.html"
+      "url": "../aws-trainer/servicios/msk.html"
     }
   },
   {
@@ -3332,9 +3332,9 @@
       "Amazon OpenSearch Service"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "opensearch-service",
-      "url": "../aws-cert-study/servicios/opensearch-service.html"
+      "url": "../aws-trainer/servicios/opensearch-service.html"
     }
   },
   {
@@ -3351,9 +3351,9 @@
       "Amazon Quick"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "quick",
-      "url": "../aws-cert-study/servicios/quick.html"
+      "url": "../aws-trainer/servicios/quick.html"
     }
   },
   {
@@ -3370,9 +3370,9 @@
       "Amazon Redshift"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "redshift",
-      "url": "../aws-cert-study/servicios/redshift.html"
+      "url": "../aws-trainer/servicios/redshift.html"
     }
   },
   {
@@ -3389,9 +3389,9 @@
       "Amazon AppFlow"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "appflow",
-      "url": "../aws-cert-study/servicios/appflow.html"
+      "url": "../aws-trainer/servicios/appflow.html"
     }
   },
   {
@@ -3408,9 +3408,9 @@
       "AWS AppSync"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "appsync",
-      "url": "../aws-cert-study/servicios/appsync.html"
+      "url": "../aws-trainer/servicios/appsync.html"
     }
   },
   {
@@ -3430,9 +3430,9 @@
       "Amazon EventBridge"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "eventbridge",
-      "url": "../aws-cert-study/servicios/eventbridge.html"
+      "url": "../aws-trainer/servicios/eventbridge.html"
     }
   },
   {
@@ -3449,9 +3449,9 @@
       "Amazon MQ"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "mq",
-      "url": "../aws-cert-study/servicios/mq.html"
+      "url": "../aws-trainer/servicios/mq.html"
     }
   },
   {
@@ -3468,9 +3468,9 @@
       "Amazon SNS"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "sns",
-      "url": "../aws-cert-study/servicios/sns.html"
+      "url": "../aws-trainer/servicios/sns.html"
     }
   },
   {
@@ -3490,9 +3490,9 @@
       "Amazon SQS"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "sqs",
-      "url": "../aws-cert-study/servicios/sqs.html"
+      "url": "../aws-trainer/servicios/sqs.html"
     }
   },
   {
@@ -3509,9 +3509,9 @@
       "AWS Step Functions"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "step-functions",
-      "url": "../aws-cert-study/servicios/step-functions.html"
+      "url": "../aws-trainer/servicios/step-functions.html"
     }
   },
   {
@@ -3528,9 +3528,9 @@
       "Amazon Connect"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "connect",
-      "url": "../aws-cert-study/servicios/connect.html"
+      "url": "../aws-trainer/servicios/connect.html"
     }
   },
   {
@@ -3547,9 +3547,9 @@
       "Amazon SES"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "ses",
-      "url": "../aws-cert-study/servicios/ses.html"
+      "url": "../aws-trainer/servicios/ses.html"
     }
   },
   {
@@ -3566,9 +3566,9 @@
       "AWS Budgets"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "budgets",
-      "url": "../aws-cert-study/servicios/budgets.html"
+      "url": "../aws-trainer/servicios/budgets.html"
     }
   },
   {
@@ -3585,9 +3585,9 @@
       "AWS Cost and Usage Report"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "cost-and-usage-report",
-      "url": "../aws-cert-study/servicios/cost-and-usage-report.html"
+      "url": "../aws-trainer/servicios/cost-and-usage-report.html"
     }
   },
   {
@@ -3604,9 +3604,9 @@
       "AWS Cost Categories"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "cost-categories",
-      "url": "../aws-cert-study/servicios/cost-categories.html"
+      "url": "../aws-trainer/servicios/cost-categories.html"
     }
   },
   {
@@ -3623,9 +3623,9 @@
       "AWS Cost Explorer"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "cost-explorer",
-      "url": "../aws-cert-study/servicios/cost-explorer.html"
+      "url": "../aws-trainer/servicios/cost-explorer.html"
     }
   },
   {
@@ -3642,9 +3642,9 @@
       "AWS Marketplace"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "marketplace",
-      "url": "../aws-cert-study/servicios/marketplace.html"
+      "url": "../aws-trainer/servicios/marketplace.html"
     }
   },
   {
@@ -3658,9 +3658,9 @@
     "evaluable": false,
     "prioridad": 3,
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "reserved-instances",
-      "url": "../aws-cert-study/servicios/reserved-instances.html"
+      "url": "../aws-trainer/servicios/reserved-instances.html"
     }
   },
   {
@@ -3674,9 +3674,9 @@
     "evaluable": false,
     "prioridad": 3,
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "savings-plans",
-      "url": "../aws-cert-study/servicios/savings-plans.html"
+      "url": "../aws-trainer/servicios/savings-plans.html"
     }
   },
   {
@@ -3693,9 +3693,9 @@
       "AWS App Runner"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "app-runner",
-      "url": "../aws-cert-study/servicios/app-runner.html"
+      "url": "../aws-trainer/servicios/app-runner.html"
     }
   },
   {
@@ -3712,9 +3712,9 @@
       "AWS Application Auto Scaling"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "application-auto-scaling",
-      "url": "../aws-cert-study/servicios/application-auto-scaling.html"
+      "url": "../aws-trainer/servicios/application-auto-scaling.html"
     }
   },
   {
@@ -3731,9 +3731,9 @@
       "AWS Auto Scaling"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "auto-scaling",
-      "url": "../aws-cert-study/servicios/auto-scaling.html"
+      "url": "../aws-trainer/servicios/auto-scaling.html"
     }
   },
   {
@@ -3750,9 +3750,9 @@
       "AWS Batch"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "batch",
-      "url": "../aws-cert-study/servicios/batch.html"
+      "url": "../aws-trainer/servicios/batch.html"
     }
   },
   {
@@ -3769,9 +3769,9 @@
       "Amazon EC2"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "ec2",
-      "url": "../aws-cert-study/servicios/ec2.html"
+      "url": "../aws-trainer/servicios/ec2.html"
     }
   },
   {
@@ -3788,9 +3788,9 @@
       "Amazon EC2 Auto Scaling"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "ec2-auto-scaling",
-      "url": "../aws-cert-study/servicios/ec2-auto-scaling.html"
+      "url": "../aws-trainer/servicios/ec2-auto-scaling.html"
     }
   },
   {
@@ -3807,9 +3807,9 @@
       "AWS Elastic Beanstalk"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "elastic-beanstalk",
-      "url": "../aws-cert-study/servicios/elastic-beanstalk.html"
+      "url": "../aws-trainer/servicios/elastic-beanstalk.html"
     }
   },
   {
@@ -3826,9 +3826,9 @@
       "AWS Fargate"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "fargate",
-      "url": "../aws-cert-study/servicios/fargate.html"
+      "url": "../aws-trainer/servicios/fargate.html"
     }
   },
   {
@@ -3845,9 +3845,9 @@
       "AWS Lambda"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "lambda",
-      "url": "../aws-cert-study/servicios/lambda.html"
+      "url": "../aws-trainer/servicios/lambda.html"
     }
   },
   {
@@ -3864,9 +3864,9 @@
       "Amazon Lightsail"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "lightsail",
-      "url": "../aws-cert-study/servicios/lightsail.html"
+      "url": "../aws-trainer/servicios/lightsail.html"
     }
   },
   {
@@ -3883,9 +3883,9 @@
       "AWS Local Zones"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "local-zones",
-      "url": "../aws-cert-study/servicios/local-zones.html"
+      "url": "../aws-trainer/servicios/local-zones.html"
     }
   },
   {
@@ -3902,9 +3902,9 @@
       "AWS Outposts"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "outposts",
-      "url": "../aws-cert-study/servicios/outposts.html"
+      "url": "../aws-trainer/servicios/outposts.html"
     }
   },
   {
@@ -3921,9 +3921,9 @@
       "AWS Serverless Application Repository"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "serverless-application-repository",
-      "url": "../aws-cert-study/servicios/serverless-application-repository.html"
+      "url": "../aws-trainer/servicios/serverless-application-repository.html"
     }
   },
   {
@@ -3937,9 +3937,9 @@
     "evaluable": false,
     "prioridad": 3,
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "vmware-cloud-on-aws",
-      "url": "../aws-cert-study/servicios/vmware-cloud-on-aws.html"
+      "url": "../aws-trainer/servicios/vmware-cloud-on-aws.html"
     }
   },
   {
@@ -3956,9 +3956,9 @@
       "AWS Wavelength"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "wavelength",
-      "url": "../aws-cert-study/servicios/wavelength.html"
+      "url": "../aws-trainer/servicios/wavelength.html"
     }
   },
   {
@@ -3975,9 +3975,9 @@
       "Amazon ECR"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "ecr",
-      "url": "../aws-cert-study/servicios/ecr.html"
+      "url": "../aws-trainer/servicios/ecr.html"
     }
   },
   {
@@ -3994,9 +3994,9 @@
       "Amazon ECS"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "ecs",
-      "url": "../aws-cert-study/servicios/ecs.html"
+      "url": "../aws-trainer/servicios/ecs.html"
     }
   },
   {
@@ -4013,9 +4013,9 @@
       "Amazon EKS"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "eks",
-      "url": "../aws-cert-study/servicios/eks.html"
+      "url": "../aws-trainer/servicios/eks.html"
     }
   },
   {
@@ -4032,9 +4032,9 @@
       "AWS Support"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "support",
-      "url": "../aws-cert-study/servicios/support.html"
+      "url": "../aws-trainer/servicios/support.html"
     }
   },
   {
@@ -4051,9 +4051,9 @@
       "Amazon Aurora"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "aurora",
-      "url": "../aws-cert-study/servicios/aurora.html"
+      "url": "../aws-trainer/servicios/aurora.html"
     }
   },
   {
@@ -4070,9 +4070,9 @@
       "Amazon DocumentDB"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "documentdb",
-      "url": "../aws-cert-study/servicios/documentdb.html"
+      "url": "../aws-trainer/servicios/documentdb.html"
     }
   },
   {
@@ -4092,9 +4092,9 @@
       "Amazon DynamoDB"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "dynamodb",
-      "url": "../aws-cert-study/servicios/dynamodb.html"
+      "url": "../aws-trainer/servicios/dynamodb.html"
     }
   },
   {
@@ -4111,9 +4111,9 @@
       "Amazon ElastiCache"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "elasticache",
-      "url": "../aws-cert-study/servicios/elasticache.html"
+      "url": "../aws-trainer/servicios/elasticache.html"
     }
   },
   {
@@ -4130,9 +4130,9 @@
       "Amazon Keyspaces"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "keyspaces",
-      "url": "../aws-cert-study/servicios/keyspaces.html"
+      "url": "../aws-trainer/servicios/keyspaces.html"
     }
   },
   {
@@ -4149,9 +4149,9 @@
       "Amazon MemoryDB"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "memorydb",
-      "url": "../aws-cert-study/servicios/memorydb.html"
+      "url": "../aws-trainer/servicios/memorydb.html"
     }
   },
   {
@@ -4168,9 +4168,9 @@
       "Amazon Neptune"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "neptune",
-      "url": "../aws-cert-study/servicios/neptune.html"
+      "url": "../aws-trainer/servicios/neptune.html"
     }
   },
   {
@@ -4187,9 +4187,9 @@
       "Amazon RDS"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "rds",
-      "url": "../aws-cert-study/servicios/rds.html"
+      "url": "../aws-trainer/servicios/rds.html"
     }
   },
   {
@@ -4206,9 +4206,9 @@
       "Amazon Timestream"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "timestream",
-      "url": "../aws-cert-study/servicios/timestream.html"
+      "url": "../aws-trainer/servicios/timestream.html"
     }
   },
   {
@@ -4225,9 +4225,9 @@
       "AWS CloudShell"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "cloudshell",
-      "url": "../aws-cert-study/servicios/cloudshell.html"
+      "url": "../aws-trainer/servicios/cloudshell.html"
     }
   },
   {
@@ -4244,9 +4244,9 @@
       "AWS CodeArtifact"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "codeartifact",
-      "url": "../aws-cert-study/servicios/codeartifact.html",
+      "url": "../aws-trainer/servicios/codeartifact.html",
       "audio": true
     }
   },
@@ -4264,9 +4264,9 @@
       "AWS CodeBuild"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "codebuild",
-      "url": "../aws-cert-study/servicios/codebuild.html"
+      "url": "../aws-trainer/servicios/codebuild.html"
     }
   },
   {
@@ -4283,9 +4283,9 @@
       "AWS CodeCommit"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "codecommit",
-      "url": "../aws-cert-study/servicios/codecommit.html"
+      "url": "../aws-trainer/servicios/codecommit.html"
     }
   },
   {
@@ -4302,9 +4302,9 @@
       "AWS CodeDeploy"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "codedeploy",
-      "url": "../aws-cert-study/servicios/codedeploy.html"
+      "url": "../aws-trainer/servicios/codedeploy.html"
     }
   },
   {
@@ -4321,9 +4321,9 @@
       "Amazon CodeGuru"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "codeguru",
-      "url": "../aws-cert-study/servicios/codeguru.html"
+      "url": "../aws-trainer/servicios/codeguru.html"
     }
   },
   {
@@ -4340,9 +4340,9 @@
       "AWS CodePipeline"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "codepipeline",
-      "url": "../aws-cert-study/servicios/codepipeline.html"
+      "url": "../aws-trainer/servicios/codepipeline.html"
     }
   },
   {
@@ -4359,9 +4359,9 @@
       "AWS Distro for OpenTelemetry"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "distro-for-opentelemetry",
-      "url": "../aws-cert-study/servicios/distro-for-opentelemetry.html"
+      "url": "../aws-trainer/servicios/distro-for-opentelemetry.html"
     }
   },
   {
@@ -4375,9 +4375,9 @@
     "evaluable": false,
     "prioridad": 3,
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "kiro",
-      "url": "../aws-cert-study/servicios/kiro.html"
+      "url": "../aws-trainer/servicios/kiro.html"
     }
   },
   {
@@ -4394,9 +4394,9 @@
       "AWS SAM"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "sam",
-      "url": "../aws-cert-study/servicios/sam.html"
+      "url": "../aws-trainer/servicios/sam.html"
     }
   },
   {
@@ -4410,9 +4410,9 @@
     "evaluable": false,
     "prioridad": 3,
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "strands-agents",
-      "url": "../aws-cert-study/servicios/strands-agents.html"
+      "url": "../aws-trainer/servicios/strands-agents.html"
     }
   },
   {
@@ -4429,9 +4429,9 @@
       "AWS X-Ray"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "x-ray",
-      "url": "../aws-cert-study/servicios/x-ray.html"
+      "url": "../aws-trainer/servicios/x-ray.html"
     }
   },
   {
@@ -4448,9 +4448,9 @@
       "Amazon WorkSpaces Applications"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "appstream-2-0",
-      "url": "../aws-cert-study/servicios/appstream-2-0.html"
+      "url": "../aws-trainer/servicios/appstream-2-0.html"
     }
   },
   {
@@ -4467,9 +4467,9 @@
       "Amazon WorkSpaces"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "workspaces",
-      "url": "../aws-cert-study/servicios/workspaces.html"
+      "url": "../aws-trainer/servicios/workspaces.html"
     }
   },
   {
@@ -4486,9 +4486,9 @@
       "Amazon WorkSpaces Secure Browser"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "workspaces-secure-browser",
-      "url": "../aws-cert-study/servicios/workspaces-secure-browser.html"
+      "url": "../aws-trainer/servicios/workspaces-secure-browser.html"
     }
   },
   {
@@ -4505,9 +4505,9 @@
       "AWS Amplify"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "amplify",
-      "url": "../aws-cert-study/servicios/amplify.html"
+      "url": "../aws-trainer/servicios/amplify.html"
     }
   },
   {
@@ -4524,9 +4524,9 @@
       "Amazon API Gateway"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "api-gateway",
-      "url": "../aws-cert-study/servicios/api-gateway.html"
+      "url": "../aws-trainer/servicios/api-gateway.html"
     }
   },
   {
@@ -4543,9 +4543,9 @@
       "AWS Device Farm"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "device-farm",
-      "url": "../aws-cert-study/servicios/device-farm.html"
+      "url": "../aws-trainer/servicios/device-farm.html"
     }
   },
   {
@@ -4562,9 +4562,9 @@
       "AWS IoT Core"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "iot-core",
-      "url": "../aws-cert-study/servicios/iot-core.html"
+      "url": "../aws-trainer/servicios/iot-core.html"
     }
   },
   {
@@ -4581,9 +4581,9 @@
       "AWS IoT Device Defender"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "iot-device-defender",
-      "url": "../aws-cert-study/servicios/iot-device-defender.html"
+      "url": "../aws-trainer/servicios/iot-device-defender.html"
     }
   },
   {
@@ -4600,9 +4600,9 @@
       "AWS IoT Device Management"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "iot-device-management",
-      "url": "../aws-cert-study/servicios/iot-device-management.html"
+      "url": "../aws-trainer/servicios/iot-device-management.html"
     }
   },
   {
@@ -4619,9 +4619,9 @@
       "AWS IoT Greengrass"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "iot-greengrass",
-      "url": "../aws-cert-study/servicios/iot-greengrass.html"
+      "url": "../aws-trainer/servicios/iot-greengrass.html"
     }
   },
   {
@@ -4638,9 +4638,9 @@
       "AWS IoT SiteWise"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "iot-sitewise",
-      "url": "../aws-cert-study/servicios/iot-sitewise.html"
+      "url": "../aws-trainer/servicios/iot-sitewise.html"
     }
   },
   {
@@ -4657,9 +4657,9 @@
       "Amazon Q"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "amazon-q",
-      "url": "../aws-cert-study/servicios/amazon-q.html"
+      "url": "../aws-trainer/servicios/amazon-q.html"
     }
   },
   {
@@ -4676,9 +4676,9 @@
       "Amazon Bedrock"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "bedrock",
-      "url": "../aws-cert-study/servicios/bedrock.html",
+      "url": "../aws-trainer/servicios/bedrock.html",
       "audio": true
     }
   },
@@ -4696,9 +4696,9 @@
       "Amazon Bedrock AgentCore"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "bedrock-agentcore",
-      "url": "../aws-cert-study/servicios/bedrock-agentcore.html"
+      "url": "../aws-trainer/servicios/bedrock-agentcore.html"
     }
   },
   {
@@ -4715,9 +4715,9 @@
       "Amazon Comprehend"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "comprehend",
-      "url": "../aws-cert-study/servicios/comprehend.html"
+      "url": "../aws-trainer/servicios/comprehend.html"
     }
   },
   {
@@ -4734,9 +4734,9 @@
       "Amazon Fraud Detector"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "fraud-detector",
-      "url": "../aws-cert-study/servicios/fraud-detector.html"
+      "url": "../aws-trainer/servicios/fraud-detector.html"
     }
   },
   {
@@ -4753,9 +4753,9 @@
       "Amazon Kendra"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "kendra",
-      "url": "../aws-cert-study/servicios/kendra.html"
+      "url": "../aws-trainer/servicios/kendra.html"
     }
   },
   {
@@ -4772,9 +4772,9 @@
       "Amazon Lex"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "lex",
-      "url": "../aws-cert-study/servicios/lex.html"
+      "url": "../aws-trainer/servicios/lex.html"
     }
   },
   {
@@ -4791,9 +4791,9 @@
       "Amazon Nova"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "nova",
-      "url": "../aws-cert-study/servicios/nova.html"
+      "url": "../aws-trainer/servicios/nova.html"
     }
   },
   {
@@ -4810,9 +4810,9 @@
       "Amazon Personalize"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "personalize",
-      "url": "../aws-cert-study/servicios/personalize.html"
+      "url": "../aws-trainer/servicios/personalize.html"
     }
   },
   {
@@ -4829,9 +4829,9 @@
       "Amazon Polly"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "polly",
-      "url": "../aws-cert-study/servicios/polly.html"
+      "url": "../aws-trainer/servicios/polly.html"
     }
   },
   {
@@ -4848,9 +4848,9 @@
       "Amazon Rekognition"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "rekognition",
-      "url": "../aws-cert-study/servicios/rekognition.html"
+      "url": "../aws-trainer/servicios/rekognition.html"
     }
   },
   {
@@ -4867,9 +4867,9 @@
       "Amazon SageMaker AI"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "sagemaker-ai",
-      "url": "../aws-cert-study/servicios/sagemaker-ai.html",
+      "url": "../aws-trainer/servicios/sagemaker-ai.html",
       "audio": true
     }
   },
@@ -4887,9 +4887,9 @@
       "Amazon Textract"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "textract",
-      "url": "../aws-cert-study/servicios/textract.html"
+      "url": "../aws-trainer/servicios/textract.html"
     }
   },
   {
@@ -4906,9 +4906,9 @@
       "Amazon Transcribe"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "transcribe",
-      "url": "../aws-cert-study/servicios/transcribe.html"
+      "url": "../aws-trainer/servicios/transcribe.html"
     }
   },
   {
@@ -4925,9 +4925,9 @@
       "AWS Transform"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "transform",
-      "url": "../aws-cert-study/servicios/transform.html"
+      "url": "../aws-trainer/servicios/transform.html"
     }
   },
   {
@@ -4944,9 +4944,9 @@
       "Amazon Translate"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "translate",
-      "url": "../aws-cert-study/servicios/translate.html"
+      "url": "../aws-trainer/servicios/translate.html"
     }
   },
   {
@@ -4963,9 +4963,9 @@
       "AWS AppConfig"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "appconfig",
-      "url": "../aws-cert-study/servicios/appconfig.html"
+      "url": "../aws-trainer/servicios/appconfig.html"
     }
   },
   {
@@ -4982,9 +4982,9 @@
       "AWS CLI"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "cli",
-      "url": "../aws-cert-study/servicios/cli.html"
+      "url": "../aws-trainer/servicios/cli.html"
     }
   },
   {
@@ -5004,9 +5004,9 @@
       "AWS CloudFormation"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "cloudformation",
-      "url": "../aws-cert-study/servicios/cloudformation.html"
+      "url": "../aws-trainer/servicios/cloudformation.html"
     },
     "relacionados": [
       "terraform"
@@ -5026,9 +5026,9 @@
       "AWS CloudTrail"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "cloudtrail",
-      "url": "../aws-cert-study/servicios/cloudtrail.html"
+      "url": "../aws-trainer/servicios/cloudtrail.html"
     }
   },
   {
@@ -5045,9 +5045,9 @@
       "Amazon CloudWatch"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "cloudwatch",
-      "url": "../aws-cert-study/servicios/cloudwatch.html"
+      "url": "../aws-trainer/servicios/cloudwatch.html"
     }
   },
   {
@@ -5064,9 +5064,9 @@
       "AWS Compute Optimizer"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "compute-optimizer",
-      "url": "../aws-cert-study/servicios/compute-optimizer.html"
+      "url": "../aws-trainer/servicios/compute-optimizer.html"
     }
   },
   {
@@ -5083,9 +5083,9 @@
       "AWS Config"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "config",
-      "url": "../aws-cert-study/servicios/config.html"
+      "url": "../aws-trainer/servicios/config.html"
     }
   },
   {
@@ -5102,9 +5102,9 @@
       "AWS Control Tower"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "control-tower",
-      "url": "../aws-cert-study/servicios/control-tower.html"
+      "url": "../aws-trainer/servicios/control-tower.html"
     }
   },
   {
@@ -5121,9 +5121,9 @@
       "AWS Fault Injection Service"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "fault-injection-service",
-      "url": "../aws-cert-study/servicios/fault-injection-service.html"
+      "url": "../aws-trainer/servicios/fault-injection-service.html"
     }
   },
   {
@@ -5140,9 +5140,9 @@
       "AWS Health Dashboard"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "health-dashboard",
-      "url": "../aws-cert-study/servicios/health-dashboard.html"
+      "url": "../aws-trainer/servicios/health-dashboard.html"
     }
   },
   {
@@ -5159,9 +5159,9 @@
       "AWS License Manager"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "license-manager",
-      "url": "../aws-cert-study/servicios/license-manager.html"
+      "url": "../aws-trainer/servicios/license-manager.html"
     }
   },
   {
@@ -5178,9 +5178,9 @@
       "Amazon Managed Grafana"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "managed-grafana",
-      "url": "../aws-cert-study/servicios/managed-grafana.html"
+      "url": "../aws-trainer/servicios/managed-grafana.html"
     }
   },
   {
@@ -5197,9 +5197,9 @@
       "Amazon Managed Service for Prometheus"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "managed-service-for-prometheus",
-      "url": "../aws-cert-study/servicios/managed-service-for-prometheus.html"
+      "url": "../aws-trainer/servicios/managed-service-for-prometheus.html"
     }
   },
   {
@@ -5216,9 +5216,9 @@
       "AWS Management Console"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "management-console",
-      "url": "../aws-cert-study/servicios/management-console.html"
+      "url": "../aws-trainer/servicios/management-console.html"
     }
   },
   {
@@ -5235,9 +5235,9 @@
       "AWS Organizations"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "organizations",
-      "url": "../aws-cert-study/servicios/organizations.html"
+      "url": "../aws-trainer/servicios/organizations.html"
     }
   },
   {
@@ -5254,9 +5254,9 @@
       "AWS Resilience Hub"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "resilience-hub",
-      "url": "../aws-cert-study/servicios/resilience-hub.html"
+      "url": "../aws-trainer/servicios/resilience-hub.html"
     }
   },
   {
@@ -5273,9 +5273,9 @@
       "AWS Service Catalog"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "service-catalog",
-      "url": "../aws-cert-study/servicios/service-catalog.html"
+      "url": "../aws-trainer/servicios/service-catalog.html"
     }
   },
   {
@@ -5289,9 +5289,9 @@
     "evaluable": false,
     "prioridad": 3,
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "service-quotas",
-      "url": "../aws-cert-study/servicios/service-quotas.html"
+      "url": "../aws-trainer/servicios/service-quotas.html"
     }
   },
   {
@@ -5308,9 +5308,9 @@
       "AWS Systems Manager"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "systems-manager",
-      "url": "../aws-cert-study/servicios/systems-manager.html"
+      "url": "../aws-trainer/servicios/systems-manager.html"
     }
   },
   {
@@ -5327,9 +5327,9 @@
       "AWS Trusted Advisor"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "trusted-advisor",
-      "url": "../aws-cert-study/servicios/trusted-advisor.html"
+      "url": "../aws-trainer/servicios/trusted-advisor.html"
     }
   },
   {
@@ -5346,9 +5346,9 @@
       "AWS Well-Architected Tool"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "well-architected-tool",
-      "url": "../aws-cert-study/servicios/well-architected-tool.html"
+      "url": "../aws-trainer/servicios/well-architected-tool.html"
     }
   },
   {
@@ -5365,9 +5365,9 @@
       "Amazon Elastic Transcoder"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "elastic-transcoder",
-      "url": "../aws-cert-study/servicios/elastic-transcoder.html"
+      "url": "../aws-trainer/servicios/elastic-transcoder.html"
     }
   },
   {
@@ -5384,9 +5384,9 @@
       "Amazon Kinesis Video Streams"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "kinesis-video-streams",
-      "url": "../aws-cert-study/servicios/kinesis-video-streams.html"
+      "url": "../aws-trainer/servicios/kinesis-video-streams.html"
     }
   },
   {
@@ -5403,9 +5403,9 @@
       "AWS Application Discovery Service"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "application-discovery-service",
-      "url": "../aws-cert-study/servicios/application-discovery-service.html"
+      "url": "../aws-trainer/servicios/application-discovery-service.html"
     }
   },
   {
@@ -5422,9 +5422,9 @@
       "AWS Transform MGN"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "application-migration-service",
-      "url": "../aws-cert-study/servicios/application-migration-service.html"
+      "url": "../aws-trainer/servicios/application-migration-service.html"
     }
   },
   {
@@ -5441,9 +5441,9 @@
       "AWS Data Transfer Terminal"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "data-transfer-terminal",
-      "url": "../aws-cert-study/servicios/data-transfer-terminal.html"
+      "url": "../aws-trainer/servicios/data-transfer-terminal.html"
     }
   },
   {
@@ -5460,9 +5460,9 @@
       "AWS DataSync"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "datasync",
-      "url": "../aws-cert-study/servicios/datasync.html"
+      "url": "../aws-trainer/servicios/datasync.html"
     }
   },
   {
@@ -5479,9 +5479,9 @@
       "AWS DMS"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "dms",
-      "url": "../aws-cert-study/servicios/dms.html"
+      "url": "../aws-trainer/servicios/dms.html"
     }
   },
   {
@@ -5495,9 +5495,9 @@
     "evaluable": false,
     "prioridad": 3,
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "migration-evaluator",
-      "url": "../aws-cert-study/servicios/migration-evaluator.html"
+      "url": "../aws-trainer/servicios/migration-evaluator.html"
     }
   },
   {
@@ -5514,9 +5514,9 @@
       "AWS Migration Hub"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "migration-hub",
-      "url": "../aws-cert-study/servicios/migration-hub.html"
+      "url": "../aws-trainer/servicios/migration-hub.html"
     }
   },
   {
@@ -5533,9 +5533,9 @@
       "AWS SCT"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "sct",
-      "url": "../aws-cert-study/servicios/sct.html"
+      "url": "../aws-trainer/servicios/sct.html"
     }
   },
   {
@@ -5552,9 +5552,9 @@
       "AWS Snow Family"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "snow-family",
-      "url": "../aws-cert-study/servicios/snow-family.html"
+      "url": "../aws-trainer/servicios/snow-family.html"
     }
   },
   {
@@ -5571,9 +5571,9 @@
       "AWS Transfer Family"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "transfer-family",
-      "url": "../aws-cert-study/servicios/transfer-family.html"
+      "url": "../aws-trainer/servicios/transfer-family.html"
     }
   },
   {
@@ -5590,9 +5590,9 @@
       "AWS Client VPN"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "client-vpn",
-      "url": "../aws-cert-study/servicios/client-vpn.html"
+      "url": "../aws-trainer/servicios/client-vpn.html"
     }
   },
   {
@@ -5609,9 +5609,9 @@
       "AWS Cloud WAN"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "cloud-wan",
-      "url": "../aws-cert-study/servicios/cloud-wan.html"
+      "url": "../aws-trainer/servicios/cloud-wan.html"
     }
   },
   {
@@ -5628,9 +5628,9 @@
       "Amazon CloudFront"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "cloudfront",
-      "url": "../aws-cert-study/servicios/cloudfront.html"
+      "url": "../aws-trainer/servicios/cloudfront.html"
     }
   },
   {
@@ -5647,9 +5647,9 @@
       "AWS Direct Connect"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "direct-connect",
-      "url": "../aws-cert-study/servicios/direct-connect.html"
+      "url": "../aws-trainer/servicios/direct-connect.html"
     }
   },
   {
@@ -5663,9 +5663,9 @@
     "evaluable": false,
     "prioridad": 3,
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "elb",
-      "url": "../aws-cert-study/servicios/elb.html"
+      "url": "../aws-trainer/servicios/elb.html"
     }
   },
   {
@@ -5682,9 +5682,9 @@
       "AWS Global Accelerator"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "global-accelerator",
-      "url": "../aws-cert-study/servicios/global-accelerator.html"
+      "url": "../aws-trainer/servicios/global-accelerator.html"
     }
   },
   {
@@ -5701,9 +5701,9 @@
       "AWS PrivateLink"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "privatelink",
-      "url": "../aws-cert-study/servicios/privatelink.html"
+      "url": "../aws-trainer/servicios/privatelink.html"
     }
   },
   {
@@ -5720,9 +5720,9 @@
       "Amazon Route 53"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "route-53",
-      "url": "../aws-cert-study/servicios/route-53.html"
+      "url": "../aws-trainer/servicios/route-53.html"
     }
   },
   {
@@ -5739,9 +5739,9 @@
       "AWS Site-to-Site VPN"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "site-to-site-vpn",
-      "url": "../aws-cert-study/servicios/site-to-site-vpn.html"
+      "url": "../aws-trainer/servicios/site-to-site-vpn.html"
     }
   },
   {
@@ -5758,9 +5758,9 @@
       "AWS Transit Gateway"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "transit-gateway",
-      "url": "../aws-cert-study/servicios/transit-gateway.html"
+      "url": "../aws-trainer/servicios/transit-gateway.html"
     }
   },
   {
@@ -5777,9 +5777,9 @@
       "Amazon VPC"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "vpc",
-      "url": "../aws-cert-study/servicios/vpc.html"
+      "url": "../aws-trainer/servicios/vpc.html"
     }
   },
   {
@@ -5796,9 +5796,9 @@
       "Amazon VPC Lattice"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "vpc-lattice",
-      "url": "../aws-cert-study/servicios/vpc-lattice.html"
+      "url": "../aws-trainer/servicios/vpc-lattice.html"
     }
   },
   {
@@ -5815,9 +5815,9 @@
       "AWS Certificate Manager (ACM)"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "acm",
-      "url": "../aws-cert-study/servicios/acm.html"
+      "url": "../aws-trainer/servicios/acm.html"
     }
   },
   {
@@ -5834,9 +5834,9 @@
       "AWS Artifact"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "artifact",
-      "url": "../aws-cert-study/servicios/artifact.html"
+      "url": "../aws-trainer/servicios/artifact.html"
     }
   },
   {
@@ -5853,9 +5853,9 @@
       "AWS Audit Manager"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "audit-manager",
-      "url": "../aws-cert-study/servicios/audit-manager.html"
+      "url": "../aws-trainer/servicios/audit-manager.html"
     }
   },
   {
@@ -5872,9 +5872,9 @@
       "AWS CloudHSM"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "cloudhsm",
-      "url": "../aws-cert-study/servicios/cloudhsm.html"
+      "url": "../aws-trainer/servicios/cloudhsm.html"
     }
   },
   {
@@ -5895,9 +5895,9 @@
       "Amazon Cognito"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "cognito",
-      "url": "../aws-cert-study/servicios/cognito.html"
+      "url": "../aws-trainer/servicios/cognito.html"
     }
   },
   {
@@ -5914,9 +5914,9 @@
       "Amazon Detective"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "detective",
-      "url": "../aws-cert-study/servicios/detective.html"
+      "url": "../aws-trainer/servicios/detective.html"
     }
   },
   {
@@ -5933,9 +5933,9 @@
       "AWS Directory Service"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "directory-service",
-      "url": "../aws-cert-study/servicios/directory-service.html"
+      "url": "../aws-trainer/servicios/directory-service.html"
     }
   },
   {
@@ -5952,9 +5952,9 @@
       "AWS Firewall Manager"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "firewall-manager",
-      "url": "../aws-cert-study/servicios/firewall-manager.html"
+      "url": "../aws-trainer/servicios/firewall-manager.html"
     }
   },
   {
@@ -5971,9 +5971,9 @@
       "Amazon GuardDuty"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "guardduty",
-      "url": "../aws-cert-study/servicios/guardduty.html"
+      "url": "../aws-trainer/servicios/guardduty.html"
     }
   },
   {
@@ -5990,9 +5990,9 @@
       "AWS IAM"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "iam",
-      "url": "../aws-cert-study/servicios/iam.html"
+      "url": "../aws-trainer/servicios/iam.html"
     }
   },
   {
@@ -6009,9 +6009,9 @@
       "AWS IAM Identity Center"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "iam-identity-center",
-      "url": "../aws-cert-study/servicios/iam-identity-center.html"
+      "url": "../aws-trainer/servicios/iam-identity-center.html"
     }
   },
   {
@@ -6028,9 +6028,9 @@
       "Amazon Inspector"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "inspector",
-      "url": "../aws-cert-study/servicios/inspector.html"
+      "url": "../aws-trainer/servicios/inspector.html"
     }
   },
   {
@@ -6047,9 +6047,9 @@
       "AWS KMS"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "kms",
-      "url": "../aws-cert-study/servicios/kms.html"
+      "url": "../aws-trainer/servicios/kms.html"
     }
   },
   {
@@ -6066,9 +6066,9 @@
       "Amazon Macie"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "macie",
-      "url": "../aws-cert-study/servicios/macie.html"
+      "url": "../aws-trainer/servicios/macie.html"
     }
   },
   {
@@ -6085,9 +6085,9 @@
       "AWS Network Firewall"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "network-firewall",
-      "url": "../aws-cert-study/servicios/network-firewall.html"
+      "url": "../aws-trainer/servicios/network-firewall.html"
     }
   },
   {
@@ -6104,9 +6104,9 @@
       "AWS Private CA"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "private-ca",
-      "url": "../aws-cert-study/servicios/private-ca.html"
+      "url": "../aws-trainer/servicios/private-ca.html"
     }
   },
   {
@@ -6123,9 +6123,9 @@
       "AWS RAM"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "ram",
-      "url": "../aws-cert-study/servicios/ram.html"
+      "url": "../aws-trainer/servicios/ram.html"
     }
   },
   {
@@ -6142,9 +6142,9 @@
       "AWS Secrets Manager"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "secrets-manager",
-      "url": "../aws-cert-study/servicios/secrets-manager.html"
+      "url": "../aws-trainer/servicios/secrets-manager.html"
     }
   },
   {
@@ -6161,9 +6161,9 @@
       "AWS Security Hub"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "security-hub",
-      "url": "../aws-cert-study/servicios/security-hub.html"
+      "url": "../aws-trainer/servicios/security-hub.html"
     }
   },
   {
@@ -6180,9 +6180,9 @@
       "Amazon Security Lake"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "security-lake",
-      "url": "../aws-cert-study/servicios/security-lake.html"
+      "url": "../aws-trainer/servicios/security-lake.html"
     }
   },
   {
@@ -6199,9 +6199,9 @@
       "AWS Shield"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "shield",
-      "url": "../aws-cert-study/servicios/shield.html"
+      "url": "../aws-trainer/servicios/shield.html"
     }
   },
   {
@@ -6218,9 +6218,9 @@
       "AWS STS"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "sts",
-      "url": "../aws-cert-study/servicios/sts.html"
+      "url": "../aws-trainer/servicios/sts.html"
     }
   },
   {
@@ -6237,9 +6237,9 @@
       "AWS Verified Access"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "verified-access",
-      "url": "../aws-cert-study/servicios/verified-access.html"
+      "url": "../aws-trainer/servicios/verified-access.html"
     }
   },
   {
@@ -6256,9 +6256,9 @@
       "Amazon Verified Permissions"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "verified-permissions",
-      "url": "../aws-cert-study/servicios/verified-permissions.html"
+      "url": "../aws-trainer/servicios/verified-permissions.html"
     }
   },
   {
@@ -6275,9 +6275,9 @@
       "AWS WAF"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "waf",
-      "url": "../aws-cert-study/servicios/waf.html"
+      "url": "../aws-trainer/servicios/waf.html"
     }
   },
   {
@@ -6294,9 +6294,9 @@
       "AWS Backup"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "backup",
-      "url": "../aws-cert-study/servicios/backup.html"
+      "url": "../aws-trainer/servicios/backup.html"
     }
   },
   {
@@ -6313,9 +6313,9 @@
       "Amazon Data Lifecycle Manager"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "data-lifecycle-manager",
-      "url": "../aws-cert-study/servicios/data-lifecycle-manager.html"
+      "url": "../aws-trainer/servicios/data-lifecycle-manager.html"
     }
   },
   {
@@ -6332,9 +6332,9 @@
       "Amazon EBS"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "ebs",
-      "url": "../aws-cert-study/servicios/ebs.html"
+      "url": "../aws-trainer/servicios/ebs.html"
     }
   },
   {
@@ -6351,9 +6351,9 @@
       "Amazon EFS"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "efs",
-      "url": "../aws-cert-study/servicios/efs.html"
+      "url": "../aws-trainer/servicios/efs.html"
     }
   },
   {
@@ -6370,9 +6370,9 @@
       "AWS Elastic Disaster Recovery"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "elastic-disaster-recovery",
-      "url": "../aws-cert-study/servicios/elastic-disaster-recovery.html"
+      "url": "../aws-trainer/servicios/elastic-disaster-recovery.html"
     }
   },
   {
@@ -6389,9 +6389,9 @@
       "Amazon FSx"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "fsx",
-      "url": "../aws-cert-study/servicios/fsx.html"
+      "url": "../aws-trainer/servicios/fsx.html"
     }
   },
   {
@@ -6408,9 +6408,9 @@
       "Amazon S3"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "s3",
-      "url": "../aws-cert-study/servicios/s3.html",
+      "url": "../aws-trainer/servicios/s3.html",
       "audio": true
     }
   },
@@ -6428,9 +6428,9 @@
       "Amazon S3 Glacier"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "s3-glacier",
-      "url": "../aws-cert-study/servicios/s3-glacier.html"
+      "url": "../aws-trainer/servicios/s3-glacier.html"
     }
   },
   {
@@ -6447,9 +6447,9 @@
       "AWS Storage Gateway"
     ],
     "externo": {
-      "sitio": "aws-cert-study",
+      "sitio": "aws-trainer",
       "id": "storage-gateway",
-      "url": "../aws-cert-study/servicios/storage-gateway.html"
+      "url": "../aws-trainer/servicios/storage-gateway.html"
     }
   },
   {

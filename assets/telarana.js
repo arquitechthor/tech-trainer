@@ -253,7 +253,7 @@
     const destino = op.destinoDe(n, { acceso: it.acceso });
     let etiqueta = `${nombre}. ${TIPO[n.tipo]}`;
     if (it.acceso) etiqueta += `, vive en ${datos.porId.get(n.padre).nombreEs || datos.porId.get(n.padre).nombre}`;
-    if (n.externo) etiqueta += ', guía en Apuntes AWS';
+    if (n.externo) etiqueta += ', guía en AWS Trainer';
     etiqueta += conHijos && !it.acceso ? `. Contiene ${datos.hijos.get(n.id).length}: pulsa para entrar` : '. Pulsa para ver el detalle';
     const a = enlaceNodo(capa, n, destino, op, clases.join(' '), etiqueta);
     a.setAttribute('data-anillo', String(o.anillo));
@@ -264,7 +264,7 @@
     if (conHijos) el('circle', { cx: it.x, cy: it.y, r: o.r + 6, class: 'anillo' }, a);
     el('circle', { cx: it.x, cy: it.y, r: o.r, class: 'punto' }, a);
 
-    // ☁ (guía en Apuntes AWS) delante del nombre; ↗ (acceso) detrás.
+    // ☁ (guía en AWS Trainer) delante del nombre; ↗ (acceso) detrás.
     const marca = it.acceso ? ' ↗' : '';
     const nube = n.externo ? '☁ ' : '';
     const cos = Math.cos(it.ang);

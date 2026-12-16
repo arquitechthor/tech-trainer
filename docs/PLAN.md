@@ -1,8 +1,8 @@
-# Plan de trabajo: Tech Spider (`arquitechthor-spider`)
+# Plan de trabajo: Tech Trainer (`tech-trainer`)
 
 Web pública y estática para estudiar el mapa de tecnologías de un *Software Engineer*
-(`docs/tecnologias.md`), inspirada en `aws-cert-study`. Se publica con GitHub Pages en
-`https://arquitechthor.github.io/arquitechthor-spider/`.
+(`docs/tecnologias.md`), inspirada en `aws-trainer`. Se publica con GitHub Pages en
+`https://arquitechthor.github.io/tech-trainer/`.
 
 Este fichero sirve para **retomar el trabajo en cualquier momento**: antes de empezar una sesión
 lee "Estado actual"; al terminar, marca las tareas hechas, actualiza "Próximo paso" y añade una
@@ -36,26 +36,26 @@ línea al "Registro de sesiones".
   cola» en la cabecera de cada ficha escrita (`tema.js`; ya en la cola dice su posición y pulsarlo la quita),
   enlace «Cola» en el menú y página `cola.html` (`assets/cola.js`, noindex) con las fichas de la primera añadida a
   la última, la fecha de cada una, si ya está leída y "Quitar". Clave `spider.cola` (`{ id: fecha ISO }`),
-  sincronizada con la cuenta Kopi. Igual en aws-cert-study (`apuntes-aws.cola`, en Mi estudio › Cola).
+  sincronizada con la cuenta Kopi. Igual en aws-trainer (`apuntes-aws.cola`, en Mi estudio › Cola).
 - **Idiomas: inglés e italiano (2026-11-16, petición del usuario), solo planificado:** el español sigue
   siendo el idioma por defecto. Plan completo en [`docs/PLAN-IDIOMAS.md`](PLAN-IDIOMAS.md): traducción
   de interfaz, árbol, glosario, fichas y preguntas, y voces por idioma (lectura y audios de Kopi).
   Pendiente de que el usuario resuelva sus decisiones I1–I7.
-- **AWS completo en el mapa y progreso de Apuntes AWS (2026-11-11, decisión del usuario), publicado:**
-  la rama AWS tiene ya los **177 servicios** de aws-cert-study como nodos `externo`, agrupados en sus
+- **AWS completo en el mapa y progreso de AWS Trainer (2026-11-11, decisión del usuario), publicado:**
+  la rama AWS tiene ya los **177 servicios** de aws-trainer como nodos `externo`, agrupados en sus
   **19 categorías oficiales** y generados con `python scripts/importar_aws.py` desde
-  `aws-cert-study/data/servicios.json` y `categorias.json`. El mapa lee en solo lectura
-  `apuntes-aws.progreso` (✓ en los superados, insignia en el panel y "Superados en Apuntes AWS" en las
-  ramas), y en el radar AWS cuenta como **un solo tema** del área Nube. aws-cert-study tiene a su vez su
+  `aws-trainer/data/servicios.json` y `categorias.json`. El mapa lee en solo lectura
+  `apuntes-aws.progreso` (✓ en los superados, insignia en el panel y "Superados en AWS Trainer" en las
+  ramas), y en el radar AWS cuenta como **un solo tema** del área Nube. aws-trainer tiene a su vez su
   propia telaraña de AWS en Mi progreso. Ver 5.6 y 4.2.1. Pendiente de que el usuario lo pruebe en
   producción. Queda fuera, por ahora, que la cuenta Kopi de Spider traiga el progreso de AWS en un
-  dispositivo donde aún no se ha abierto aws-cert-study.
+  dispositivo donde aún no se ha abierto aws-trainer.
 - **Fase 1 completa (2026-11-02):** `data/nodos.json` generado (355 nodos: 13 áreas, 64 bloques,
-  277 temas; 12 accesos; 21 externos a aws-cert-study), iconos de las áreas y validador en verde
+  277 temas; 12 accesos; 21 externos a aws-trainer), iconos de las áreas y validador en verde
   (`python scripts/revisar_arbol.py`). Desde ahora **`data/nodos.json` es la fuente de verdad**.
 - El 2026-11-02 el usuario aceptó D2, D3, D5 y D7, decidió que la vista **Telaraña sea la
   predeterminada** y que AWS solo se **enlaza**.
-- **Decisiones cerradas (2026-11-02):** nombre **Tech Spider** (D1), cada tema existe una sola vez
+- **Decisiones cerradas (2026-11-02):** nombre **Tech Trainer** (D1), cada tema existe una sola vez
   (D4) y área 12 sin test **salvo Scrum**, que será detallado, evaluable y con certificación (D6).
   Licencia cambiada a CC BY-SA 4.0 (tarea 0.3).
 - **Pendiente de datos del usuario:** sus propuestas de temáticas para fases posteriores (ver
@@ -91,9 +91,9 @@ línea al "Registro de sesiones".
   nodo existente o si hace falta uno nuevo (registrarlo en 4.2.1). El repaso de términos sin explicar ya no es una tarea aparte: la regla
   "cada ficha se entiende sola" se aplica siempre, al escribir o tocar cualquier ficha.
 - **Tarea 2.6 casi cerrada (2026-11-03):**
-  enlaces publicados en `kopi-web`, `aws-cert-study`, `arquitechthor.github.io` y
+  enlaces publicados en `kopi-web`, `aws-trainer`, `arquitechthor.github.io` y
   `kopi-chess`; falta `kopi-docs/politicas.md`, que no está versionado y vive en otro ordenador: se
-  actualiza cuando se trabaje allí (política "Mismo menú y pie": añadir Tech Spider a la lista).
+  actualiza cuando se trabaje allí (política "Mismo menú y pie": añadir Tech Trainer a la lista).
 - **Fichas leídas (2026-11-04):** "Marcar como leída" en cada ficha escrita, sugerencia al llegar al
   final del texto o al terminar "Escuchar", ✓/↻ en la Telaraña, las Cajas, "Qué contiene" y
   "Relacionados", filtro Estado → "Mi lectura" (leídas, sin leer, actualizadas) y "Fichas leídas
@@ -103,7 +103,7 @@ línea al "Registro de sesiones".
 - **Tema nuevo (2026-11-06):** Reasoning Models bajo LLMs, con ficha publicada y 9 preguntas, y
   concepto "Sistema 1 y Sistema 2" en el glosario. Pendiente de revisión del usuario.
 - **Cuenta Kopi (2026-11-06), decisión del usuario:** el progreso se puede guardar también en la
-  cuenta Kopi (4.5.1, tareas 5.7 y 5.8), en Tech Spider **y en aws-cert-study** (hecho el mismo día a
+  cuenta Kopi (4.5.1, tareas 5.7 y 5.8), en Tech Trainer **y en aws-trainer** (hecho el mismo día a
   petición del usuario). Exportar/Importar, descartado. Código terminado y subido en los tres repos;
   **falta la parte de AWS y la prueba real**, que se hacen desde otro ordenador (en el de trabajo no
   hay AWS CLI). Pasos exactos en "Cuenta Kopi: cómo terminarlo" justo debajo.
@@ -127,7 +127,7 @@ línea al "Registro de sesiones".
 
 #### Cuenta Kopi: cómo terminarlo (lista para retomar en otro ordenador)
 
-Repos (en el otro ordenador las rutas pueden cambiar): `arquitechthor-spider`, `aws-cert-study` y
+Repos (en el otro ordenador las rutas pueden cambiar): `tech-trainer`, `aws-trainer` y
 `kopi/kopi-media-admin`. Estado al subirlo (2026-11-06): commits con el código en los tres; en
 `kopi-media-admin` el push hizo fallar el job de Lambdas del CI para `kopi-getStudyProgress`,
 `kopi-saveStudyProgress` y `kopi-deleteStudyProgress`, porque aún no existen (el CI solo actualiza
@@ -141,8 +141,8 @@ funciones existentes): **es lo esperado** y lo arregla el paso 2 (que sube su c�
    cambia `$domainPrefix` en el script y repite. Si el User Pool está en el plan Lite, el script usa la
    interfaz clásica de login (en inglés) en vez de la gestionada v2; vale igual.
 3. Al final imprime **Dominio de login** y **Client ID**. Ponlos en `CONFIG.dominio` y
-   `CONFIG.clientId` de `assets/cuenta.js` en **los dos** repos de webs (Tech Spider y aws-cert-study) y
-   en `kopi-media-admin/config/cognito-values.txt`. En Tech Spider ejecuta después
+   `CONFIG.clientId` de `assets/cuenta.js` en **los dos** repos de webs (Tech Trainer y aws-trainer) y
+   en `kopi-media-admin/config/cognito-values.txt`. En Tech Trainer ejecuta después
    `python scripts/versionar.py` y `python scripts/revisar_arbol.py`.
 4. Prueba en local: `python -m http.server 8765` en cada repo (de uno en uno; el puerto 8765 está
    registrado como URL de vuelta y en el CORS) y abre `http://localhost:8765/cuenta.html`:
@@ -157,11 +157,11 @@ funciones existentes): **es lo esperado** y lo arregla el paso 2 (que sube su c�
      estudio no puede leer nada más de Kopi. Y la app Angular (`app.kopitools.link`) debe seguir
      funcionando como siempre.
 5. Commit y push de los tres repos. Repite la prueba en producción
-   (`https://arquitechthor.github.io/arquitechthor-spider/cuenta.html` y
-   `https://arquitechthor.github.io/aws-cert-study/cuenta.html`); entrar en una debe valer en la otra.
-6. Pendiente aparte: mencionar el progreso de Tech Spider y Apuntes AWS en la política de privacidad de
+   (`https://arquitechthor.github.io/tech-trainer/cuenta.html` y
+   `https://arquitechthor.github.io/aws-trainer/cuenta.html`); entrar en una debe valer en la otra.
+6. Pendiente aparte: mencionar el progreso de Tech Trainer y AWS Trainer en la política de privacidad de
    Kopi Tools (`kopi-web/legal/privacidad.html`).
-7. Marca 5.7 y 5.8 aquí y actualiza "Estado actual" de este PLAN y del de aws-cert-study.
+7. Marca 5.7 y 5.8 aquí y actualiza "Estado actual" de este PLAN y del de aws-trainer.
 - **Java moderno (2026-11-19), primer tema de la cola de Kopi Chess:** ficha `temas/modern-java.html`
   (de Java 8 a 25, una sección por novedad, caso real de Kopi Chess y caché AOT medida) con 14
   preguntas sin Kopi Chess. Sin probar en navegador en local (no se permitió levantar el servidor):
@@ -169,21 +169,21 @@ funciones existentes): **es lo esperado** y lo arregla el paso 2 (que sube su c�
 - **Concurrencia (2026-11-19), segundo tema de la cola:** ficha `temas/concurrency.html` con 13
   preguntas sin Kopi Chess. Sin probar en navegador en local: comprobar en producción. Siguiente: la 3
   de la cola (`testcontainers`).
-- **Temas de AIF-C01 para Apuntes AWS (2026-11-20, pedido por el usuario):** primer paso del plan conjunto
-  con aws-cert-study (su `PLAN.md`, "AIF-C01, conceptos en Tech Spider"). Publicadas 8 fichas del área IA
+- **Temas de AIF-C01 para AWS Trainer (2026-11-20, pedido por el usuario):** primer paso del plan conjunto
+  con aws-trainer (su `PLAN.md`, "AIF-C01, conceptos en Tech Trainer"). Publicadas 8 fichas del área IA
   con 83 preguntas, todas con `"certificaciones": ["AIF-C01"]` y `"dominio"` (nombres en español de
-  `aws-cert-study/data/certificaciones.json`): `tokens-context-window`, `prompt-engineering`,
+  `aws-trainer/data/certificaciones.json`): `tokens-context-window`, `prompt-engineering`,
   `hallucinations`, `rag`, `fine-tuning`, `model-selection` y dos nodos nuevos, `model-evaluation-metrics`
   (bajo `artificial-intelligence`) y `responsible-ai` (bajo `ai-security-governance`). Contenido
   alineado con la guía del examen v1.2 (29/10/2026). Casos reales de Prompt Quest y Kopi (no hay IA en Kopi
   Chess). Sin probar en navegador (no se permitió levantar el servidor): comprobar en producción.
   **Paso 3 hecho el mismo día:** 63 preguntas de las fichas de IA ya publicadas etiquetadas con AIF-C01 y su
   dominio (IA, ML, DL, IA generativa, LLMs, agentes, razonamiento y muestreo; se dejan fuera Spring AI, IA
-  simbólica, la definición de la OCDE y los detalles internos de las redes). Tech Spider tiene 146 preguntas
+  simbólica, la definición de la OCDE y los detalles internos de las redes). Tech Trainer tiene 146 preguntas
   de AIF-C01: IA y ML 30, IA generativa 39, aplicaciones 55, IA responsable 13, seguridad 9.
-  **Paso 4 hecho el mismo día:** el simulacro de AIF-C01 de aws-cert-study lee en solo lectura estas
+  **Paso 4 hecho el mismo día:** el simulacro de AIF-C01 de aws-trainer lee en solo lectura estas
   preguntas desde los temas que lista su `data/spider.json`. **Si se etiqueta con AIF-C01 un tema nuevo,
-  hay que añadirlo a ese fichero.** **Paso 5 hecho el mismo día:** aws-cert-study tiene la página
+  hay que añadirlo a ese fichero.** **Paso 5 hecho el mismo día:** aws-trainer tiene la página
   "Conceptos › AIF-C01" (`conceptos-aif-c01.html`), que enlaza a estas fichas con su nombre, frase y número de
   preguntas: **si se publica, renombra o etiqueta un tema de IA para AIF-C01, ejecutar allí
   `python scripts/generar_conceptos.py --escribir`.** Plan conjunto de AIF-C01 completo.
@@ -211,7 +211,7 @@ funciones existentes): **es lo esperado** y lo arregla el paso 2 (que sube su c�
    bloque o un área entera (las preguntas de todos sus descendientes).
 4. **Certificaciones temáticas (futuro):** Java OCP, Spring Professional, CKAD, Terraform, etc.,
    como "lentes" sobre el mismo mapa (qué temas entran y con qué peso) y con simulacro propio.
-5. **Mismo estilo y reglas que `aws-cert-study`:** HTML/CSS/JS sin build, GitHub Pages, menú y pie
+5. **Mismo estilo y reglas que `aws-trainer`:** HTML/CSS/JS sin build, GitHub Pages, menú y pie
    comunes, todo en español, progreso solo en el navegador.
 
 ### Lo que el árbol nos dice (análisis de `docs/tecnologias.md`)
@@ -223,14 +223,14 @@ funciones existentes): **es lo esperado** y lo arregla el paso 2 (que sube su c�
 | Profundidad | variable: la mayoría termina en el nivel 3, pero hay ramas de 4 (Java, Spring Data, Resilience Patterns, AWS, Domain Knowledge) y una de 2 (TypeScript, sin hijos) |
 | Duplicados exactos | `SOLID`, `Code Reviews`, `Spring Security` aparecen en dos sitios |
 | Duplicados con otro nombre | `Object-Oriented Programming (OOP)` / `Object-Oriented Programming`; `HTTP Fundamentals` / `HTTP / HTTPS`; `Amazon SQS` / `SQS`; `Amazon EventBridge` / `EventBridge`; `AWS Cognito` / `Cognito`; `AWS CloudFormation` / `CloudFormation`; `DynamoDB (Key-Value / Document)` / `DynamoDB`; `Spring Data JPA` ≈ `Jakarta Persistence (JPA)` (relacionados, no iguales) |
-| Solapamiento con `aws-cert-study` | toda la rama "Amazon Web Services" (19 servicios) y los servicios sueltos de otras ramas (SQS, EventBridge, Cognito, CloudFormation, CDK, DynamoDB) ya tienen guía y preguntas allí |
+| Solapamiento con `aws-trainer` | toda la rama "Amazon Web Services" (19 servicios) y los servicios sueltos de otras ramas (SQS, EventBridge, Cognito, CloudFormation, CDK, DynamoDB) ya tienen guía y preguntas allí |
 | Nodos no técnicos | área 12 (Comunicación, Liderazgo, Idiomas, Dominios de negocio): se evalúan mal con test; ver D6. **Scrum es la excepción**: detallado, evaluable y con certificación |
 
 Consecuencias para el diseño:
 - El modelo de datos tiene que admitir **un tema en varios sitios del mapa** (un nodo, un sitio
   "principal" y "accesos" en los demás) para no duplicar guías, preguntas ni progreso.
 - El mapa no puede asumir profundidad fija: la navegación es recursiva.
-- Los nodos de AWS son **enlaces** a `aws-cert-study`, no guías nuevas ni preguntas (decisión
+- Los nodos de AWS son **enlaces** a `aws-trainer`, no guías nuevas ni preguntas (decisión
   del usuario; ver 5.6).
 
 ---
@@ -239,23 +239,23 @@ Consecuencias para el diseño:
 
 | Tema | Decisión |
 |---|---|
-| Stack | HTML/CSS/JS puro, sin framework, sin build, sin `package.json`, igual que `aws-cert-study` y `kopi-web`. Las librerías, si hacen falta, en copia local en `assets/vendor/` (sin CDN ni peticiones a terceros), como jsPDF en `aws-cert-study`. |
+| Stack | HTML/CSS/JS puro, sin framework, sin build, sin `package.json`, igual que `aws-trainer` y `kopi-web`. Las librerías, si hacen falta, en copia local en `assets/vendor/` (sin CDN ni peticiones a terceros), como jsPDF en `aws-trainer`. |
 | Hosting | GitHub Pages desde `main` / raíz, con `.nojekyll`. Sin workflow: cada push a `main` despliega. Sin PRs (política "Desarrollo directo a main"). |
-| Rutas | Siempre **relativas** (la web vive bajo `/arquitechthor-spider/`). Un `assets/datos.js` resuelve las rutas desde su propio `<script src>`, como `AwsDatos`. |
-| Estilo | Paleta y componentes de `aws-cert-study/styles.css` (que a su vez vienen de `kopi-web`), **copiados**: los repos son independientes. Tema oscuro como el resto de webs. |
+| Rutas | Siempre **relativas** (la web vive bajo `/tech-trainer/`). Un `assets/datos.js` resuelve las rutas desde su propio `<script src>`, como `AwsDatos`. |
+| Estilo | Paleta y componentes de `aws-trainer/styles.css` (que a su vez vienen de `kopi-web`), **copiados**: los repos son independientes. Tema oscuro como el resto de webs. |
 | Idioma | Interfaz y apuntes en **español**. Los nombres de tecnologías se quedan como los usa su proyecto (Spring Boot, Kubernetes); los nombres de áreas y bloques llevan traducción con el original como referencia: "Diseño de software (*Software Design Principles*)". |
 | Fuente de verdad | `data/nodos.json` (lista plana). `docs/tecnologias.md` queda como origen histórico; tras la importación inicial se edita el JSON, no el `.md`. |
-| Progreso | En el navegador (`localStorage`, prefijo `spider.`) y, **opcionalmente, en la cuenta Kopi** del usuario (decisión del usuario, 2026-11-06, ver 4.5.1): el código público no es un problema mientras no se filtren datos privados de Kopi. Sin cuenta la web funciona igual. Si funciona, la misma estrategia (opción A, login gestionado de Cognito con PKCE) se lleva a aws-cert-study. Descartado "Exportar / Importar" (JSON). |
-| Preguntas | **Mismo formato y mismo componente** que `aws-cert-study` (`preguntas.js`: `unica`, `multiple`, `ordenar`, `emparejar`, `dificil`), con campos añadidos (ver 4.3). Siempre **originales**: nunca preguntas reales de exámenes (NDA de Oracle, Broadcom, CNCF, HashiCorp…). |
+| Progreso | En el navegador (`localStorage`, prefijo `spider.`) y, **opcionalmente, en la cuenta Kopi** del usuario (decisión del usuario, 2026-11-06, ver 4.5.1): el código público no es un problema mientras no se filtren datos privados de Kopi. Sin cuenta la web funciona igual. Si funciona, la misma estrategia (opción A, login gestionado de Cognito con PKCE) se lleva a aws-trainer. Descartado "Exportar / Importar" (JSON). |
+| Preguntas | **Mismo formato y mismo componente** que `aws-trainer` (`preguntas.js`: `unica`, `multiple`, `ordenar`, `emparejar`, `dificil`), con campos añadidos (ver 4.3). Siempre **originales**: nunca preguntas reales de exámenes (NDA de Oracle, Broadcom, CNCF, HashiCorp…). |
 | Contenido | Sin copiar documentación: se resume con palabras propias y se enlaza la fuente. Lo literal, corto y en `<blockquote>` con `<cite>`. |
 | Logos | **Sin logos de terceros** (Java, Spring, Docker… son marcas con normas propias). Cada área tiene un color y un icono propio sencillo en SVG; los temas se identifican por nombre. |
-| AWS | **Decidido por el usuario (2026-11-02):** los temas de AWS viven en su web dedicada (`aws-cert-study`) y aquí solo se **enlazan**: ni apuntes ni preguntas propias, y no se evalúan en esta web. **Ampliado el 2026-11-11:** todos sus servicios están en el mapa y su progreso de allí se muestra aquí en solo lectura (ver 5.6). Descartados marcar un "4" de autoevaluación al aprobar allí, quitar AWS de Spider y fusionar las dos webs. |
+| AWS | **Decidido por el usuario (2026-11-02):** los temas de AWS viven en su web dedicada (`aws-trainer`) y aquí solo se **enlazan**: ni apuntes ni preguntas propias, y no se evalúan en esta web. **Ampliado el 2026-11-11:** todos sus servicios están en el mapa y su progreso de allí se muestra aquí en solo lectura (ver 5.6). Descartados marcar un "4" de autoevaluación al aprobar allí, quitar AWS de Spider y fusionar las dos webs. |
 | Vista predeterminada | **Decidido por el usuario (2026-11-02):** la **Telaraña** es la vista por defecto (es la temática del proyecto); las Cajas quedan como vista alternativa. |
-| Licencia | **CC BY-SA 4.0** (D2, aceptada el 2026-11-02), igual que `aws-cert-study`; sustituye a la GPL-3.0 inicial. |
-| Pie común | Enlace en `.footer-sitios` de las cuatro webs: "Kopi Tools · Apuntes AWS · Tech Spider · Kopi Chess · Prompt Quest · Sobre mí", y actualizar `kopi-docs/politicas.md`, `kopi/CLAUDE.md` (tabla de proyectos) y la web personal (D3, aceptada el 2026-11-02). |
+| Licencia | **CC BY-SA 4.0** (D2, aceptada el 2026-11-02), igual que `aws-trainer`; sustituye a la GPL-3.0 inicial. |
+| Pie común | Enlace en `.footer-sitios` de las cuatro webs: "Kopi Tools · AWS Trainer · Tech Trainer · Kopi Chess · Prompt Quest · Sobre mí", y actualizar `kopi-docs/politicas.md`, `kopi/CLAUDE.md` (tabla de proyectos) y la web personal (D3, aceptada el 2026-11-02). |
 | Orden del contenido | **Decidido por el usuario (2026-11-19):** no se avanza por ramas (toda la profundidad de Java, luego Spring…) sino con **temas sueltos y relevantes de distintas áreas** (p. ej. lambdas de Java 8, Spring AI, caché en Java 25), **priorizando lo que se pueda sacar de los proyectos personales** (Kopi Chess, Kopi, Prompt Quest), con ejemplos reales como en SOLID o arquitectura limpia. Sustituye a la cola por rutas de la Fase 7. |
 | Contenido inicial | **Java y Spring son los temas fundacionales** del proyecto (D5, aceptada el 2026-11-02): ruta Java → Testing con Java → Spring → JPA/Hibernate, todos con `prioridad: 1`. |
-| Nombre | **Tech Spider** (D1, elegido por el usuario el 2026-11-02 entre varias propuestas en inglés con *Spider*). Es el nombre visible (título, marca del menú, pie común); el repo sigue siendo `arquitechthor-spider`. |
+| Nombre | **Tech Trainer** (D1, elegido por el usuario el 2026-11-02 entre varias propuestas en inglés con *Spider*). Es el nombre visible (título, marca del menú, pie común); el repo sigue siendo `tech-trainer`. |
 | Un tema, un sitio | **Cada tema existe una sola vez** (D4, aceptada el 2026-11-02): los duplicados del árbol, con el mismo nombre o con otro, se fusionan en un nodo con su ubicación principal y "accesos ↗" en las demás (tabla 4.2). |
 | Temas no técnicos | Área 12 con apuntes breves y **solo autoevaluación** (`evaluable: false`) (D6, aceptada el 2026-11-02), **excepto Scrum**: guía detallada (roles, eventos, artefactos, compromisos, valores, escalado), preguntas como cualquier tema técnico y **certificación temática** propia (p. ej. Professional Scrum Master I de Scrum.org; por verificar al llegar a la Fase 6). Kanban y Jira quedan con autoevaluación salvo que el usuario diga otra cosa. |
 | Ampliación del área 13 | **Aprobada por el usuario (2026-11-02)** con los ajustes propuestos y ya aplicada en `docs/tecnologias.md`: el área pasa a llamarse **AI Engineering** ("Ingeniería de IA") con 5 bloques (Artificial Intelligence, AI-Assisted Software Engineering, AI Integration, AI in Production (LLMOps), AI Security & Governance). Detalle en "Cambios al árbol". |
@@ -274,7 +274,7 @@ Consecuencias para el diseño:
 ### 4.1 Estructura de ficheros
 
 ```
-arquitechthor-spider/
+tech-trainer/
 ├── index.html                # portada = mapa interactivo (telaraña / cajas) + panel de detalle
 ├── tema.html                 # página genérica de un nodo (?id=): resumen de un bloque o "Próximamente"
 ├── evaluacion.html           # test de un tema, bloque o área (?id=&n=10) y repaso de falladas (?repaso=1)
@@ -298,7 +298,7 @@ arquitechthor-spider/
 │   ├── cajas.js              # vista "Cajas" (alternativa, tarea 3.6)
 │   ├── general.js            # "Vista general": árbol radial completo (pantallas anchas, tarea 3.9)
 │   ├── radar.js              # radar "Mi telaraña" (nivel y tests por área) en SVG propio (tarea 3.8)
-│   ├── preguntas.js          # copiado de aws-cert-study (window.SpiderPreguntas)
+│   ├── preguntas.js          # copiado de aws-trainer (window.SpiderPreguntas)
 │   ├── quiz.js               # test al final de cada guía
 │   ├── evaluacion.js         # test por rama y repaso
 │   ├── simulacro.js          # Fase 6
@@ -312,7 +312,7 @@ arquitechthor-spider/
 │   ├── importar_arbol.py     # tecnologias.md → nodos.json (hecho; solo con --forzar lo rehace)
 │   ├── revisar_arbol.py      # validador del árbol (ver 4.4)
 │   ├── revisar_preguntas.py  # validador de preguntas
-│   ├── revisar_texto.py      # siglas con tooltip y enlaces entre temas (adaptado de aws-cert-study)
+│   ├── revisar_texto.py      # siglas con tooltip y enlaces entre temas (adaptado de aws-trainer)
 │   └── generar_sitemap.py
 ├── docs/
 │   ├── tecnologias.md        # árbol original
@@ -345,7 +345,7 @@ Ejemplos reales (un área, un tema con acceso y un tema externo):
 { "id": "sqs", "nombre": "SQS", "tipo": "tema", "padre": "aws-messaging", "area": "cloud",
   "accesos": ["messaging-event-streaming"], "estado": "pendiente", "evaluable": false,
   "prioridad": 2, "alias": ["Amazon SQS"],
-  "externo": { "sitio": "aws-cert-study", "id": "sqs", "url": "../aws-cert-study/servicios/sqs.html" } }
+  "externo": { "sitio": "aws-trainer", "id": "sqs", "url": "../aws-trainer/servicios/sqs.html" } }
 ```
 
 Los campos opcionales **se omiten** cuando están vacíos o tienen su valor por defecto (`accesos`,
@@ -354,23 +354,23 @@ Los campos opcionales **se omiten** cuando están vacíos o tienen su valor por 
 
 | Campo | Uso |
 |---|---|
-| `id` | kebab-case, único, estable (es la URL y la clave del progreso; **nunca se renombra** tras publicar). En inglés, derivado del nombre; los de AWS coinciden con los de aws-cert-study. |
+| `id` | kebab-case, único, estable (es la URL y la clave del progreso; **nunca se renombra** tras publicar). En inglés, derivado del nombre; los de AWS coinciden con los de aws-trainer. |
 | `tipo` | `raiz`, `area`, `bloque` o `tema`. **`bloque`** = nodo que agrupa, con **ficha de presentación** pero sin preguntas propias (se evalúa su rama, ver 5.2): los hijos directos de un área y algunos de nivel 3 (las 7 categorías de AWS, Java Ecosystem de IA y Domain Knowledge); se muestra con `tema.html?id=`. **`tema`** = nodo con guía propia, tenga hijos o no (Java, Spring Data, LLMs…); TypeScript es un tema colgado directamente del área. Solo los temas llevan `evaluable` y `prioridad`; `estado`, `revisado` y `volatil` los llevan los temas y, cuando se publica su ficha, también áreas y bloques. |
 | `padre` | ubicación principal en el mapa. |
 | `accesos` | otros padres donde el nodo aparece como **acceso** (borde discontinuo y ↗, lleva al nodo real). Resuelve los duplicados sin copiar progreso ni preguntas: `solid` vive en "Principios de diseño" y tiene acceso en "Principios de arquitectura". En el padre del acceso se pinta **después de sus hijos propios**. |
 | `area` | área de nivel 1; redundante con `padre` pero ahorra recorridos y el validador la comprueba. |
 | `nombreCorto` | solo en áreas, obligatorio, como mucho 14 caracteres (Fundamentos, Testing, Backend, APIs, Datos, Arquitectura, Seguridad, DevOps, Nube, Observabilidad, Frontend, Profesional, IA): lo usa la telaraña en móvil, donde los 13 nombres completos no caben alrededor del centro. |
 | `color` | solo en áreas (`#rrggbb`): 13 tonos repartidos por el círculo cromático con la misma luminosidad (HSL, L 65 %, S 80 %), legibles sobre el fondo oscuro. El icono está en `assets/iconos/areas/<id>.svg` (trazo `currentColor`, para usar como máscara CSS o en línea). |
-| `frase` | 60–90 caracteres, qué es en una frase, sin repetir palabras de 4 letras o más del `nombre` ni el id (mismo criterio que `revisar_frases.py` de aws-cert-study). **Obligatoria en áreas y en sus hijos directos** (ya escritas); en el resto de temas, al publicarlos. Se ve en el mapa al pasar el ratón y en el panel de detalle. |
+| `frase` | 60–90 caracteres, qué es en una frase, sin repetir palabras de 4 letras o más del `nombre` ni el id (mismo criterio que `revisar_frases.py` de aws-trainer). **Obligatoria en áreas y en sus hijos directos** (ya escritas); en el resto de temas, al publicarlos. Se ve en el mapa al pasar el ratón y en el panel de detalle. |
 | `estado` | `pendiente` (página "Próximamente") o `publicado` (existe `temas/<id>.html`). |
 | `evaluable` | `false` para nodos sin test (área 12 salvo Scrum, y los `externo` de AWS): solo autoevaluación. |
-| `externo` | `{ "sitio": "aws-cert-study", "id": "s3", "url": "../aws-cert-study/servicios/s3.html" }` para los temas cuya guía vive en otra web (los de AWS). Un nodo `externo` es siempre `evaluable: false` y no tiene `temas/<id>.html` ni preguntas aquí. |
+| `externo` | `{ "sitio": "aws-trainer", "id": "s3", "url": "../aws-trainer/servicios/s3.html" }` para los temas cuya guía vive en otra web (los de AWS). Un nodo `externo` es siempre `evaluable: false` y no tiene `temas/<id>.html` ni preguntas aquí. |
 | `relacionados` | enlaces "ver también" en la guía y líneas finas en la vista telaraña. |
 | `certificaciones` | atajo de lectura; la verdad está en `certificaciones.json` (el validador comprueba que coinciden). |
 | `prioridad` | 1–3, para ordenar la cola de contenido y ofrecer el filtro "Lo esencial". |
 | `revisado` | fecha (`AAAA-MM-DD`) de la última revisión de la guía contra sus fuentes; obligatoria al publicar. La guía la muestra como "Revisado el …". |
 | `volatil` | `true` en temas que cambian rápido (toda el área 13, EU AI Act, GDPR, versiones de Java/Spring): el validador avisa si `revisado` tiene más de 6 meses. |
-| `audio` | `true` en un tema publicado cuya ficha tiene un resumen en audio servido desde Kopi (`<figure class="audio-recurso" data-kopi="<id del recurso>">` antes de "Qué es" y `assets/audio-kopi.js`, copiado de aws-cert-study). El panel del mapa muestra "🎧 Resumen en audio en su ficha" y el filtro Estado tiene "Con resumen en audio" (que incluye los servicios de AWS con `externo.audio`). El validador comprueba la ficha. |
+| `audio` | `true` en un tema publicado cuya ficha tiene un resumen en audio servido desde Kopi (`<figure class="audio-recurso" data-kopi="<id del recurso>">` antes de "Qué es" y `assets/audio-kopi.js`, copiado de aws-trainer). El panel del mapa muestra "🎧 Resumen en audio en su ficha" y el filtro Estado tiene "Con resumen en audio" (que incluye los servicios de AWS con `externo.audio`). El validador comprueba la ficha. |
 
 **Normalización en la importación (D4, aceptada: cada tema existe una sola vez):**
 
@@ -381,13 +381,13 @@ Los campos opcionales **se omiten** cuando están vacíos o tienen su valor por 
 | `Spring Security` (Spring Framework e IAM) | `spring-security` bajo Spring Framework + acceso en Identity & Access Management |
 | `Object-Oriented Programming (OOP)` (Java) y `Object-Oriented Programming` (Paradigms) | un nodo `oop` bajo Programming Paradigms + acceso en Java |
 | `HTTP Fundamentals` (Java Backend) y `HTTP / HTTPS` (Protocols) | `http` bajo Communication Protocols + acceso en Java Backend |
-| `Amazon SQS`, `Amazon EventBridge` (Messaging) y `SQS`, `EventBridge` (AWS) | nodo bajo AWS › Messaging, acceso en Messaging & Event Streaming; `externo` a aws-cert-study |
+| `Amazon SQS`, `Amazon EventBridge` (Messaging) y `SQS`, `EventBridge` (AWS) | nodo bajo AWS › Messaging, acceso en Messaging & Event Streaming; `externo` a aws-trainer |
 | `AWS Cognito` (IAM), `AWS CloudFormation` (IaC), `DynamoDB (Key-Value / Document)` (NoSQL) | igual: nodo en la rama AWS + accesos |
 | `TypeScript` (bloque sin hijos) | `tipo: tema` colgado directamente del área Frontend |
 | `Software Engineer` (raíz) | `raiz` (`software-engineer`), es el centro de la telaraña |
 | `1. Fundamentos de Ingeniería de Software` y `Programación` (los únicos en español en el `.md`) | `nombre` en inglés como el resto ("Software Engineering Fundamentals", "Programming") y el español en `nombreEs` |
-| `AWS CDK` (IaC) | también es `externo` a aws-cert-study (servicio `cdk`) |
-| `Amazon Web Services (AWS)` | bloque `aws` con `externo` a la portada de aws-cert-study |
+| `AWS CDK` (IaC) | también es `externo` a aws-trainer (servicio `cdk`) |
+| `Amazon Web Services (AWS)` | bloque `aws` con `externo` a la portada de aws-trainer |
 | `Spring AI` (AI Engineering › AI Integration › Java Ecosystem) | vive ahí + acceso en Spring Framework |
 | `GDPR` (7. Security › Compliance & Privacy) | vive ahí + acceso en AI Security & Governance (se muestra "GDPR (RGPD)") |
 
@@ -461,7 +461,7 @@ directamente en `data/nodos.json` (el importador ya no se usa; con `--forzar` se
 
 **2026-11-11: todos los servicios de AWS** (decisión del usuario, ver 5.6), con
 `scripts/importar_aws.py`:
-- La rama `aws` pasa de 7 bloques y 19 servicios a las **19 categorías de aws-cert-study** y sus
+- La rama `aws` pasa de 7 bloques y 19 servicios a las **19 categorías de aws-trainer** y sus
   **177 servicios** (`externo`, `evaluable: false`). Bloques que conservan el id: `aws-compute`
   (Computación), `aws-storage` (Almacenamiento), `aws-databases` (Base de datos), `aws-networking`
   (Redes y entrega de contenido), `aws-messaging` (Integración de aplicaciones), `aws-security`
@@ -469,10 +469,10 @@ directamente en `data/nodos.json` (el importador ya no se usa; con `--forzar` se
   `aws-analytics`, `aws-business-applications`, `aws-cloud-financial-management`, `aws-containers`,
   `aws-customer-enablement`, `aws-developer-tools`, `aws-end-user-computing`, `aws-frontend-web-mobile`,
   `aws-iot`, `aws-machine-learning`, `aws-media-services` y `aws-migration-and-transfer`.
-- ECS y EKS pasan de Computación a Contenedores, como en aws-cert-study. `cdk` sigue en `iac` con un
+- ECS y EKS pasan de Computación a Contenedores, como en aws-trainer. `cdk` sigue en `iac` con un
   acceso nuevo en `aws-operations`.
 - Los 20 servicios que ya estaban pasan a `prioridad: 1`; todos los servicios llevan la frase de
-  aws-cert-study y el nombre largo en `alias`. Nueva frase del bloque `aws`. 527 nodos, 13 accesos.
+  aws-trainer y el nombre largo en `alias`. Nueva frase del bloque `aws`. 527 nodos, 13 accesos.
 
 **2026-11-07: Terraform y sus ancestros** (petición del usuario):
 - Publicadas la ficha de **Terraform** (10 preguntas, con frase nueva) y las presentaciones de
@@ -501,7 +501,7 @@ directamente en `data/nodos.json` (el importador ya no se usa; con `--forzar` se
 multihilo», alias y relacionados recíprocos con `reactive-programming`, `spring-webflux` e
 `isolation-levels` (además de `modern-java`). Sin nodos nuevos.
 
-**2026-11-20: temas de AIF-C01 publicados** (plan conjunto con aws-cert-study):
+**2026-11-20: temas de AIF-C01 publicados** (plan conjunto con aws-trainer):
 - Publicados con `nombreEs`, frase, alias y `revisado`: `tokens-context-window` («Tokens y ventana de
   contexto»), `prompt-engineering` («Ingeniería de prompts»), `hallucinations` («Alucinaciones»), `rag`
   («Generación aumentada por recuperación»), `fine-tuning` («Ajuste fino») y `model-selection` («Selección de
@@ -524,9 +524,9 @@ tema directo del área `architecture` (delante de `architectural-styles`), con a
 relacionados recíprocos con `integration-testing` y `docker`. Sin nodos nuevos.
 
 **2026-11-26: Aprendizaje automático: tema y categoría de AWS** (el usuario confundía las dos fichas): el bloque
-`aws-machine-learning` pasa de «Machine learning» (el nombre de aws-cert-study, sin traducir) a `nombreEs`
+`aws-machine-learning` pasa de «Machine learning» (el nombre de aws-trainer, sin traducir) a `nombreEs`
 «Aprendizaje automático», como los demás bloques; `importar_aws.py` lo conserva con `NOMBRE_ES_BLOQUE`, sin tocar
-aws-cert-study. Relacionados recíprocos `machine-learning` ↔ `aws-machine-learning` y, por coherencia,
+aws-trainer. Relacionados recíprocos `machine-learning` ↔ `aws-machine-learning` y, por coherencia,
 `containers` ↔ `aws-containers`. Sin nodos nuevos.
 
 **2026-11-27: Quarkus y nueve fichas para el día a día de backend con IA** (petición del usuario): nodo nuevo
@@ -559,7 +559,7 @@ POJO; CDI enlaza a su ficha. 560 nodos.
 
 ### 4.3 Preguntas: `data/preguntas/<id>.json`
 
-Formato de `aws-cert-study` sin cambios en lo común, para copiar `preguntas.js` tal cual:
+Formato de `aws-trainer` sin cambios en lo común, para copiar `preguntas.js` tal cual:
 
 ```json
 {
@@ -577,7 +577,7 @@ Formato de `aws-cert-study` sin cambios en lo común, para copiar `preguntas.js`
 }
 ```
 
-Diferencias con `aws-cert-study`:
+Diferencias con `aws-trainer`:
 - `certificaciones` y `dominio` son **opcionales** (la mayoría de temas no tiene certificación).
 - `nivel` 1–3 (básico, intermedio, avanzado) en lugar de solo `dificil`; `dificil: true` se
   mantiene como alias de `nivel: 3` para la etiqueta ⚠.
@@ -605,7 +605,7 @@ exactamente una raíz; un `padre` o `acceso` no existe (o el acceso está en su 
 ciclos; `area` no coincide con el ancestro de nivel 1; un área no tiene color `#rrggbb` o icono;
 un área o bloque no tiene hijos; falta la `frase` de un área o de un hijo directo de un área; una
 `frase` sale de 60–90 caracteres o repite palabras del nombre; un relacionado no existe o no es
-recíproco; un `externo` apunta a un id que no existe en `aws-cert-study/data/servicios.json` (si el
+recíproco; un `externo` apunta a un id que no existe en `aws-trainer/data/servicios.json` (si el
 repo hermano está en `../`), es evaluable o tiene guía o preguntas aquí; un nodo `publicado` no
 tiene `temas/<id>.html`, `frase` o `revisado`, o al revés (página sin publicar); un tema evaluable
 publicado tiene menos de 5 preguntas; hay páginas o ficheros de preguntas que no corresponden a
@@ -637,7 +637,7 @@ cuenta Kopi (4.5.1); "Exportar / Importar" (JSON) quedó descartado el 2026-11-0
 
 **Decisión del usuario (2026-11-06):** backend sí, con la cuenta Kopi, siempre que no haya
 filtración de datos privados de Kopi; login con la **opción A** (página de login gestionada de
-Cognito, Authorization Code + PKCE); si funciona, se propaga a aws-cert-study.
+Cognito, Authorization Code + PKCE); si funciona, se propaga a aws-trainer.
 
 - **Backend en `kopi-media-admin`:** tabla `kopi_study_progress` (PK `ownerId`, SK `site`), Lambdas
   `kopi-study/{get,save,delete}StudyProgress.mjs` en `GET/PUT/DELETE /study/{site}/progress`,
@@ -718,7 +718,7 @@ anillos concéntricos de fondo dibujan la tela.
   telaraña, las tarjetas de las 13 áreas** (icono, frase, bloques y número de temas): el área y
   cada bloque enlazan a la telaraña enfocada en ellos y la página sube al mapa.
 - **Cabecera de la portada (petición del usuario):** se mantiene el hero de la Fase 2 (etiqueta,
-  título, descripción y botones "Explorar la telaraña", "Ver las áreas" y "Apuntes AWS"), algo más
+  título, descripción y botones "Explorar la telaraña", "Ver las áreas" y "AWS Trainer"), algo más
   bajo, encima de la telaraña. Menú: Inicio · Telaraña · Áreas · Sobre mí.
 - **Implementación:** SVG generado a mano en `assets/telarana.js` (dos anillos = ángulos
   repartidos según el número de descendientes; no hace falta librería). Para la "Vista general"
@@ -756,10 +756,10 @@ anillos concéntricos de fondo dibujan la tela.
   nombre, `frase`, estado, mi autoevaluación (5 puntos clicables), progreso del test,
   certificaciones en las que entra, relacionados y botones **"Leer la guía"** y **"Evaluarme"**.
   En los nodos con hijos, "Evaluar esta rama (N preguntas)"; en los de AWS, solo
-  "Guía en Apuntes AWS ↗".
+  "Guía en AWS Trainer ↗".
 - **Color por** (selector): *área*, *progreso* (4 tonos, de gris "sin empezar" a verde
   "dominado") o *autoevaluación*. Leyenda siempre visible.
-- **Marcas:** ● progreso, ↗ acceso (el nodo vive en otra rama), ☁ guía en aws-cert-study,
+- **Marcas:** ● progreso, ↗ acceso (el nodo vive en otra rama), ☁ guía en aws-trainer,
   "Próximamente" atenuado (sigue siendo clicable).
 - **Buscador:** filtra en vivo por nombre, `alias` y `frase`; resalta los resultados y una lista
   desplegable salta al nodo (la Telaraña se recentra en su padre).
@@ -808,7 +808,7 @@ un tema:
 8. **Fuentes y documentación oficial.**
 9. **Evaluación** (`<div class="quiz" data-quiz="<id>">`) con 5–15 preguntas.
 
-Mismas reglas de contenido que aws-cert-study (enlazar la primera mención de otro tema por
+Mismas reglas de contenido que aws-trainer (enlazar la primera mención de otro tema por
 sección, nada copiado), con siglas y conceptos así:
 - **Siglas:** se escriben tal cual ("IA", "LLM"). `assets/siglas.js` las marca **al cargar** desde
   `data/glosario.json` (no hay `revisar_texto.py`): tooltip con el inglés y una explicación, y si la
@@ -824,7 +824,7 @@ sección, nada copiado), con siglas y conceptos así:
 `tema.html?id=` genérica: para un **bloque o área** muestra su descripción, sus hijos como
 tarjetas y "Evaluar esta rama"; para un **tema pendiente** muestra "Próximamente" con su frase,
 sus relacionados y un enlace al mapa; para un tema publicado redirige a `temas/<id>.html`; para
-uno `externo` enlaza a aws-cert-study.
+uno `externo` enlaza a aws-trainer.
 
 ### 5.3 Evaluación por tema y por rama (`evaluacion.html`)
 
@@ -833,7 +833,7 @@ uno `externo` enlaza a aws-cert-study.
   la rama, agrupadas por tema (`data-rama`). Cada respuesta cuenta en el progreso de su tema
   (`spider.progreso`), se responda donde se responda. Lo de abajo (muestra al azar, desglose,
   repaso, diagnóstico) sigue pendiente.
-- **Tema:** el test al final de cada guía (como aws-cert-study) y también en
+- **Tema:** el test al final de cada guía (como aws-trainer) y también en
   `evaluacion.html?id=<tema>`.
 - **Rama:** `evaluacion.html?id=<bloque|area>&n=10|20|40&nivel=1-3` saca preguntas al azar de
   todos los temas evaluables de la rama, **repartidas por tema** (como el simulacro reparte por
@@ -867,9 +867,9 @@ uno `externo` enlaza a aws-cert-study.
 - Cada dominio enlaza a **temas del mapa** (`temas`). Así una certificación es un **filtro del
   mapa** (resalta su temario y atenúa el resto), una **barra de preparación** (progreso de sus
   temas ponderado por peso) y un **simulacro** con preguntas repartidas por peso de dominio,
-  tiempo real y corrección por dominio (se adapta `simulacro.js` de aws-cert-study).
-- Las preguntas se etiquetan con `certificaciones` + `dominio` como en aws-cert-study.
-- Las certificaciones de AWS **no** se modelan aquí: se enlazan a aws-cert-study.
+  tiempo real y corrección por dominio (se adapta `simulacro.js` de aws-trainer).
+- Las preguntas se etiquetan con `certificaciones` + `dominio` como en aws-trainer.
+- Las certificaciones de AWS **no** se modelan aquí: se enlazan a aws-trainer.
 - Añadir una certificación nueva = una entrada en el JSON + preguntas etiquetadas; nada de código.
 - Antes de modelar cada una: verificar código, temario, pesos y duración con la guía oficial
   (cambian con frecuencia) y anotarlo en "Decisiones" con la fecha.
@@ -880,26 +880,26 @@ Menú (política común): marca a la izquierda; enlaces **Inicio** (mapa) · Eva
 Certificaciones (desde la Fase 6) · Mi progreso · **Sobre mí** (último). Pie con aviso legal,
 licencia y la línea `.footer-sitios` común (D3).
 
-### 5.6 Integración con aws-cert-study
+### 5.6 Integración con aws-trainer
 
 **Decisión del usuario (2026-11-02):** los temas de AWS van en su web dedicada y aquí solo se
 enlazan. **Ampliada el 2026-11-11** (decisión del usuario, buscando una experiencia unificada y sin
 redundancia): las dos webs se mantienen, cada una con su telaraña, y comparten el progreso.
 - **Todos los servicios en el mapa.** La rama `aws` se genera con `scripts/importar_aws.py` desde
-  `aws-cert-study/data/servicios.json` y `categorias.json` (aws-cert-study es la única fuente): un
+  `aws-trainer/data/servicios.json` y `categorias.json` (aws-trainer es la única fuente): un
   bloque por categoría oficial (19; los siete que ya existían conservan su id, p. ej. `aws-storage`) y
   un nodo `externo` por servicio, con su frase de allí y el nombre sin "Amazon"/"AWS" (el completo va en
   `alias`). El script conserva nombre, alias, accesos, relacionados y prioridad de los nodos que ya
   existían; `cdk` sigue en `iac` y gana un acceso a su categoría. Los 20 servicios que ya estaban
   tienen `prioridad: 1` ("Lo esencial"); los nuevos, 3. El validador falla si falta algún servicio de
-  aws-cert-study: al publicar uno allí, se ejecuta el script aquí.
-- Cada nodo de AWS lleva la marca ☁ y el panel de detalle ofrece "Ver la guía en Apuntes AWS ↗" (sin
+  aws-trainer: al publicar uno allí, se ejecuta el script aquí.
+- Cada nodo de AWS lleva la marca ☁ y el panel de detalle ofrece "Ver la guía en AWS Trainer ↗" (sin
   "Evaluarme": se evalúa allí).
 - **Progreso de allí, en solo lectura.** Las dos webs comparten origen (`arquitechthor.github.io`) y,
   por tanto, `localStorage`: `SpiderDatos.progresoAws()` lee `apuntes-aws.progreso` (nunca escribe).
   Un servicio superado allí ("finalizado": todas sus preguntas acertadas) lleva ✓ en el mapa; el panel
-  muestra "✓ Superado en Apuntes AWS el …" o "En curso: x de y acertadas", y las ramas, "Superados en
-  Apuntes AWS: x de y". **No** se convierte en un 4 de "Mi nivel": la autoevaluación sigue siendo del
+  muestra "✓ Superado en AWS Trainer el …" o "En curso: x de y acertadas", y las ramas, "Superados en
+  AWS Trainer: x de y". **No** se convierte en un 4 de "Mi nivel": la autoevaluación sigue siendo del
   usuario.
 - **AWS cuenta como un tema.** En "Mis tests" del radar, el bloque `aws` es un único tema del área
   Nube, con la media de sus categorías y, en cada una, la media de la parte acertada de sus servicios.
@@ -907,13 +907,13 @@ redundancia): las dos webs se mantienen, cada una con su telaraña, y comparten 
 - **Telaraña densa.** Con más de 100 nietos (la rama AWS) `telarana.js` agranda los anillos, reduce la
   letra del anillo exterior, da más hueco a las categorías pequeñas, intercala grandes y pequeñas y
   separa en vertical los nombres del anillo 1 que se pisarían. El resto del mapa no cambia.
-- **Audios:** los servicios con `"audio": true` en aws-cert-study llevan `externo.audio` y, en el
-  panel, la insignia "🎧 Resumen en audio en su guía" (solo enlaza: el audio vive en aws-cert-study y
+- **Audios:** los servicios con `"audio": true` en aws-trainer llevan `externo.audio` y, en el
+  panel, la insignia "🎧 Resumen en audio en su guía" (solo enlaza: el audio vive en aws-trainer y
   este lo lee de la API pública de Kopi al pulsar "Escuchar"). De momento, S3 y CodeArtifact.
-- **En aws-cert-study:** "Mi telaraña de AWS" en Mi progreso, con una copia de `telarana.js`
+- **En aws-trainer:** "Mi telaraña de AWS" en Mi progreso, con una copia de `telarana.js`
   (`AwsTelarana`): si se arregla el dibujo, hay que llevarlo a los dos repos.
 - **Pendiente:** con la cuenta Kopi, el progreso de AWS solo llega a Spider en un dispositivo donde ya
-  se ha abierto aws-cert-study (cada web sincroniza solo sus claves). Se podría hacer que `cuenta.js`
+  se ha abierto aws-trainer (cada web sincroniza solo sus claves). Se podría hacer que `cuenta.js`
   de Spider lo descargue en solo lectura.
 
 ---
@@ -921,7 +921,7 @@ redundancia): las dos webs se mantienen, cada una con su telaraña, y comparten 
 ## 6. Fases y tareas
 
 ### Fase 0: alcance y decisiones
-- [x] 0.1 Analizar `docs/tecnologias.md` y `aws-cert-study`; redactar este plan.
+- [x] 0.1 Analizar `docs/tecnologias.md` y `aws-trainer`; redactar este plan.
 - [x] 0.2 El usuario resuelve D1–D7 (2026-11-02).
 - [x] 0.3 Cambiar la licencia a CC BY-SA 4.0 (LICENSE + README), aceptada en D2.
 
@@ -945,7 +945,7 @@ Completa el 2026-11-02.
 
 ### Fase 2: esqueleto publicado
 - [x] 2.1 `styles.css` (base, menú, botones, hero, tarjetas, chips, siglas, páginas interiores y
-      pie de aws-cert-study, sin lo específico de AWS, más las tarjetas de área) y `nav.js` copiados;
+      pie de aws-trainer, sin lo específico de AWS, más las tarjetas de área) y `nav.js` copiados;
       menú ("Inicio · Áreas · Sobre mí" por ahora) y pie con la línea común de cuatro webs.
       `siglas.js` se trae en la Fase 4, cuando haya glosario y páginas que lo usen.
 - [x] 2.2 `assets/datos.js` (`SpiderDatos`): carga de `nodos.json` con rutas relativas y caché,
@@ -957,14 +957,14 @@ Completa el 2026-11-02.
       PNG generados de él con Chrome sin interfaz. Portada provisional con las 13 áreas
       (`assets/inicio.js`), probada a escritorio y a 375 px (sin scroll horizontal).
 - [x] 2.5 GitHub Pages activado (main / raíz) y URL publicada comprobada.
-- [ ] 2.6 Fuera del repo. Hecho: fila de Tech Spider en la tabla de `kopi/CLAUDE.md` (y en el
+- [ ] 2.6 Fuera del repo. Hecho: fila de Tech Trainer en la tabla de `kopi/CLAUDE.md` (y en el
       párrafo de dominios). **2026-11-03 (publicado):** enlace en el `.footer-sitios`
-      de `kopi-web`, `aws-cert-study` (incluida `plantillas/servicio.html`),
+      de `kopi-web`, `aws-trainer` (incluida `plantillas/servicio.html`),
       `arquitechthor.github.io` y `kopi-chess` (plantilla Thymeleaf, clave `sites.techSpider` y
-      `HomePageTest`); en la web personal, además, sección `#tech-spider`, entrada en "Mis
-      proyectos" y botón en `#proyectos`. El pie común ya era "Kopi Tools · Apuntes AWS · Kopi
-      Chess · Prompt Quest · Sobre mí"; queda **"Kopi Tools · Apuntes AWS · Tech Spider · Kopi
-      Chess · Prompt Quest · Sobre mí"** (también en el pie de Tech Spider). Prompt Quest no
+      `HomePageTest`); en la web personal, además, sección `#tech-trainer`, entrada en "Mis
+      proyectos" y botón en `#proyectos`. El pie común ya era "Kopi Tools · AWS Trainer · Kopi
+      Chess · Prompt Quest · Sobre mí"; queda **"Kopi Tools · AWS Trainer · Tech Trainer · Kopi
+      Chess · Prompt Quest · Sobre mí"** (también en el pie de Tech Trainer). Prompt Quest no
       tiene el pie común. **Falta solo** `kopi-docs/politicas.md` (no versionado, en otro ordenador:
       pendiente hasta trabajar en él).
 
@@ -995,7 +995,7 @@ Completa el 2026-11-02.
       Esc; al elegir, la telaraña se centra en el padre y el foco pasa al nodo), "Color por"
       **Área / Mi nivel** (rojo → verde, gris sin marcar; ramas con la media de sus temas marcados,
       también en el panel como "Mi nivel medio"), filtros **Estado** (publicado, próximamente,
-      Apuntes AWS) y **Lo esencial**, "Quitar filtros" y resumen en texto con `aria-live`. Lo que
+      AWS Trainer) y **Lo esencial**, "Quitar filtros" y resumen en texto con `aria-live`. Lo que
       no pasa se atenúa (sigue pulsable); las coincidencias llevan halo y lo dicen en su
       `aria-label`. Estado en la URL (`q`, `color=nivel`, `estado`, `esencial=1`) con
       `replaceState`, conservado por todos los enlaces. Leyenda de color siempre visible.
@@ -1069,9 +1069,9 @@ Completa el 2026-11-02.
 - [ ] 5.7 Progreso en la cuenta Kopi (4.5.1). Hecho (2026-11-06): backend y bootstrap en
       `kopi-media-admin`, `cuenta.js`, `cuenta.html`, aviso legal. Falta: el usuario ejecuta
       `bootstrap-study-progress.ps1`, se rellena `CONFIG` en `cuenta.js`, push de los dos repos,
-      prueba real (login, dos dispositivos, cuenta pendiente, salir, borrar) y mencionar Tech Spider
+      prueba real (login, dos dispositivos, cuenta pendiente, salir, borrar) y mencionar Tech Trainer
       en la política de privacidad de Kopi Tools (`kopi-web/legal/privacidad.html`).
-- [ ] 5.8 Llevarlo a aws-cert-study (opción A, mismo App Client y sesión compartida). Hecho
+- [ ] 5.8 Llevarlo a aws-trainer (opción A, mismo App Client y sesión compartida). Hecho
       (2026-11-06, a petición del usuario, sin esperar a probar 5.7): `cuenta.js` común con bloque
       `SITIO`, `cuenta.html`, progreso y simulacros, URL de vuelta en el bootstrap. Falta lo mismo que
       en 5.7 (pasos en "Estado actual").
@@ -1079,7 +1079,7 @@ Completa el 2026-11-02.
 ### Fase 6: certificaciones temáticas
 - [ ] 6.1 Verificar temario oficial de la primera certificación (D7) y escribir su entrada.
 - [ ] 6.2 Filtro `?cert=` en el mapa y barra de preparación.
-- [ ] 6.3 `certificaciones.html` y `simulacro.html` (adaptado de aws-cert-study).
+- [ ] 6.3 `certificaciones.html` y `simulacro.html` (adaptado de aws-trainer).
 - [ ] 6.4 Etiquetar preguntas existentes y completar hasta poder hacer un simulacro completo.
 - [ ] 6.5 Certificación de Scrum (decisión D6): verificar emisor, temario y formato (p. ej. PSM I
       de Scrum.org) y modelarla como las demás.
@@ -1138,12 +1138,12 @@ aunque casi todo esté en "Próximamente", porque la autoevaluación ya funciona
 - **Propuestas del usuario:** el usuario tiene propuestas de temáticas para pasos posteriores
   (2026-11-02); se recogen aquí cuando las comparta y se decide en qué fase entra cada una.
 - **Hecho (2026-11-11):** pintar en el mapa, en solo lectura, el progreso de los servicios ya
-  estudiados en aws-cert-study (`apuntes-aws.progreso`, mismo origen); ver 5.6.
+  estudiados en aws-trainer (`apuntes-aws.progreso`, mismo origen); ver 5.6.
 - Juego **Clasificador**: caen temas y hay que soltarlos en su caja del mapa (refuerza la
   estructura; aprovecha la vista Cajas).
-- Juego **Empareja** (tema ↔ frase), adaptado de aws-cert-study.
+- Juego **Empareja** (tema ↔ frase), adaptado de aws-trainer.
 - **Rutas de aprendizaje** guiadas (secuencias de temas con orden recomendado sobre el mapa).
-- Exportar preguntas a Noria (formato de `kopi-docs/importar_temas.md`), como en aws-cert-study.
+- Exportar preguntas a Noria (formato de `kopi-docs/importar_temas.md`), como en aws-trainer.
 - Exportar "Mi telaraña" como imagen (SVG → PNG) para compartir.
 - **Hecho (2026-11-04): "Escuchar" en las fichas** (`assets/lectura.js`, petición del usuario). Web Speech API del
   navegador: gratis, sin librerías ni peticiones propias. Lee nombre, frase y el texto de `.doc` por bloques
@@ -1162,17 +1162,17 @@ aunque casi todo esté en "Próximamente", porque la autoevaluación ya funciona
   demanda (por tema o, para una rama, en paralelo con `Promise.all`). Sin librerías en la vista
   Cajas.
 - **Pruebas en local:** `python -m http.server 8765` (con `file://` falla `fetch`). Para probar la
-  integración con aws-cert-study, servir desde `kopi/` y abrir `/arquitechthor-spider/`.
+  integración con aws-trainer, servir desde `kopi/` y abrir `/tech-trainer/`.
 - **Verificación de cada cambio:** navegador a escritorio y a 375 px, teclado, modo sin
   `localStorage` (navegación privada: la web debe funcionar sin progreso), y los validadores.
-- **SEO:** cada tema publicado tiene su HTML estático (como aws-cert-study) y entra en
+- **SEO:** cada tema publicado tiene su HTML estático (como aws-trainer) y entra en
   `sitemap.xml`; las páginas de progreso y evaluación llevan `noindex`. `robots.txt` vive en
   `arquitechthor.github.io` (repo de la web personal): añadir este sitemap allí.
 - **Compatibilidad:** View Transitions y `:has()` como mejora progresiva; todo funciona sin ellas.
 - **Riesgos:** (1) volumen de contenido (~295 temas): mitigado con prioridades y con el mapa útil
   sin contenido; (2) mapa ilegible con muchos nodos: mitigado mostrando solo dos niveles; (3)
   temarios de certificaciones que cambian: fecha de verificación en cada entrada; (4) duplicar a
-  aws-cert-study: mitigado con `externo`.
+  aws-trainer: mitigado con `externo`.
 
 ---
 
@@ -1186,15 +1186,15 @@ aunque casi todo esté en "Próximamente", porque la autoevaluación ya funciona
 | 2026-11-30 | Pie del resumen en audio (petición del usuario): queda solo «(conversación generada con NotebookLM)» en las cuatro fichas con audio. |
 | 2026-11-30 | **Imagen de sesgo y varianza en la ficha de ML** (petición del usuario): `assets/imagenes/machine-learning-sesgo-varianza.webp` (generada con IA, 1200×800; sustituida el mismo día por una versión corregida) al final de la sección «Sesgo y varianza» de `temas/machine-learning.html`, y nota de imágenes generadas con IA tras «Fuentes». |
 | 2026-11-27 | **Diez fichas para el día a día de backend con IA** (petición del usuario): nodo nuevo `quarkus` y fichas publicadas de `quarkus`, `langchain4j`, `structured-outputs`, `tool-calling`, `evals`, `rate-limits-retries-fallbacks`, `wiremock`, `kubernetes`, `kafka` y `git`, con 8 preguntas cada una (ver 4.2.1). Siglas CDI, PR, IP, GPG y SSH en el glosario. URL de fuentes y preguntas comprobadas (una corregida: el capítulo de rebase de Pro Git). `versionar.py` y validador en verde; sin probar en navegador. |
-| 2026-11-27 | **Cola de estudio** (petición del usuario, a la vez que en aws-cert-study): botón en `tema.js`, `cola.html` + `assets/cola.js`, enlace «Cola» antes de «Arquitechthor» en las 42 páginas, helpers `leerCola/ordenCola/posicionEnCola/ponerEnCola` en `datos.js`, clave `cola` sincronizada en `cuenta.js`, estilos `.cola-*`, aviso legal, `cuenta.html` y `CLAUDE.md`. `versionar.py` y validador en verde; lógica probada en Node; sin probar en navegador. |
+| 2026-11-27 | **Cola de estudio** (petición del usuario, a la vez que en aws-trainer): botón en `tema.js`, `cola.html` + `assets/cola.js`, enlace «Cola» antes de «Arquitechthor» en las 42 páginas, helpers `leerCola/ordenCola/posicionEnCola/ponerEnCola` en `datos.js`, clave `cola` sincronizada en `cuenta.js`, estilos `.cola-*`, aviso legal, `cuenta.html` y `CLAUDE.md`. `versionar.py` y validador en verde; lógica probada en Node; sin probar en navegador. |
 | 2026-11-26 | **Aprendizaje automático: tema frente a categoría de AWS y resumen en audio** (petición del usuario): el bloque `aws-machine-learning` se llama ahora «Aprendizaje automático (*Machine Learning*)» como el tema `machine-learning`, y los dos se enlazan con relacionados recíprocos; igual con `containers` ↔ `aws-containers` (ver 4.2.1). `importar_aws.py` gana `NOMBRE_ES_BLOQUE` para que la traducción sobreviva a la importación (`--comprobar` en verde). Resumen en audio en `temas/machine-learning.html`: recurso público de Kopi `6cb97ab6-facb-4eb4-83bd-8e9b70a93cef` (AUDIO, «Machine Learning», `Machine_Learning.m4a`, comprobado en la API pública) antes de "Qué es", con `assets/audio-kopi.js` y `"audio": true`. Validador en verde; sin probar en navegador. |
 | 2026-11-25 | **Caso real de Kopi Chess en la ficha de inteligencia artificial** (petición del usuario, a raíz de «¿Stockfish es IA simbólica o basada en datos?»): búsqueda frente a evaluación; `PAWN` y `KNIGHT` como IA simbólica pura (pesos y evaluación escritos a mano, alfa-beta a dos medias jugadas); Stockfish 19 como híbrido (búsqueda simbólica, evaluación NNUE aprendida desde la 12 y sin evaluación manual desde la 16; ML pero no deep learning); clasificación de jugadas por umbrales; Leela Chess Zero como motor de deep learning. El ejemplo de IA de la tabla pasa a «motor de ajedrez clásico». Glosario: NNUE. `revisado` 2026-11-25. Validador en verde. |
 | 2026-11-25 | **Imagen en la ficha de inteligencia artificial** (petición del usuario): muñecas rusas con IA, ML, deep learning e IA generativa (original: recurso de Kopi `52170b85-0107-48f5-b693-762f4a3f4bfd`, PNG de 2,2 MB) tras la tabla de "IA, ML, deep learning e IA generativa". Primero se sirvió desde Kopi; el usuario decidió tenerla en el repo: `assets/imagenes/artificial-intelligence-jerarquia.webp` (1200×800, 127 KB, convertida con ffmpeg), `<img loading="lazy">` en `<figure class="imagen-recurso">`, y al final de la ficha la nota «Esta ficha tiene imágenes generadas con inteligencia artificial.» (`.nota-ia`). Regla en `CLAUDE.md`: imágenes optimizadas en el repo, audios desde Kopi. Validador en verde. |
 | 2026-11-24 | **Resumen en audio en la ficha de inteligencia artificial** (petición del usuario): recurso público de Kopi `b6424a92-828e-4280-b8c2-ce9e55cf2668` (AUDIO, «Inteligencia Artificial», `Inteligencia_artificial.m4a`, comprobado en la API pública) antes de "Qué es" en `temas/artificial-intelligence.html`, con `assets/audio-kopi.js`, y `"audio": true` en `nodos.json`. Validador en verde; sin probar en navegador. |
 | 2026-11-20 | **Ficha de Testcontainers** (`testcontainers`, tercero de la cola de Kopi Chess): vocabulario (prueba de integración, imagen y contenedor, desechable, doble de prueba), por qué frente a bases compartidas o H2, cómo funciona (espera, puerto aleatorio, Ryuk, módulos y `GenericContainer`), ciclo de vida (por prueba, por clase, singleton, bean de Spring, modo reutilizable experimental), ejemplos de JUnit 5 y de Spring Boot con `@ServiceConnection`, uso al desarrollar, Failsafe y `*IT`, y la 2.x (fin de JUnit 4, módulos `testcontainers-*`, paquetes nuevos). Caso real de Kopi Chess: `TestcontainersConfiguration` compartida por las pruebas de extremo a extremo y `TestKopiApplication`, imagen fijada igual que `compose.yaml`, `JdbcGameRepositoryIT` con una mini aplicación (adaptador, JDBC y Flyway), bloqueo optimista, restricciones de la tabla, `SKIP LOCKED` en `JdbcAnalysisJobQueueIT` y la CI. 11 preguntas sin Kopi Chess (la más larga es la correcta en 2 de 10). Glosario: CI. Validador en verde; sin probar en navegador. |
 | 2026-11-20 | **Ficha del modelo C4** (pedida por el usuario; no existía nodo): qué es y de dónde sale (Simon Brown, 2006–2011), las piezas (persona, sistema, contenedor que no es Docker, componente, código), los cuatro niveles con público y recomendación oficial (bastan contexto y contenedores), los complementarios (panorama, dinámico, despliegue), las reglas de notación, modelar frente a dibujar (Structurizr DSL con ejemplo, C4-PlantUML, Mermaid) y errores frecuentes. Caso real: Kopi Chess en C4 (Stockfish y backend Kopi como sistemas externos; aplicación web, PostgreSQL y app Android como contenedores; los módulos Maven como grupos de componentes, no contenedores; diagrama dinámico de «juegas una jugada»). 11 preguntas sin Kopi Chess (la más larga es la correcta en 2 de 10). Glosario: DSL, HTTPS, JAR y UML. Fuentes de c4model.com leídas con el agente web (la página se monta con JavaScript). Validador en verde; sin probar en navegador. |
-| 2026-11-20 | **Preguntas de IA etiquetadas para AIF-C01** (paso 3 del plan conjunto): 63 preguntas de 8 fichas ya publicadas con `"certificaciones": ["AIF-C01"]` y `"dominio"` según las tareas de la guía v1.2 (artificial-intelligence 5, machine-learning 13, deep-learning 5, generative-ai 9, llms 12, ai-agents 10, reasoning-models 3, sampling-parameters 6). Sin etiquetar: Spring AI, IA simbólica, definición de la OCDE, retropropagación, activaciones, pérdida, hiperparámetros y variantes del Transformer. Total en Tech Spider: 146 (IA y ML 30, IA generativa 39, aplicaciones 55, IA responsable 13, seguridad 9). Validador en verde. |
-| 2026-11-20 | **Temas de AIF-C01** (paso 1 del plan conjunto con aws-cert-study, pedido por el usuario): 8 fichas del área IA alineadas con la guía de AIF-C01 v1.2: tokens y ventana de contexto (precio por tokens, longitud de entrada y salida, capacidad reservada), ingeniería de prompts (partes, zero/one/few-shot, cadena de pensamiento, plantillas, prompts negativos, versionado; riesgos: inyección, jailbreak, exposición, envenenamiento), alucinaciones (causas, tipos, anclaje, comprobación de anclaje, puntuación de confianza), RAG (ingesta, consulta, búsqueda híbrida, reordenación, evaluación, bases vectoriales de AWS), fine-tuning (instrucciones, dominio, preentrenamiento continuo, RLHF, destilación, PEFT/LoRA, tabla de costes frente a prompt y RAG, datos), selección de modelo (criterios, tamaños, enrutado y cascada, abierto frente a gestionado), métricas de evaluación (nuevo: matriz de confusión, exactitud, precisión, exhaustividad, F1, AUC, MAE, RMSE, ROUGE, BLEU, BERTScore, LLM como juez, benchmarks, negocio) e IA responsable (nuevo: dimensiones, sesgos y análisis por subgrupos, explicabilidad, fichas de modelo, riesgos legales, sostenibilidad). Casos reales de Prompt Quest (prompt de sistema del compilador, delimitadores e inyección, JSON Schema, Haiku con esfuerzo bajo, caché del prompt, límites de salida, crónica anclada en hechos) y Kopi (preguntas de repaso generadas desde el apunte). 83 preguntas con `certificaciones` y `dominio` (la más larga es la correcta en 26 de 74 de respuesta única). Glosario: AUC, BLEU, FM, LoRA, MAE, OWASP, PEFT, RMSE, ROI y ROUGE. 12 enlaces de fichas existentes pasan de «Próximamente» a la ficha publicada. Fuentes comprobadas (todas responden salvo la ayuda de OpenAI, que bloquea clientes automáticos). Validador en verde; sin probar en navegador. |
+| 2026-11-20 | **Preguntas de IA etiquetadas para AIF-C01** (paso 3 del plan conjunto): 63 preguntas de 8 fichas ya publicadas con `"certificaciones": ["AIF-C01"]` y `"dominio"` según las tareas de la guía v1.2 (artificial-intelligence 5, machine-learning 13, deep-learning 5, generative-ai 9, llms 12, ai-agents 10, reasoning-models 3, sampling-parameters 6). Sin etiquetar: Spring AI, IA simbólica, definición de la OCDE, retropropagación, activaciones, pérdida, hiperparámetros y variantes del Transformer. Total en Tech Trainer: 146 (IA y ML 30, IA generativa 39, aplicaciones 55, IA responsable 13, seguridad 9). Validador en verde. |
+| 2026-11-20 | **Temas de AIF-C01** (paso 1 del plan conjunto con aws-trainer, pedido por el usuario): 8 fichas del área IA alineadas con la guía de AIF-C01 v1.2: tokens y ventana de contexto (precio por tokens, longitud de entrada y salida, capacidad reservada), ingeniería de prompts (partes, zero/one/few-shot, cadena de pensamiento, plantillas, prompts negativos, versionado; riesgos: inyección, jailbreak, exposición, envenenamiento), alucinaciones (causas, tipos, anclaje, comprobación de anclaje, puntuación de confianza), RAG (ingesta, consulta, búsqueda híbrida, reordenación, evaluación, bases vectoriales de AWS), fine-tuning (instrucciones, dominio, preentrenamiento continuo, RLHF, destilación, PEFT/LoRA, tabla de costes frente a prompt y RAG, datos), selección de modelo (criterios, tamaños, enrutado y cascada, abierto frente a gestionado), métricas de evaluación (nuevo: matriz de confusión, exactitud, precisión, exhaustividad, F1, AUC, MAE, RMSE, ROUGE, BLEU, BERTScore, LLM como juez, benchmarks, negocio) e IA responsable (nuevo: dimensiones, sesgos y análisis por subgrupos, explicabilidad, fichas de modelo, riesgos legales, sostenibilidad). Casos reales de Prompt Quest (prompt de sistema del compilador, delimitadores e inyección, JSON Schema, Haiku con esfuerzo bajo, caché del prompt, límites de salida, crónica anclada en hechos) y Kopi (preguntas de repaso generadas desde el apunte). 83 preguntas con `certificaciones` y `dominio` (la más larga es la correcta en 26 de 74 de respuesta única). Glosario: AUC, BLEU, FM, LoRA, MAE, OWASP, PEFT, RMSE, ROI y ROUGE. 12 enlaces de fichas existentes pasan de «Próximamente» a la ficha publicada. Fuentes comprobadas (todas responden salvo la ayuda de OpenAI, que bloquea clientes automáticos). Validador en verde; sin probar en navegador. |
 | 2026-11-19 | **Ficha de Concurrencia** (`concurrency`, segundo de la cola de Kopi Chess): concurrencia frente a paralelismo, vocabulario (hilo de plataforma y virtual, estado compartido, condición de carrera, sección crítica), los tres problemas (atomicidad, visibilidad, orden y JMM), `synchronized`, `volatile`, inmutabilidad y confinamiento, `java.util.concurrent` (ejecutores, `CompletableFuture`, atómicas y `LongAdder`, colecciones concurrentes, candados, `Semaphore`), interrupción, hilos virtuales (pools, JEP 491, `ScopedValue`), concurrencia estructurada (preview) e interbloqueos. Caso real de Kopi Chess: `UciProcess` (hilo virtual + `BlockingQueue` con tiempo límite), `EnginePool` (semáforo justo, `ConcurrentLinkedQueue`, `LongAdder`), `AnalysisWorker` (parada con `volatile`, interrupción y `join`), `OnlineGames` (`synchronized`, bloqueo optimista), `RelayWebSocket` (envíos encadenados con `CompletableFuture`) y `kopi-labs`. 13 preguntas sin Kopi Chess (la más larga es la correcta en 1). Glosario: CPU y JMM. Validador en verde; sin probar en navegador. |
 | 2026-11-19 | **Ficha de Java moderno** (`modern-java`, primero de la cola de Kopi Chess): vocabulario (JDK, JEP, LTS, preview), versiones que marcan época (8, 11, 17, 21, 25, y 26/27), una sección por novedad (lambdas, `var`, `switch` y bloques de texto, `record`, patrones, `sealed`, colecciones secuenciadas, hilos virtuales, *Gatherers*, `///`, constructores flexibles, ficheros compactos, caché AOT, preview), caso real de Kopi Chess (`MoveKind`, `Evaluation`, `InvalidFenException`, `windowSliding`, `SequencedMap`, `UciProcess`, `Perft.java`, caché AOT medida y `kopi-labs`/ADR-012), errores frecuentes y por dónde empezar. 14 preguntas sin Kopi Chess (la opción más larga es la correcta en 3). Glosario: FEN, JDK, JEP, LTS, AOT y TLS. Fuentes: índice de JEP, calendario de Oracle, anuncios de Java 26 y 27 (openjdk.org devolvió 403 al consultarlo automáticamente; JEP verificadas de memoria y con buscador). Validador en verde; sin probar en navegador. |
 | 2026-11-19 | El usuario revisa la Fase 3 en producción (radar, vista General y móvil): todo bien y usable. Se cierra el repaso de términos sin explicar como tarea aparte (la regla se aplica siempre). Decisión "Orden del contenido": temas sueltos de distintas áreas sacados de los proyectos personales, en lugar de completar ramas. |
@@ -1202,14 +1202,14 @@ aunque casi todo esté en "Próximamente", porque la autoevaluación ya funciona
 | 2026-11-16 | **Ficha de SOLID** (petición del usuario, con ejemplos detallados de Kopi Chess): `temas/solid.html` con vocabulario mínimo (módulo, interfaz, dependencia), una sección por principio con ejemplo en Java y señales de alarma, cómo encajan, caso real de Kopi Chess con un ejemplo por principio (Stockfish en cuatro clases, `TimedBotPlayer` como decorador, el contraejemplo de `MoveKind` sellado, el bloqueo optimista de `GameRepository` en memoria y en PostgreSQL, una interfaz por caso de uso, ArchUnit), errores frecuentes y si siguen vigentes; 10 preguntas (la opción más larga es la correcta en 4). Siglas nuevas en el glosario: SRP, OCP, LSP, ISP, DIP y UCI. Relacionados recíprocos con `dependency-injection`, `clean-code`, `oop`, `high-cohesion-low-coupling` y `test-doubles`; los enlaces a `tema.html?id=solid` de tres fichas apuntan ya a la ficha. Enlaza a la nueva página `aprendizajes/kopi-chess-solid.html` de la web personal. Fuentes: artículos de Robert C. Martin (2014 y 2020), Wikipedia (SOLID, LSP, ISP) y Liskov y Wing (1994, solo como referencia). Sin probar en navegador en local (no se permitió levantar el servidor); pendiente de comprobar en producción. |
 | 2026-11-16 | **Ficha de Sampling Parameters (Temperature, Top-p)** (petición del usuario, con énfasis en que los términos queden claros para principiantes): `temas/sampling-parameters.html` con sección "Vocabulario para empezar" (token, probabilidad, distribución, muestrear, elección voraz, determinista), un ejemplo numérico que recorre la ficha («El café está muy…»: temperatura 0,5 / 1 / 1,5 y top-p 0,9), top-k, penalizaciones y semilla, tabla de valores por tarea, aviso de que los modelos que razonan ya no admiten estos ajustes (Anthropic los rechaza, OpenAI usa el esfuerzo, Gemini los ignora en sus modelos nuevos) y errores frecuentes; 10 preguntas (la opción más larga es la correcta en 2). `nombreEs` "Parámetros de muestreo", alias, relacionados recíprocos con `tokens-context-window`, `reasoning-models`, `hallucinations`, `structured-outputs` y `evals`; conceptos nuevos **token** y **top-p** en el glosario; el enlace de la ficha de LLMs apunta ya a la ficha. Fuentes: Holtzman et al. 2019, referencia y guía de razonamiento de OpenAI, referencia de Anthropic, estrategias de prompt de Gemini y glosario de Google. Probada a 375 px sin scroll horizontal. |
 | 2026-11-13 | **Ficha de arquitectura limpia** (petición del usuario; sus ancestros `architectural-styles` y `architecture` ya estaban publicados): `temas/clean-architecture.html` (qué es y de dónde viene, los cuatro círculos, regla de dependencias, cruzar fronteras con puertos de salida y presentador, datos que cruzan las fronteras, Screaming Architecture, ejemplo en Java con interactor, presentador y estructura de carpetas, la variante que devuelve el modelo de respuesta, Kopi Chess como caso real, errores frecuentes y comparativa con hexagonal y cebolla) con 10 preguntas (la opción más larga es la correcta solo en 1). Relacionados recíprocos con `hexagonal-architecture`, `layered-architecture`, `solid`, `dependency-injection` y `clean-code`; sigla DTO en el glosario; los enlaces de las fichas hexagonal y de estilos apuntan ya a la ficha. Fuentes: artículos de Robert C. Martin (The Clean Architecture y Screaming Architecture), Jeffrey Palermo (Onion Architecture), Microsoft Learn y Alistair Cockburn. Probada a 375 px sin scroll horizontal. |
-| 2026-11-13 | **Resumen en audio en la ficha de arquitectura hexagonal** (petición del usuario): recurso público de Kopi `6516972e-41d0-431f-8f22-40b62e2fe372` (AUDIO, «Arquitectura Hexagonal», comprobado en la API pública) antes de "Qué es", como en Apuntes AWS: `assets/audio-kopi.js` copiado de aws-cert-study (pide el enlace de S3 al pulsar «Escuchar» y lo renueva si caduca), estilos `.audio-recurso`, campo nuevo `audio` en `nodos.json` (4.2) comprobado por el validador, insignia 🎧 en el panel, opción "🎧 Con resumen en audio" en el filtro Estado, «Escuchar la ficha» se salta el bloque y no suena a la vez que el audio, y aviso legal (secciones 5 y 10) actualizado. |
+| 2026-11-13 | **Resumen en audio en la ficha de arquitectura hexagonal** (petición del usuario): recurso público de Kopi `6516972e-41d0-431f-8f22-40b62e2fe372` (AUDIO, «Arquitectura Hexagonal», comprobado en la API pública) antes de "Qué es", como en AWS Trainer: `assets/audio-kopi.js` copiado de aws-trainer (pide el enlace de S3 al pulsar «Escuchar» y lo renueva si caduca), estilos `.audio-recurso`, campo nuevo `audio` en `nodos.json` (4.2) comprobado por el validador, insignia 🎧 en el panel, opción "🎧 Con resumen en audio" en el filtro Estado, «Escuchar la ficha» se salta el bloque y no suena a la vez que el audio, y aviso legal (secciones 5 y 10) actualizado. |
 | 2026-11-13 | **Ficha de arquitectura hexagonal y sus ancestros** (petición del usuario): `temas/hexagonal-architecture.html` (qué es, conceptos, ejemplo en Java de puerto, caso de uso, adaptadores, prueba en memoria y regla de ArchUnit, casos reales de Kopi Chess y Prompt Quest, errores frecuentes y comparativa con capas y arquitectura limpia) con 10 preguntas (opciones equilibradas; la más larga es la correcta solo en 1), y presentaciones de `architectural-styles` y `architecture`. Alias "Ports and Adapters" / "Puertos y adaptadores"; relacionados recíprocos con `clean-architecture`, `layered-architecture`, `dependency-injection`, `solid`, `test-doubles` y `ddd`. Siglas nuevas en el glosario: ADR, CAP, CQRS, CRUD, DDD, SOLID y TCP. Fuentes: artículo original de Alistair Cockburn (2005), AWS Prescriptive Guidance, Robert C. Martin, guía de ArchUnit, Martin Fowler, Azure Architecture Center y Michael Nygard. Probadas a 375 px sin scroll horizontal; cuestionario cargado. |
 | 2026-11-13 | **Casos reales de código público** (petición del usuario, junto con las páginas "Aprendizajes de" de arquitechthor.github.io): sección `id="caso-real"` antes de "Qué contiene" en `llms`, `ai-integration` y `ai-agents` (Prompt Quest), `backend` y `spring-framework` (Kopi Chess) e `iac` (Prompt Quest con CDK), cada una con enlace al caso de estudio en `arquitechthor.github.io/aprendizajes/`; `revisado` de las seis fichas a 2026-11-13. Las páginas de aprendizajes enlazan muchos temas aún sin ficha (p. ej. `hexagonal-architecture`), que muestran "Ficha próximamente". |
-| 2026-11-11 | Insignia 🎧 en el panel de los servicios de AWS con audio (`externo.audio`, desde `importar_aws.py`): S3 y CodeArtifact, cuyo audio aws-cert-study lee ahora de la API pública de Kopi. |
-| 2026-11-11 | **AWS unificado con aws-cert-study** (decisión del usuario tras valorar un 4 automático, quitar AWS o fusionar las webs): `scripts/importar_aws.py` (177 servicios en 19 categorías, 527 nodos), comprobación inversa en el validador, progreso de Apuntes AWS en solo lectura (`SpiderDatos.progresoAws`: ✓, panel, ramas, radar con AWS como un tema), telaraña densa en `telarana.js`, aviso legal. En aws-cert-study, "Mi telaraña de AWS" en Mi progreso. Probado en Chrome sin ventana (1400, 1100 y 520 px). |
+| 2026-11-11 | Insignia 🎧 en el panel de los servicios de AWS con audio (`externo.audio`, desde `importar_aws.py`): S3 y CodeArtifact, cuyo audio aws-trainer lee ahora de la API pública de Kopi. |
+| 2026-11-11 | **AWS unificado con aws-trainer** (decisión del usuario tras valorar un 4 automático, quitar AWS o fusionar las webs): `scripts/importar_aws.py` (177 servicios en 19 categorías, 527 nodos), comprobación inversa en el validador, progreso de AWS Trainer en solo lectura (`SpiderDatos.progresoAws`: ✓, panel, ramas, radar con AWS como un tema), telaraña densa en `telarana.js`, aviso legal. En aws-trainer, "Mi telaraña de AWS" en Mi progreso. Probado en Chrome sin ventana (1400, 1100 y 520 px). |
 | 2026-11-07 | **Ficha de Terraform y sus ancestros** (petición del usuario): `temas/terraform.html` con 10 preguntas (opciones equilibradas; la más larga es la correcta en 3, por 1–3 caracteres) y presentaciones de `iac` y `devops`. Comprobada con la documentación oficial de Terraform 1.17 (backend S3 con `use_lockfile` y bloqueo con DynamoDB obsoleto, datos sensibles en el estado, workspaces), las releases de GitHub y la FAQ de OpenTofu. 13 siglas nuevas en el glosario. Probadas a 375 px sin scroll horizontal y sin errores de consola. |
 | 2026-11-07 | **Ficha de Spring AI y sus ancestros** (petición del usuario): `temas/spring-ai.html` con 10 preguntas (opciones equilibradas; la más larga es la correcta solo en 1) y presentaciones de `ai-java-ecosystem`, `ai-integration`, `spring-framework` y `backend`. Contrastada con la referencia oficial de Spring AI 2.0.2 (ChatClient, Tool Calling, Advisors, Getting Started) y la documentación de LangChain4j. 13 siglas nuevas en el glosario y estilo `.doc pre` para bloques de código. Probadas a 375 px sin scroll horizontal y sin errores de consola. |
-| 2026-11-06 | **Cuenta Kopi también en aws-cert-study** (petición del usuario). `cuenta.js` reorganizado con un bloque `SITIO` (lo único que cambia entre webs; con unión propia por clave, p. ej. los intentos de simulacro); URL de vuelta de aws-cert-study y alternativa a la interfaz clásica de login en el bootstrap. Push de los tres repos; pasos para terminarlo desde otro ordenador en "Estado actual". |
+| 2026-11-06 | **Cuenta Kopi también en aws-trainer** (petición del usuario). `cuenta.js` reorganizado con un bloque `SITIO` (lo único que cambia entre webs; con unión propia por clave, p. ej. los intentos de simulacro); URL de vuelta de aws-trainer y alternativa a la interfaz clásica de login en el bootstrap. Push de los tres repos; pasos para terminarlo desde otro ordenador en "Estado actual". |
 | 2026-11-06 | **Progreso en la cuenta Kopi** (decisión del usuario: backend sí mientras no se filtren datos privados de Kopi; opción A, login gestionado de Cognito con PKCE; fuera Exportar/Importar). Backend en `kopi-media-admin` (tabla, 3 Lambdas, authorizer y App Client propios, bootstrap, cascada en `rejectUser`, docs) y front (`cuenta.js`, `cuenta.html`, aviso en "Mi telaraña", aviso legal). Sincronización probada en Chrome headless con `fetch` simulado (unión la primera vez, subida a los 2 s, gana lo más reciente); sin configurar, la cuenta no se ofrece. Pendiente: bootstrap en AWS y prueba real. |
 | 2026-11-06 | **Ficha de Reasoning Models** publicada (petición del usuario): `temas/reasoning-models.html` y 9 preguntas (`data/preguntas/reasoning-models.json`, opciones equilibradas en longitud), contrastada con las guías de OpenAI y Anthropic, Wei et al. 2022, Snell et al. 2024 y el estudio de fidelidad de Anthropic. El blog de OpenAI da 403: el concepto Sistema 1 / Sistema 2 cita su guía de *reasoning* en su lugar. Probada a 375 px. |
 | 2026-11-06 | El usuario pregunta si el área de IA trata los *System One Models*: no estaban. Nuevo tema `reasoning-models` (pendiente de ficha) bajo LLMs y concepto "Sistema 1 y Sistema 2" en el glosario (4.2.1). |
@@ -1225,12 +1225,12 @@ aunque casi todo esté en "Próximamente", porque la autoevaluación ya funciona
 | 2026-11-03 | Cajas con el aspecto de las tarjetas de áreas (icono, nombre en inglés, chips grises, sin recuentos) y **sección "Áreas" retirada** de la portada (decisión del usuario). |
 | 2026-11-03 | **Tarea 3.6 (publicada):** vista Cajas (`assets/cajas.js`) con conmutador, vista en la URL y en `spider.vista`, buscador/filtros/color compartidos, fundido CSS en vez de View Transitions. |
 | 2026-11-03 | **Tarea 3.5 (publicada):** buscador con lista y salto, "Color por" área / mi nivel con leyenda, filtros Estado y Lo esencial, atenuado y halo en la telaraña, estado en la URL. `SpiderArbol.nivelMedio()`; `buscar()` sin límite por defecto. Progreso → Fase 5; certificación → Fase 6. |
-| 2026-11-03 | **Tarea 2.6:** Tech Spider enlazado en el pie común de `kopi-web`, `aws-cert-study`, `arquitechthor.github.io` y `kopi-chess` (`HomePageTest` en verde), y con sección propia en la web personal. El pie de Tech Spider se pone al día con Kopi Chess y Prompt Quest. Publicado en los cinco repos; pendiente `kopi-docs/politicas.md`. |
+| 2026-11-03 | **Tarea 2.6:** Tech Trainer enlazado en el pie común de `kopi-web`, `aws-trainer`, `arquitechthor.github.io` y `kopi-chess` (`HomePageTest` en verde), y con sección propia en la web personal. El pie de Tech Trainer se pone al día con Kopi Chess y Prompt Quest. Publicado en los cinco repos; pendiente `kopi-docs/politicas.md`. |
 | 2026-11-02 | Revisión del usuario: letra mayor, lienzo más alto, tarjetas de áreas debajo de la telaraña, cabecera de la Fase 2 recuperada. **Telaraña publicada** (`adf8322`). |
 | 2026-11-02 | **Fase 3 (prototipo, en local):** `arbol.js`, `telarana.js` y `mapa.js`; la portada pasa a ser el mapa (fuera `inicio.js` y las tarjetas). Etiquetas radiales en el segundo anillo, `viewBox` ajustado al contenido, `nombreCorto` de las áreas para móvil. Pendiente de revisión del usuario. |
 | 2026-11-02 | **Fase 2:** esqueleto publicado en GitHub Pages (portada provisional con las áreas, aviso legal, logo, `datos.js`, `CLAUDE.md`); 2.6 aplazada salvo `kopi/CLAUDE.md`. |
 | 2026-11-02 | **Fase 1 completa:** `scripts/importar_arbol.py` → `data/nodos.json` (355 nodos, 12 accesos, 21 externos), `nombreEs` y frases de áreas y bloques, colores e iconos de las áreas, `scripts/revisar_arbol.py` en verde. Decisiones de detalle: `bloque` = nodo que solo agrupa; color en el nodo de área (sin `areas.json`); campos opcionales omitidos. |
 | 2026-11-02 | Ampliación del área 13 → AI Engineering (propuesta del usuario con ajustes: fusiones, Fine-Tuning nuevo, GDPR al área 7 en "Compliance & Privacy"); aplicada en `docs/tecnologias.md` (364 nodos). Campos `revisado` y `volatil`. |
-| 2026-11-02 | D1 "Tech Spider", D4 aceptada, D6 aceptada salvo Scrum (detallado y con certificación). Licencia cambiada a CC BY-SA 4.0. |
+| 2026-11-02 | D1 "Tech Trainer", D4 aceptada, D6 aceptada salvo Scrum (detallado y con certificación). Licencia cambiada a CC BY-SA 4.0. |
 | 2026-11-02 | El usuario acepta D2 (CC BY-SA 4.0), D3, D5 y D7; decide que AWS solo se enlaza y que la Telaraña es la vista predeterminada (5.1 reescrita, Fase 3 reordenada). D1 pasa a nombre en inglés con *Spider*. |
-| 2026-11-02 | Análisis de `docs/tecnologias.md` (322 nodos, duplicados, solapamiento con AWS) y de `aws-cert-study`; redacción de este plan. |
+| 2026-11-02 | Análisis de `docs/tecnologias.md` (322 nodos, duplicados, solapamiento con AWS) y de `aws-trainer`; redacción de este plan. |

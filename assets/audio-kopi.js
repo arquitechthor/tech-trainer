@@ -1,5 +1,5 @@
 /**
- * Resúmenes en audio servidos desde Kopi (copiado de aws-cert-study/assets/audio-kopi.js; los dos
+ * Resúmenes en audio servidos desde Kopi (copiado de aws-trainer/assets/audio-kopi.js; los dos
  * deben seguir iguales salvo este comentario). Los audios no van en el repo: son recursos públicos de
  * un tema de Conocimiento de Kopi y se leen de su API pública (CORS ya permite este origen):
  *   GET https://api.kopitools.link/public/knowledge/resources/{id} → { fileUrl, ... }

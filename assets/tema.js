@@ -38,7 +38,7 @@
       <p>Este nodo no existe en el mapa. <a href="${D.esc(D.url('index.html#mapa'))}">Volver al mapa</a>.</p>`;
     return;
   }
-  // La genérica es para lo que aún no tiene ficha: si ya la tiene (o vive en Apuntes AWS), se va allí.
+  // La genérica es para lo que aún no tiene ficha: si ya la tiene (o vive en AWS Trainer), se va allí.
   if (generica && (n.estado === 'publicado' || n.externo)) {
     location.replace(D.urlFicha(n));
     return;
@@ -82,7 +82,7 @@
     <div class="ficha-acciones">${acciones.join('')}</div>`;
 
   if (generica) {
-    document.title = `${D.nombreTexto(n)} — Tech Spider`;
+    document.title = `${D.nombreTexto(n)} — Tech Trainer`;
     const aviso = document.getElementById('ficha-proximamente');
     if (aviso) aviso.hidden = false;
   }

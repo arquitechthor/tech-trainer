@@ -1,6 +1,6 @@
-# Plan: Tech Spider en inglés e italiano
+# Plan: Tech Trainer en inglés e italiano
 
-Petición del usuario (2026-11-16): que Tech Spider esté también en **inglés** y en **italiano**, con
+Petición del usuario (2026-11-16): que Tech Trainer esté también en **inglés** y en **italiano**, con
 las guías (fichas) traducidas y con voces en esos idiomas. El **español sigue siendo el idioma por
 defecto**: las URL actuales no cambian y son la versión de referencia.
 
@@ -8,7 +8,7 @@ Este documento es el plan de esa línea de trabajo. `docs/PLAN.md` sigue siendo 
 del proyecto y enlaza aquí. Al terminar cada sesión de esta línea, marca aquí las tareas y anota la
 sesión en el "Registro de sesiones" de `docs/PLAN.md`.
 
-El plan es paralelo al de aws-cert-study (`../aws-cert-study/PLAN-IDIOMAS.md`): las piezas
+El plan es paralelo al de aws-trainer (`../aws-trainer/PLAN-IDIOMAS.md`): las piezas
 compartidas (`lectura.js`, `audio-kopi.js`, `cuenta.js`, `telarana.js`, menú y pie) se cambian igual
 en los dos repos.
 
@@ -31,7 +31,7 @@ en los dos repos.
 | Glosario | Siglas (glosa y `leer`) y conceptos (definición) | `data/glosario.json` |
 | Fichas | Las publicadas (`temas/*.html`) y las que vayan saliendo | `temas/` |
 | Preguntas | Un cuestionario por ficha evaluable | `data/preguntas/` |
-| Rama AWS | 177 servicios generados desde aws-cert-study | `scripts/importar_aws.py` |
+| Rama AWS | 177 servicios generados desde aws-trainer | `scripts/importar_aws.py` |
 | Voces | Lectura con Web Speech API y resúmenes en audio de Kopi | `assets/lectura.js`, `assets/audio-kopi.js` |
 
 `docs/tecnologias.md` y `docs/PLAN.md` son documentos internos y no se traducen.
@@ -97,7 +97,7 @@ en los dos repos.
 - `data/en/preguntas/<id>.json` y `data/it/preguntas/<id>.json`: las preguntas traducidas con **los
   mismos ids, el mismo tipo, el mismo número de opciones y la misma respuesta correcta**. Así el
   progreso (`spider.progreso`) es el mismo en los tres idiomas.
-- `scripts/importar_aws.py` lee también las traducciones de aws-cert-study (su `data/en/` y
+- `scripts/importar_aws.py` lee también las traducciones de aws-trainer (su `data/en/` y
   `data/it/`) para rellenar los nodos de la rama AWS en cada idioma.
 
 ### 3.4 Fichas
@@ -121,9 +121,9 @@ en los dos repos.
 
 ### 3.6 Menú, pie y otras webs
 
-- El menú y el pie se traducen en `en/` e `it/`. El selector de idioma solo existe en Tech Spider y en
-  aws-cert-study: hay que anotarlo en la política "Mismo menú y pie" de `../kopi-docs/politicas.md`.
-- Los nodos `externo` de la rama AWS enlazan a la guía de aws-cert-study **en el mismo idioma** (o a su
+- El menú y el pie se traducen en `en/` e `it/`. El selector de idioma solo existe en Tech Trainer y en
+  aws-trainer: hay que anotarlo en la política "Mismo menú y pie" de `../kopi-docs/politicas.md`.
+- Los nodos `externo` de la rama AWS enlazan a la guía de aws-trainer **en el mismo idioma** (o a su
   página "coming soon" si allí no está traducida).
 
 ### 3.7 Cuenta Kopi y aviso legal
@@ -151,7 +151,7 @@ en los dos repos.
 - Textos de la barra (anterior, pausar, velocidad, voz…) desde `textos.js`. Si no hay voz del idioma,
   el botón lo dice ("No English voice in this browser") con un enlace de ayuda para instalar voces
   (Windows: Configuración › Hora e idioma › Voz; Android: Speech Services de Google).
-- `lectura.js` es una copia en aws-cert-study: el cambio se hace igual en los dos repos.
+- `lectura.js` es una copia en aws-trainer: el cambio se hace igual en los dos repos.
 - Fuera de alcance: cambiar de voz a mitad de frase para los nombres en inglés dentro del texto en
   español o en italiano.
 
@@ -163,7 +163,7 @@ en los dos repos.
   recurso de Kopi **en su idioma**. `audio-kopi.js` no cambia salvo sus textos.
 - Flujo para añadir un audio en inglés o italiano: el usuario genera el resumen en NotebookLM con la
   ficha traducida como fuente y el idioma de salida puesto, lo sube a un tema de Kopi Conocimiento por
-  idioma (p. ej. "Tech Spider (EN)") y da el id. Antes de enlazarlo: `curl` al recurso público,
+  idioma (p. ej. "Tech Trainer (EN)") y da el id. Antes de enlazarlo: `curl` al recurso público,
   `tipo` debe ser `AUDIO` y el título debe coincidir con el tema y el idioma; si no, se para y se
   pregunta.
 - El validador comprueba que cada idioma listado en `audio` tiene su bloque y su script en la ficha de
@@ -209,7 +209,7 @@ Las de `CLAUDE.md` valen en los tres idiomas, con estos ajustes:
   aviso legal.
 - [ ] **2.3** `data/en/nodos.json` y `data/it/nodos.json` con los 527 nodos.
 - [ ] **2.4** Glosarios completos en inglés e italiano.
-- [ ] **2.5** `importar_aws.py` con las traducciones de aws-cert-study (cuando estén; mientras, la
+- [ ] **2.5** `importar_aws.py` con las traducciones de aws-trainer (cuando estén; mientras, la
   rama AWS sale con los textos en español).
 - [ ] **2.6** Probar a 375 px y en escritorio los tres idiomas; publicar.
 
@@ -221,7 +221,7 @@ Las de `CLAUDE.md` valen en los tres idiomas, con estos ajustes:
   añadido al flujo de la Fase 7 de `docs/PLAN.md`).
 
 ### Fase 4: voces
-- [ ] **4.1** `lectura.js` multiidioma (4.1), en este repo y en aws-cert-study.
+- [ ] **4.1** `lectura.js` multiidioma (4.1), en este repo y en aws-trainer.
 - [ ] **4.2** `"audio"` como lista de idiomas, filtro y 🎧 por idioma (4.2).
 - [ ] **4.3** Audios en inglés e italiano de las fichas que ya lo tienen en español, cuando el
   usuario los genere.

@@ -1,5 +1,5 @@
 /**
- * Componente común de preguntas (window.SpiderPreguntas), copiado de aws-cert-study
+ * Componente común de preguntas (window.SpiderPreguntas), copiado de aws-trainer
  * (assets/preguntas.js, window.AwsPreguntas) y adaptado: progreso en spider.progreso por tema,
  * "nivel" 1–3 (el 3 lleva la etiqueta ⚠ como "dificil") y "codigo" (bloque monoespaciado bajo el
  * enunciado). Lo usa quiz.js (evaluación de una ficha o de una rama). Pinta, lee, corrige y registra en el progreso local los cuatro tipos:

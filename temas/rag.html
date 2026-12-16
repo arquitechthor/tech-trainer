@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAG (generación aumentada por recuperación) — Tech Spider</title>
+<title>RAG (generación aumentada por recuperación) — Tech Trainer</title>
 <meta name="description" content="Cómo dar a un LLM los documentos de tu empresa en cada pregunta: trocear, convertir en vectores, buscar los fragmentos relevantes y responder con ellos, sin reentrenar el modelo.">
-<link rel="canonical" href="https://arquitechthor.github.io/arquitechthor-spider/temas/rag.html">
+<link rel="canonical" href="https://arquitechthor.github.io/tech-trainer/temas/rag.html">
 <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../styles.css?v=4b40b594">
+<link rel="stylesheet" href="../styles.css?v=a8202567">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -18,7 +18,7 @@
   <div class="nav-inner">
     <a class="nav-brand" href="../index.html">
       <img class="nav-logo" src="../assets/logo.svg" alt="" width="32" height="32">
-      Tech Spider
+      Tech Trainer
     </a>
     <div class="nav-links">
       <a href="../index.html">Inicio</a>
@@ -124,14 +124,14 @@
         <a href="model-evaluation-metrics.html">métricas de evaluación</a> (incluido usar un LLM como juez).</p>
 
       <h2 id="en-aws">Así se monta en AWS</h2>
-      <p>En AWS, las Knowledge Bases de <a href="https://arquitechthor.github.io/aws-cert-study/servicios/bedrock.html">Amazon
+      <p>En AWS, las Knowledge Bases de <a href="https://arquitechthor.github.io/aws-trainer/servicios/bedrock.html">Amazon
         Bedrock</a> gestionan todo el flujo: leen los documentos de S3 (u otras fuentes), los trocean, calculan los
         embeddings, los guardan y hacen la recuperación. Para guardar los vectores se puede elegir, entre otros,
-        <a href="https://arquitechthor.github.io/aws-cert-study/servicios/opensearch-service.html">Amazon OpenSearch Service</a>,
-        <a href="https://arquitechthor.github.io/aws-cert-study/servicios/aurora.html">Amazon Aurora</a> o
-        <a href="https://arquitechthor.github.io/aws-cert-study/servicios/rds.html">Amazon RDS</a> para PostgreSQL (con la
+        <a href="https://arquitechthor.github.io/aws-trainer/servicios/opensearch-service.html">Amazon OpenSearch Service</a>,
+        <a href="https://arquitechthor.github.io/aws-trainer/servicios/aurora.html">Amazon Aurora</a> o
+        <a href="https://arquitechthor.github.io/aws-trainer/servicios/rds.html">Amazon RDS</a> para PostgreSQL (con la
         extensión <a href="../tema.html?id=pgvector">pgvector</a>) y
-        <a href="https://arquitechthor.github.io/aws-cert-study/servicios/neptune.html">Amazon Neptune</a>.</p>
+        <a href="https://arquitechthor.github.io/aws-trainer/servicios/neptune.html">Amazon Neptune</a>.</p>
 
       <h2 id="caso-real">Caso real: Kopi, el mismo principio sin búsqueda</h2>
       <p>Kopi, la aplicación de notas del autor de esta web, genera preguntas de repaso para cada apunte con Claude Haiku en
@@ -194,7 +194,7 @@
       </div>
       <div class="footer-links">
         <a href="../aviso-legal.html">Aviso legal</a>
-        <a href="https://github.com/arquitechthor/arquitechthor-spider">Código fuente</a>
+        <a href="https://github.com/arquitechthor/tech-trainer">Código fuente</a>
       </div>
     </div>
     <p class="footer-legal">
@@ -208,8 +208,8 @@
     </p>
     <nav class="footer-sitios" aria-label="Webs de Héctor Guzmán">
       <a href="https://kopitools.link">Kopi Tools</a>
-      <a href="https://arquitechthor.github.io/aws-cert-study/">Apuntes AWS</a>
-      <a href="https://arquitechthor.github.io/arquitechthor-spider/" aria-current="true">Tech Spider</a>
+      <a href="https://arquitechthor.github.io/aws-trainer/">AWS Trainer</a>
+      <a href="https://arquitechthor.github.io/tech-trainer/" aria-current="true">Tech Trainer</a>
       <a href="https://arquitechthor.github.io/#kopi-chess">Kopi Chess</a>
       <a href="https://arquitechthor.github.io/#prompt-quest">Prompt Quest</a>
       <a href="https://arquitechthor.github.io/">Arquitechthor</a>
@@ -217,14 +217,14 @@
   </div>
 </footer>
 
-<script src="../assets/nav.js?v=4e4aae23" defer></script>
-<script src="../assets/datos.js?v=e24f3b1d" defer></script>
-<script src="../assets/cuenta.js?v=c2bd2d97" defer></script>
+<script src="../assets/nav.js?v=34297645" defer></script>
+<script src="../assets/datos.js?v=8e5b79d7" defer></script>
+<script src="../assets/cuenta.js?v=d2019a11" defer></script>
 <script src="../assets/arbol.js?v=068f8919" defer></script>
-<script src="../assets/siglas.js?v=37d6121f" defer></script>
-<script src="../assets/preguntas.js?v=0162ee4c" defer></script>
-<script src="../assets/quiz.js?v=5636a632" defer></script>
+<script src="../assets/siglas.js?v=334348b2" defer></script>
+<script src="../assets/preguntas.js?v=e8eed833" defer></script>
+<script src="../assets/quiz.js?v=3eaab1de" defer></script>
 <script src="../assets/lectura.js?v=92e5613b" defer></script>
-<script src="../assets/tema.js?v=c65bfe9f" defer></script>
+<script src="../assets/tema.js?v=f7bc3a92" defer></script>
 </body>
 </html>
