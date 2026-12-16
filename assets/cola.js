@@ -33,6 +33,10 @@
   }
 
   function pintar() {
+    if (!D.puede()) {
+      cont.innerHTML = D.avisoCuenta('guardar tu cola de estudio');
+      return;
+    }
     const cola = D.leerCola();
     const ids = D.ordenCola(cola);
     if (!ids.length) {
@@ -86,6 +90,7 @@
   });
 
   document.addEventListener('spider:sincronizado', pintar);
+  if (window.KopiCuenta) window.KopiCuenta.alCambiar(pintar);
   // Otra pestaña con una ficha abierta puede añadir o quitar mientras esta está abierta.
   window.addEventListener('storage', (ev) => { if (ev.key === D.claves.cola || ev.key === D.claves.leidas) pintar(); });
   pintar();

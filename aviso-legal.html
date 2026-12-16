@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=a8202567">
+<link rel="stylesheet" href="styles.css?v=4f834e22">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -35,7 +35,7 @@
 <section class="page-section" style="padding-top:40px">
   <div class="container doc">
     <h1>Aviso legal, condiciones de uso y privacidad</h1>
-    <p class="text-faint">Última actualización: 06/11/2026</p>
+    <p class="text-faint">Última actualización: 16/12/2026</p>
 
     <p>Al usar este sitio aceptas estas condiciones. Si no estás de acuerdo con ellas, no lo uses.</p>
 
@@ -145,35 +145,21 @@
         entras con tu cuenta Kopi (ver más abajo), para guardar tu progreso, y cuando pulsas «Escuchar» en
         un resumen en audio (ver la sección 5), para descargarlo. Esa petición no lleva ningún dato tuyo
         más allá de los que envía cualquier navegador (dirección IP, navegador).</li>
-      <li>Algunas funciones guardan datos en el <strong>almacenamiento local de tu navegador</strong>
-        (<code>localStorage</code>, claves que empiezan por <code>spider.</code>): tus preferencias del
-        mapa (vista, filtros y color) y de la lectura en voz alta (velocidad y voz), tu autoevaluación de cada tema, qué fichas has marcado como leídas (con la fecha), tu cola de estudio (las fichas que has añadido y cuándo), tu progreso en las preguntas de
-        práctica (cuáles has acertado y cuáles fallaste para repasarlas) y el resultado de tus
-        evaluaciones y simulacros (fecha, tema o certificación y aciertos). Se irán activando a medida
-        que se publiquen esas funciones. Si no entras con una cuenta Kopi, esos datos solo existen en
-        ese navegador, <strong>no salen de tu dispositivo</strong>, no se envían a ningún servidor, se
-        pierden si borras los datos del navegador o cambias de dispositivo y puedes borrarlos cuando
-        quieras desde la configuración de tu navegador.</li>
-      <li>El mapa también <strong>lee, sin modificarlo</strong>, el progreso que guarda
-        <a href="../aws-trainer/">AWS Trainer</a> en este mismo navegador (clave
-        <code>apuntes-aws.progreso</code>; las dos webs están en <code>arquitechthor.github.io</code> y
-        comparten ese almacenamiento) para marcar los servicios de AWS que ya has superado allí. No lo
-        copia ni lo envía a ningún sitio.</li>
-      <li><strong>Cuenta Kopi (opcional)</strong>, en <a href="cuenta.html">Tu cuenta Kopi</a>: si
-        tienes cuenta en Kopi Tools, el proyecto personal del mismo autor, puedes entrar con ella para
-        guardar también en Kopi tu progreso de estudio (resultados de las evaluaciones, nivel de cada
-        tema, fichas leídas y cola de estudio, cada dato con la hora de su último cambio) y tenerlo en cualquier
-        dispositivo. Las preferencias del mapa y de la lectura no se suben. El inicio de sesión se
-        hace en la página de Kopi (servicio Amazon Cognito de AWS, en la Unión Europea), que usa sus
-        propias cookies de sesión; tu contraseña nunca pasa por esta web. Esta web guarda en el
-        almacenamiento local de tu navegador (clave <code>kopi.estudio.sesion</code>, compartida con
-        otras webs de estudio del autor en <code>arquitechthor.github.io</code>) tu correo y los
-        permisos de acceso, que solo sirven para leer y guardar tu progreso de estudio, y en
-        <code>spider.sincronizacion</code> la hora del último cambio de cada dato. El progreso se
-        guarda en la infraestructura de Kopi en AWS (región de España) asociado a tu cuenta, no se
-        comparte con nadie y lo puedes borrar desde <a href="cuenta.html">Tu cuenta Kopi</a>; si se
-        elimina tu cuenta Kopi, se borra con ella. El resto del tratamiento de tu cuenta se rige por la
-        <a href="https://kopitools.link/legal/privacidad" target="_blank" rel="noopener">política de privacidad de Kopi Tools</a>.</li>
+      <li><strong>Tu progreso se guarda en tu cuenta Kopi</strong>, y solo si entras con ella (en
+        <a href="cuenta.html">Tu cuenta Kopi</a>): sin cuenta puedes leer todo el contenido, pero no evaluarte ni guardar
+        nada. Se guarda qué preguntas de práctica has acertado y cuáles fallaste, el resultado de tus evaluaciones y simulacros, tu nivel (autoevaluación) en cada tema, qué fichas has marcado como leídas (con la fecha) y tu cola de estudio, cada dato con la hora de su último cambio. La cuenta es la de Kopi Tools, el proyecto
+        personal del mismo autor; las cuentas nuevas las aprueba el administrador. El inicio de sesión se hace en la
+        página de Kopi (servicio Amazon Cognito de AWS, en la Unión Europea), que usa sus propias cookies de sesión; tu
+        contraseña nunca pasa por esta web. El progreso se guarda en la infraestructura de Kopi en AWS (región de
+        España) asociado a tu cuenta, no se comparte con nadie y lo puedes borrar desde
+        <a href="cuenta.html">Tu cuenta Kopi</a>; si se elimina tu cuenta Kopi, se borra con ella. El resto del
+        tratamiento de tu cuenta se rige por la
+        <a href="https://kopitools.link/legal/privacidad" target="_blank" rel="noopener">política de privacidad de Kopi Tools</a>. Ese progreso es el mismo en <a href="../ai-trainer/">AI Trainer</a>, que nació separando el área de IA. El mapa también lee de tu cuenta, sin modificarlo, tu progreso de <a href="../aws-trainer/">AWS Trainer</a> para marcar los servicios que has superado allí.</li>
+      <li>En el <strong>almacenamiento local de tu navegador</strong> (<code>localStorage</code>) solo se guardan tus
+        preferencias en este dispositivo (la vista, los filtros y el color del mapa, y la velocidad y la voz de la lectura en voz alta) y, si entras, tu correo y los permisos de acceso a tu progreso
+        (clave <code>kopi.estudio.sesion</code>, compartida con las otras webs de estudio del autor en
+        <code>arquitechthor.github.io</code>), que solo sirven para leer y guardar tu progreso de estudio. No se envían a
+        ningún servidor y puedes borrarlos cuando quieras desde la configuración de tu navegador.</li>
       <li><strong>Lectura en voz alta</strong> ("Escuchar" en las fichas): usa las voces de tu
         navegador o de tu sistema operativo. Con una voz local el texto no sale de tu dispositivo.
         Algunos navegadores ofrecen además voces en línea (en el selector aparecen con "(en línea)",
@@ -239,7 +225,7 @@
 </footer>
 
 <script src="assets/nav.js?v=34297645" defer></script>
-<script src="assets/datos.js?v=3095a753" defer></script>
-<script src="assets/cuenta.js?v=d2019a11" defer></script>
+<script src="assets/datos.js?v=2d1ac33c" defer></script>
+<script src="assets/cuenta.js?v=4bcab1b0" defer></script>
 </body>
 </html>

@@ -7,9 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 `tech-trainer` is one of the independent git repos in the `kopi/` workspace (see
 `../CLAUDE.md`). Its public name is **Tech Trainer**: a static study site that shows the
 technologies of a software engineer as an interactive "spider web" map, with notes and quizzes per
-topic and, later, topic certifications (Java OCP, Spring, Scrum…). Its only (optional) runtime dependency on the
-shared Kopi AWS backend is saving study progress in the user's Kopi account (`assets/cuenta.js`);
-without an account the site works fully offline from `localStorage`. It is published with **GitHub Pages** from `main` / root at
+topic and, later, topic certifications (Java OCP, Spring, Scrum…). Its only runtime dependency on the
+shared Kopi AWS backend is study progress, which lives in the user's Kopi account (`assets/cuenta.js`, see
+"Progress requires the Kopi account"); without an account the site can be read but not used for evaluation. It is published with **GitHub Pages** from `main` / root at
 `https://arquitechthor.github.io/tech-trainer/`; every push to `main` redeploys it (no
 workflow file; `.nojekyll` makes Pages serve files as-is). Work directly on `main`, no PRs
 (policy "Desarrollo directo a main" in `../kopi-docs/politicas.md`).
@@ -18,6 +18,29 @@ workflow file; `.nojekyll` makes Pages serve files as-is). Work directly on `mai
 the next step ("Estado actual"). Update it (tick tasks, "Estado actual", "Registro de sesiones") at
 the end of every work session. Any change to the tree is also logged in its section 4.2.1
 ("Cambios al árbol").
+
+## Progress requires the Kopi account (shared `assets/cuenta.js`)
+
+Since 2026-12-16 **all progress and every evaluation require the user's Kopi account** (user's decision): without a
+session — or with an account still pending admin approval — everything can be read, but quizzes, exercises,
+simulacros, practice, games, queue, "read" marks and self-assessment show the "Entra con tu cuenta Kopi" notice
+instead. Progress is **not** stored in the browser any more: `assets/cuenta.js` loads it from the account into
+memory (`GET /study/{site}/progress`) and saves every change straight to it (`PUT`, grouping changes ~0.8 s apart,
+`keepalive` on `pagehide`; the server merges per key, newest wins). Old local progress keys are deleted on load
+(discarded on purpose). Only device preferences (voice, map view, game settings…) stay in `localStorage`.
+
+- `assets/cuenta.js` and `assets/pagina-cuenta.js` are **identical in every study site** (aws-trainer, tech-trainer,
+  ai-trainer, english-trainer, italian-trainer): never edit them in one repo only. A site only declares
+  `window.KOPI_SITIO` (`site` id in the API, `nombre`, `claves` = API name → key the site asks for, optional `ajenas`
+  read-only keys of another site, `clavesAntiguas` to delete, `eventoSincronizado`) **before** loading `cuenta.js`.
+- API of `window.KopiCuenta` (alias `SpiderCuenta`): `listo` (promise: progress loaded or no session), `puede()`,
+  `leer(clave)`, `escribir(clave, valor)`, `aviso(que)` (HTML of the notice), `cargar()`, `entrar()`, `salir()`,
+  `borrarRemoto()`, `alCambiar(fn)`. The site's data loader awaits `listo` inside its `cargar()`, so anything
+  rendered after it reads the account's progress synchronously.
+- A new study site needs: its id added to `STUDY_SITES` of the three `kopi-study` Lambdas and its `cuenta.html`
+  to the callback/logout URLs of the Cognito App Client `kopi-study-client` (see
+  `../kopi-media-admin/documentation/scripts/bootstrap-study-progress.ps1`), then copy both files and declare
+  `KOPI_SITIO`. Policy "Progreso solo con cuenta Kopi" in `../kopi-docs/politicas.md`.
 
 ## Stack and layout
 
@@ -138,18 +161,15 @@ no third-party requests).
   helpers `SpiderDatos.leerCola/ordenCola/posicionEnCola/ponerEnCola`. `tema.js` adds "＋ Añadir a la cola" (shows the
   position once queued; clicking again removes it) on written fichas; `cola.html` + `assets/cola.js` ("Cola" in the nav,
   noindex) lists them oldest first with date added, read state and "Quitar". aws-trainer has the same feature.
-- `assets/cuenta.js` (`SpiderCuenta`) + `cuenta.html` (+ `assets/pagina-cuenta.js`): optional **Kopi
-  account** (`docs/PLAN.md` 4.5.1). Login with Cognito's managed login page, Authorization Code + PKCE,
-  no library; `cuenta.html` is the redirect URI. Backend in `../../kopi/kopi-media-admin`
-  (`/study/{site}/progress`, own App Client `kopi-study-client` and **own authorizer**, so these tokens
-  are useless for the rest of the Kopi API: keep it that way, every arquitechthor.github.io site shares
-  this origin's `localStorage`). Synced keys: `progreso`, `autoevaluacion`, `leidas`, `evaluaciones`,
-  `simulacros`, `cola` (never device prefs); per-key change time in `spider.sincronizacion`, newest wins per
-  key, union on the first sync. `datos.js` `guardar()` fires `spider:guardado`; applied remote changes
-  fire `spider:sincronizado` (the map repaints). Session in `kopi.estudio.sesion` (shared with the
-  other study sites on purpose). Every page that loads `datos.js` must load `cuenta.js` right after it (also `aviso-legal.html`): `cuenta.js` adds the nav link to `cuenta.html` right before "Arquitechthor" ("Guardar progreso" signed out, "Mi cuenta" signed in; `aria-current="page"` on `cuenta.html`). If the nav has a submenu marked `data-cuenta-destino` (aws-trainer's "Mi estudio"), the link goes at the end of it instead.
-  While `CONFIG.dominio`/`clientId` are empty the account is not offered. `aws-trainer` has a copy
-  of `cuenta.js` where only the `SITIO` block differs: change both when touching the shared part.
+- `assets/cuenta.js` + `cuenta.html` (+ `assets/pagina-cuenta.js`): the **Kopi account**, see "Progress requires the
+  Kopi account". Login with Cognito's managed login page (Authorization Code + PKCE, no library); `cuenta.html` is
+  the redirect URI; own App Client `kopi-study-client` and **own authorizer**, so these tokens are useless for the
+  rest of the Kopi API (keep it that way: every arquitechthor.github.io site shares this origin). `datos.js`
+  declares `KOPI_SITIO` (site `tech-spider`, shared with AI Trainer; `ajenas`: AWS Trainer's progress, read-only)
+  and routes `leer/guardar` of `progreso`, `autoevaluacion`, `leidas`, `evaluaciones`, `simulacros`, `cola` to the
+  account. `quiz.js`, `tema.js` (Leída/Cola), `mapa.js` (Mi nivel) and `cola.js` check `D.puede()` and show
+  `D.avisoCuenta()` otherwise. Every page that loads `datos.js` loads `cuenta.js` right after it; it adds the nav
+  link ("Entrar" / "Mi cuenta") right before "Arquitechthor".
 - `aviso-legal.html`: legal notice, trademarks, license and privacy. Keep it consistent with any
   new feature (anything stored in `localStorage` must be covered by its privacy section).
 

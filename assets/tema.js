@@ -176,7 +176,7 @@
   let sugerida = false;
 
   function sugerir() {
-    if (sugerida) return;
+    if (sugerida || !D.puede()) return;
     const l = D.lecturaDe(n);
     if (l && !l.actualizada) return;
     sugerida = true;
@@ -242,4 +242,8 @@
   }
   filaAcciones.appendChild(btnCola);  // "Cola" y "Leída" al final, tras "Escuchar"
   filaAcciones.appendChild(btnLeida);
+  // "Leída" y "Cola" son progreso: solo con la cuenta Kopi.
+  const segunCuenta = () => { const p = D.puede(); btnCola.hidden = !p; btnLeida.hidden = !p; pintarCola(); pintarLeida(); };
+  if (window.KopiCuenta) window.KopiCuenta.alCambiar(segunCuenta);
+  segunCuenta();
 })();

@@ -484,7 +484,8 @@
       partes.push(`<div class="panel-badges">${chips.join('')}</div>`);
 
       const nivel = auto[n.id];
-      partes.push(`<div class="nivel" role="group" aria-labelledby="nivel-titulo">
+      if (!D.puede()) partes.push(`<div class="nivel"><h3>Mi nivel</h3>${D.avisoCuenta('marcar tu nivel en cada tema')}</div>`);
+      else partes.push(`<div class="nivel" role="group" aria-labelledby="nivel-titulo">
         <h3 id="nivel-titulo">Mi nivel</h3>
         <div class="nivel-botones">${NIVELES.map((txt, i) => `<button type="button" data-nivel="${i}" aria-pressed="${nivel === i}" title="${txt}">${i}</button>`).join('')}</div>
         <p class="nivel-texto">${nivel === undefined ? 'Sin marcar. Pulsa un número para indicarlo.' : `${NIVELES[nivel]} <button type="button" class="enlace-boton" data-nivel="borrar">Quitar</button>`}</p>

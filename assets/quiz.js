@@ -69,6 +69,18 @@
   async function iniciar(cont) {
     try {
       const datos = await D.cargar();
+      // Evaluarse exige la cuenta Kopi: sin ella, un aviso; al entrar (o al cargar la cuenta), se pinta.
+      if (!D.puede()) {
+        cont.innerHTML = D.avisoCuenta('evaluarte y guardar tu progreso');
+        if (!cont.dataset.esperaCuenta && window.KopiCuenta) {
+          cont.dataset.esperaCuenta = '1';
+          window.KopiCuenta.alCambiar(() => {
+            if (D.puede() && cont.dataset.esperaCuenta === '1') { cont.dataset.esperaCuenta = '2'; iniciar(cont); }
+            else if (!D.puede() && cont.dataset.esperaCuenta === '1') cont.innerHTML = D.avisoCuenta('evaluarte y guardar tu progreso');
+          });
+        }
+        return;
+      }
       if (window.SpiderSiglas) glosario = await window.SpiderSiglas.cargar().catch(() => null);
       const temas = cont.dataset.rama
         ? temasDeRama(datos, cont.dataset.rama)

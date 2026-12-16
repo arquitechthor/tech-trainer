@@ -7,6 +7,27 @@
 (function () {
   const RAIZ = new URL('../', document.currentScript.src);
 
+  // Progreso en la cuenta Kopi (assets/cuenta.js, fichero común a todas las webs de estudio). Tech Trainer y
+  // AI Trainer comparten site y claves (AI Trainer nació separando el área de IA). El progreso de AWS Trainer se
+  // lee de la cuenta en solo lectura (ajenas).
+  window.KOPI_SITIO = {
+    site: 'tech-spider',                // {site} de la API (STUDY_SITES en kopi-media-admin); id histórico, no cambiar
+    nombre: 'Tech Trainer',
+    claves: {
+      progreso: 'spider.progreso',
+      autoevaluacion: 'spider.autoevaluacion',
+      leidas: 'spider.leidas',
+      evaluaciones: 'spider.evaluaciones',
+      simulacros: 'spider.simulacros',
+      cola: 'spider.cola',
+    },
+    ajenas: { 'apuntes-aws.progreso': { site: 'aws-cert-study', clave: 'progreso' } },
+    clavesAntiguas: ['spider.sincronizacion', 'spider.leidasPorCuestionario'],
+    eventoSincronizado: 'spider:sincronizado',
+  };
+  const DE_LA_CUENTA = new Set(Object.values(window.KOPI_SITIO.claves));
+  const cuenta = () => window.KopiCuenta;
+
   let cache = null;
 
   function url(ruta) {
@@ -25,7 +46,9 @@
    */
   function cargar() {
     if (!cache) {
-      cache = json('data/nodos.json').then((nodos) => {
+      // Se espera también al progreso de la cuenta Kopi: así, después de cargar(), leer() ya lo tiene.
+      const listo = cuenta() ? cuenta().listo : Promise.resolve();
+      cache = Promise.all([json('data/nodos.json'), listo]).then(([nodos]) => {
         const porId = new Map(nodos.map((n) => [n.id, n]));
         const propios = new Map();
         const accesos = new Map();
@@ -106,6 +129,7 @@
   };
 
   function leer(nombre, porDefecto = {}) {
+    if (DE_LA_CUENTA.has(CLAVES[nombre])) return (cuenta() && cuenta().leer(CLAVES[nombre])) ?? porDefecto;
     try {
       const valor = JSON.parse(localStorage.getItem(CLAVES[nombre]) || 'null');
       return valor ?? porDefecto;
@@ -115,11 +139,15 @@
   }
 
   function guardar(nombre, valor) {
+    if (DE_LA_CUENTA.has(CLAVES[nombre])) {
+      // Progreso: va a la cuenta Kopi (si no hay sesión aprobada, no se guarda nada).
+      const ok = Boolean(cuenta() && cuenta().escribir(CLAVES[nombre], valor ?? null));
+      if (ok) document.dispatchEvent(new CustomEvent('spider:guardado', { detail: nombre }));
+      return ok;
+    }
     try {
       if (valor === undefined || valor === null) localStorage.removeItem(CLAVES[nombre]);
       else localStorage.setItem(CLAVES[nombre], JSON.stringify(valor));
-      // Aviso para assets/cuenta.js, que sube a la cuenta Kopi lo que haya que sincronizar.
-      document.dispatchEvent(new CustomEvent('spider:guardado', { detail: nombre }));
       return true;
     } catch {
       return false;
@@ -240,7 +268,6 @@
       // sin localStorage: no hay nada que migrar
     }
   }
-  leidasPorCuestionario();
 
   /**
    * Progreso de AWS Trainer (aws-trainer), en solo lectura: las dos webs comparten origen y, por
@@ -250,13 +277,14 @@
    */
   const CLAVE_PROGRESO_AWS = 'apuntes-aws.progreso';
   function leerProgresoAws() {
-    try {
-      const v = JSON.parse(localStorage.getItem(CLAVE_PROGRESO_AWS) || '{}');
-      return v && typeof v === 'object' ? v : {};
-    } catch {
-      return {};
-    }
+    const v = cuenta() ? cuenta().leer(CLAVE_PROGRESO_AWS) : null;
+    return v && typeof v === 'object' ? v : {};
   }
+
+  /** Se puede evaluar y guardar progreso: sesión Kopi aprobada y progreso cargado. */
+  const puede = () => Boolean(cuenta() && cuenta().puede());
+  /** Aviso (HTML) que sustituye a una evaluación sin cuenta. */
+  const avisoCuenta = (que) => (cuenta() ? cuenta().aviso(que) : '');
 
   /** Estado en AWS Trainer de un nodo externo: null si no se ha empezado; si no, { aciertos, total, finalizado, parte }. */
   function progresoAws(nodo, progreso = leerProgresoAws()) {
@@ -284,7 +312,7 @@
   window.SpiderDatos = {
     url, json, cargar, temasDe, esc, nombreHtml, nombreTexto, iconoArea, leer, guardar, formatoFecha,
     leerProgreso, guardarProgreso, leerProgresoAws, progresoAws, urlFicha, prefijoSitio, nombreSitio, cargarGlosario, tieneFicha, lecturaDe, marcarLeida, hoy,
-    leerCola, ordenCola, posicionEnCola, ponerEnCola,
+    leerCola, ordenCola, posicionEnCola, ponerEnCola, puede, avisoCuenta,
     claves: CLAVES,
   };
 })();

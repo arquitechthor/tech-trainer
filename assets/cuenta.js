@@ -1,63 +1,58 @@
 /**
- * Cuenta Kopi (window.SpiderCuenta): guarda el progreso de estudio en la cuenta Kopi del usuario,
- * para tenerlo en cualquier dispositivo. Es opcional: sin sesión (o con el almacenamiento
- * bloqueado) la web funciona igual que siempre, solo con localStorage.
+ * Cuenta Kopi y progreso de estudio (window.KopiCuenta; alias window.SpiderCuenta). FICHERO COMÚN: es idéntico en
+ * todas las webs de estudio de arquitechthor.github.io (aws-trainer, tech-trainer, ai-trainer, english-trainer,
+ * italian-trainer y las que vengan). No se edita en una sola: se cambia igual en todas.
  *
- * Login: página de login gestionada de Cognito con Authorization Code + PKCE (sin librerías: fetch
- * y crypto.subtle). La contraseña nunca pasa por esta web. Vuelta en cuenta.html.
- * App Client "kopi-study-client": sus tokens solo valen en /study/* de la API de Kopi (authorizer
- * propio), no en el resto (notas, contraseñas…). Ver kopi-media-admin,
- * documentation/arquitectura/multi-tenant-y-seguridad.md.
+ * El progreso y las evaluaciones EXIGEN la cuenta Kopi (decisión del 2026-12-16): sin sesión (o con la cuenta
+ * pendiente de aprobación) se puede leer todo, pero no evaluarse ni guardar nada. El progreso vive en la cuenta:
+ * al abrir la página se carga en memoria (GET /study/{site}/progress) y cada cambio se guarda allí (PUT, agrupando
+ * los cambios seguidos). No se guarda en el navegador; lo que hubiera de antes en localStorage se borra.
  *
- * Sincronización: se sincronizan las claves de SINCRONIZADAS (no las preferencias del
- * dispositivo, como la vista o la voz). Cada clave lleva la hora de su último cambio
- * (SITIO.claveSync); el servidor guarda por clave la más reciente. La primera vez que se
- * entra con una cuenta en este navegador, lo local y lo remoto se unen (nada se pierde).
+ * Cada web declara ANTES de cargar este fichero (en su datos.js o config.js):
+ *   window.KOPI_SITIO = {
+ *     site: 'tech-spider',            // {site} de la API (STUDY_SITES de las Lambdas kopi-study en kopi-media-admin)
+ *     nombre: 'Tech Trainer',
+ *     claves: { progreso: 'spider.progreso', ... },   // nombre en la API -> clave con la que la web lo pide
+ *     ajenas: { 'apuntes-aws.progreso': { site: 'aws-cert-study', clave: 'progreso' } },   // opcional, solo lectura
+ *     eventoSincronizado: 'spider:sincronizado',      // se lanza cuando llegan datos de la cuenta (repintar)
+ *   };
+ * La web lee y escribe con KopiCuenta.leer(clave) / escribir(clave, valor) (clave = la de "claves" o "ajenas"),
+ * comprueba KopiCuenta.puede() antes de evaluar y espera KopiCuenta.listo antes de pintar el progreso.
+ *
+ * Login: página de login gestionada de Cognito con Authorization Code + PKCE (sin librerías: fetch y
+ * crypto.subtle); la contraseña nunca pasa por esta web; la vuelta es cuenta.html. App Client "kopi-study-client":
+ * sus tokens solo valen en /study/* (authorizer propio). Ver kopi-media-admin,
+ * documentation/arquitectura/multi-tenant-y-seguridad.md. La sesión (kopi.estudio.sesion) se comparte entre webs.
  */
 (function () {
-  // Lo único que cambia entre webs de estudio (este fichero se copia tal cual en aws-trainer).
-  const SITIO = {
-    datos: window.SpiderDatos,          // necesita url() y esc()
-    site: 'tech-spider',                // {site} de la API (STUDY_SITES en kopi-media-admin); id histórico, no cambiar
-    claves: {                           // claves sincronizadas -> clave de localStorage
-      progreso: 'spider.progreso',
-      autoevaluacion: 'spider.autoevaluacion',
-      leidas: 'spider.leidas',
-      evaluaciones: 'spider.evaluaciones',
-      simulacros: 'spider.simulacros',
-      cola: 'spider.cola',
-    },
-    unir: {},                           // clave -> fn(remoto, local) para la primera sincronización
-    claveSync: 'spider.sincronizacion',
-    eventoGuardado: 'spider:guardado',  // lo lanza la web al guardar (detail: clave sincronizada)
-    eventoSincronizado: 'spider:sincronizado',
-    nombre: 'Tech Trainer',
-  };
-  const D = SITIO.datos;
+  const SITIO = window.KOPI_SITIO;
+  if (!SITIO) { console.error('cuenta.js: falta window.KOPI_SITIO'); return; }
 
-  // Valores que imprime documentation/scripts/bootstrap-study-progress.ps1 (kopi-media-admin).
-  // Mientras estén vacíos, la cuenta Kopi no se ofrece en la web.
   const CONFIG = {
     dominio: 'https://eu-south-2yunp5zgur.auth.eu-south-2.amazoncognito.com',
     clientId: '4fmvo9933fn16s18d0snjqm22q',   // App Client público kopi-study-client (PKCE, sin secreto)
     api: 'https://api.kopitools.link',
   };
   const ACTIVA = Boolean(CONFIG.dominio && CONFIG.clientId);
-
-  // Sesión compartida con las otras webs de estudio de arquitechthor.github.io (mismo origen y
-  // mismo App Client): entrar en una vale para las demás.
   const CLAVE_SESION = 'kopi.estudio.sesion';
   const CLAVE_PKCE = 'kopi.estudio.pkce';
-  const CLAVE_SYNC = SITIO.claveSync;
-  const SINCRONIZADAS = Object.keys(SITIO.claves);
+  const RAIZ = new URL('../', document.currentScript.src);
+  const VUELTA = new URL('cuenta.html', RAIZ).href;
+  const NOMBRE_DE = new Map(Object.entries(SITIO.claves).map(([nombre, clave]) => [clave, nombre]));
+  const AJENAS = SITIO.ajenas || {};
 
-  const VUELTA = D.url('cuenta.html');
-  let estado = 'fuera';    // fuera | sincronizando | al-dia | pendiente | error
+  let estado = 'fuera';    // fuera | cargando | al-dia | guardando | pendiente | error
   let detalle = '';
+  let cargado = false;     // el progreso de la cuenta está en memoria
+  let memoria = {};        // nombre -> { v, t }
+  let ajenas = {};         // clave ajena -> valor
+  const pendientes = new Set();
   let temporizador = null;
   const oyentes = new Set();
 
-  /* ── Almacenamiento (todo en try/catch: puede estar bloqueado) ──── */
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ── Almacenamiento del navegador: solo sesión y PKCE (todo en try/catch) ── */
 
   function leerJson(almacen, clave) {
     try { return JSON.parse(almacen.getItem(clave) || 'null'); } catch { return null; }
@@ -70,8 +65,11 @@
     } catch { return false; }
   }
   const sesion = () => leerJson(localStorage, CLAVE_SESION);
-  const leerSync = () => leerJson(localStorage, CLAVE_SYNC) || { cuenta: null, t: {} };
-  const guardarSync = (s) => escribirJson(localStorage, CLAVE_SYNC, s);
+
+  // El progreso que hubiera en el navegador (antes de exigir la cuenta) se descarta.
+  try {
+    for (const clave of [...Object.values(SITIO.claves), ...(SITIO.clavesAntiguas || [])]) localStorage.removeItem(clave);
+  } catch { /* sin almacenamiento: nada que borrar */ }
 
   function cambiarEstado(nuevo, texto = '') {
     estado = nuevo;
@@ -81,7 +79,12 @@
 
   function info() {
     const s = sesion();
-    return { activa: ACTIVA, conectado: Boolean(s), email: s?.email || '', estado, detalle };
+    return { activa: ACTIVA, conectado: Boolean(s), email: s?.email || '', estado, detalle, puede: puede() };
+  }
+
+  /** Se puede evaluar y guardar: hay sesión, la cuenta está aprobada y su progreso cargado. */
+  function puede() {
+    return ACTIVA && Boolean(sesion()) && cargado && estado !== 'pendiente';
   }
 
   /* ── PKCE y tokens ─────────────────────────────────────────────── */
@@ -110,14 +113,8 @@
       return;
     }
     const q = new URLSearchParams({
-      response_type: 'code',
-      client_id: CONFIG.clientId,
-      redirect_uri: VUELTA,
-      scope: 'openid email',
-      state: estadoOauth,
-      code_challenge: reto,
-      code_challenge_method: 'S256',
-      lang: 'es',
+      response_type: 'code', client_id: CONFIG.clientId, redirect_uri: VUELTA, scope: 'openid email',
+      state: estadoOauth, code_challenge: reto, code_challenge_method: 'S256', lang: 'es',
     });
     location.assign(`${CONFIG.dominio}/oauth2/authorize?${q}`);
   }
@@ -167,16 +164,13 @@
     }
     try {
       guardarTokens(await pedirTokens({
-        grant_type: 'authorization_code',
-        code: q.get('code'),
-        redirect_uri: VUELTA,
-        code_verifier: pkce.verificador,
+        grant_type: 'authorization_code', code: q.get('code'), redirect_uri: VUELTA, code_verifier: pkce.verificador,
       }));
     } catch {
       cambiarEstado('error', 'No se pudo completar el inicio de sesión. Vuelve a intentarlo.');
       return pkce.volver || null;
     }
-    await sincronizar();
+    await cargar();
     return pkce.volver || null;
   }
 
@@ -187,22 +181,23 @@
     try {
       return guardarTokens(await pedirTokens({ grant_type: 'refresh_token', refresh_token: s.refresh }), s).access;
     } catch (err) {
-      // Sesión caducada o revocada: se sale (el progreso local no se toca).
       if (err.codigo === 'invalid_grant') {
         escribirJson(localStorage, CLAVE_SESION, null);
+        cargado = false;
+        memoria = {};
         cambiarEstado('fuera', 'La sesión ha caducado. Vuelve a entrar.');
       }
       return null;
     }
   }
 
-  async function llamarApi(metodo, cuerpo, { keepalive = false } = {}) {
+  async function llamarApi(metodo, site, cuerpo, { keepalive = false } = {}) {
     for (let intento = 0; intento < 2; intento++) {
       const token = await tokenValido(intento > 0);
       if (!token) return { ok: false, status: 401 };
       let res;
       try {
-        res = await fetch(`${CONFIG.api}/study/${SITIO.site}/progress`, {
+        res = await fetch(`${CONFIG.api}/study/${site}/progress`, {
           method: metodo,
           headers: { Authorization: `Bearer ${token}`, ...(cuerpo ? { 'Content-Type': 'application/json' } : {}) },
           body: cuerpo ? JSON.stringify(cuerpo) : undefined,
@@ -218,107 +213,108 @@
     return { ok: false, status: 401 };
   }
 
-  function errorApi(r) {
-    if (r.status === 403) cambiarEstado('pendiente', 'Tu cuenta Kopi está pendiente de aprobación. Mientras tanto, el progreso se guarda solo en este navegador.');
-    else if (r.status === 401 && !sesion()) cambiarEstado('fuera', detalle);   // la sesión caducó (ya avisado)
-    else cambiarEstado('error', 'No se pudo conectar con Kopi. Se reintentará más tarde; tu progreso sigue guardado en este navegador.');
+  function errorApi(r, guardando = false) {
+    if (r.status === 403) {
+      cargado = false;
+      cambiarEstado('pendiente', 'Tu cuenta Kopi está pendiente de aprobación: podrás evaluarte cuando el administrador la apruebe.');
+    } else if (r.status === 401 && !sesion()) {
+      cambiarEstado('fuera', detalle);
+    } else {
+      cambiarEstado('error', guardando
+        ? 'No se pudo guardar en tu cuenta Kopi. Se reintentará en cuanto haya conexión; no cierres la página todavía.'
+        : 'No se pudo conectar con Kopi. Prueba a recargar la página.');
+    }
   }
 
-  /* ── Sincronización ────────────────────────────────────────────── */
+  /* ── Carga y guardado ──────────────────────────────────────────── */
 
-  const leerLocal = (clave) => leerJson(localStorage, SITIO.claves[clave]);
-  const esObjeto = (v) => v && typeof v === 'object' && !Array.isArray(v);
-
-  async function sincronizar() {
-    const s = sesion();
-    if (!ACTIVA || !s) return;
-    cambiarEstado('sincronizando');
-    const r = await llamarApi('GET');
-    if (!r.ok) return errorApi(r);
-
+  /** Trae de la cuenta el progreso de esta web (y el de solo lectura de otras). */
+  async function cargar() {
+    if (!ACTIVA || !sesion()) { cargado = false; cambiarEstado('fuera', detalle); return info(); }
+    cambiarEstado('cargando');
+    const r = await llamarApi('GET', SITIO.site);
+    if (!r.ok) { errorApi(r); return info(); }
     const remoto = r.datos.datos || {};
-    const sync = leerSync();
-    const primera = sync.cuenta !== s.sub;   // primera vez con esta cuenta en este navegador
-    if (primera) sync.t = {};
-    const ahora = Date.now();
-    const enviar = {};
-    let cambios = false;
-
-    for (const clave of SINCRONIZADAS) {
-      const R = remoto[clave];
-      const L = leerLocal(clave);
-      const tl = sync.t[clave] || 0;
-      if (primera && R && R.v != null && L != null) {
-        // Unión: lo remoto de base y lo local encima (si no son objetos, gana lo local).
-        const union = SITIO.unir[clave] ? SITIO.unir[clave](R.v, L)
-          : esObjeto(R.v) && esObjeto(L) ? { ...R.v, ...L } : L;
-        escribirJson(localStorage, SITIO.claves[clave], union);
-        cambios = true;
-        sync.t[clave] = ahora;
-        enviar[clave] = { v: union, t: ahora };
-      } else if (R && R.t > tl) {
-        escribirJson(localStorage, SITIO.claves[clave], R.v);
-        cambios = true;
-        sync.t[clave] = R.t;
-      } else if (L != null || tl) {
-        const t = tl || ahora;
-        sync.t[clave] = t;
-        if (!R || t > R.t) enviar[clave] = { v: L, t };
-      }
+    // Lo que aún no se ha guardado gana a lo que llega (se subirá enseguida).
+    for (const nombre of pendientes) if (memoria[nombre]) remoto[nombre] = memoria[nombre];
+    memoria = remoto;
+    const sites = [...new Set(Object.values(AJENAS).map((a) => a.site))];
+    const otros = await Promise.all(sites.map((s) => llamarApi('GET', s)));
+    ajenas = {};
+    for (const [clave, a] of Object.entries(AJENAS)) {
+      const o = otros[sites.indexOf(a.site)];
+      ajenas[clave] = o && o.ok ? ((o.datos.datos || {})[a.clave] || {}).v ?? null : null;
     }
-    sync.cuenta = s.sub;
-    guardarSync(sync);
-    if (cambios) document.dispatchEvent(new CustomEvent(SITIO.eventoSincronizado));
-
-    if (Object.keys(enviar).length) {
-      const p = await llamarApi('PUT', { datos: enviar });
-      if (!p.ok) return errorApi(p);
-    }
-    cambiarEstado('al-dia');
+    cargado = true;
+    cambiarEstado(pendientes.size ? 'guardando' : 'al-dia');
+    document.dispatchEvent(new CustomEvent(SITIO.eventoSincronizado || 'kopi:sincronizado'));
+    if (pendientes.size) programar();
+    return info();
   }
 
-  /** Sube los cambios locales (el servidor se queda, clave a clave, con lo más reciente). */
+  /** Valor de una clave de progreso (o de una ajena, de solo lectura); null si no hay o no se puede. */
+  function leer(clave) {
+    if (!cargado) return null;
+    if (clave in AJENAS) return ajenas[clave] ?? null;
+    const nombre = NOMBRE_DE.get(clave);
+    return nombre && memoria[nombre] ? memoria[nombre].v ?? null : null;
+  }
+
+  /** Guarda un valor de progreso en la cuenta. Devuelve false si no se puede (sin sesión o sin aprobar). */
+  function escribir(clave, valor) {
+    const nombre = NOMBRE_DE.get(clave);
+    if (!nombre || !puede()) return false;
+    memoria[nombre] = { v: valor ?? null, t: Date.now() };
+    pendientes.add(nombre);
+    if (estado !== 'error') cambiarEstado('guardando');
+    programar();
+    return true;
+  }
+
+  function programar() {
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => subir(), 800);
+  }
+
   async function subir({ keepalive = false } = {}) {
     clearTimeout(temporizador);
     temporizador = null;
-    const s = sesion();
-    if (!ACTIVA || !s) return;
-    const sync = leerSync();
-    if (sync.cuenta !== s.sub) return sincronizar();
+    if (!pendientes.size || !puede()) return;
     const enviar = {};
-    for (const clave of SINCRONIZADAS) {
-      if (sync.t[clave]) enviar[clave] = { v: leerLocal(clave), t: sync.t[clave] };
+    for (const nombre of pendientes) enviar[nombre] = memoria[nombre];
+    const enviados = [...pendientes];
+    pendientes.clear();
+    const r = await llamarApi('PUT', SITIO.site, { datos: enviar }, { keepalive });
+    if (!r.ok) {
+      for (const n of enviados) pendientes.add(n);
+      errorApi(r, true);
+      if (r.status !== 403) temporizador = setTimeout(() => subir(), 15000);
+      return;
     }
-    if (!Object.keys(enviar).length) return;
-    const r = await llamarApi('PUT', { datos: enviar }, { keepalive });
-    if (!r.ok) return errorApi(r);
-    cambiarEstado('al-dia');
+    // El servidor devuelve el documento fusionado: si otro dispositivo guardó algo más nuevo, se adopta.
+    const fusion = r.datos.datos || {};
+    let cambios = false;
+    for (const [nombre, e] of Object.entries(fusion)) {
+      if (pendientes.has(nombre)) continue;
+      if (!memoria[nombre] || e.t > memoria[nombre].t) { memoria[nombre] = e; cambios = true; }
+    }
+    cambiarEstado(pendientes.size ? 'guardando' : 'al-dia');
+    if (cambios) document.dispatchEvent(new CustomEvent(SITIO.eventoSincronizado || 'kopi:sincronizado'));
   }
 
-  document.addEventListener(SITIO.eventoGuardado, (ev) => {
-    if (!SINCRONIZADAS.includes(ev.detail)) return;
-    const sync = leerSync();
-    sync.t[ev.detail] = Date.now();
-    guardarSync(sync);
-    if (!ACTIVA || !sesion()) return;
-    clearTimeout(temporizador);
-    temporizador = setTimeout(() => subir(), 2000);
-  });
-  // Si se cierra la página con cambios pendientes, se suben ya.
-  window.addEventListener('pagehide', () => { if (temporizador) subir({ keepalive: true }); });
-  // Al volver a la pestaña, se trae lo que se haya hecho en otro dispositivo.
+  // Al cerrar la página con cambios sin subir, se suben ya; al volver a la pestaña, se trae lo de otros dispositivos.
+  window.addEventListener('pagehide', () => { if (pendientes.size) subir({ keepalive: true }); });
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && estado !== 'sincronizando') sincronizar();
+    if (document.visibilityState === 'visible' && sesion() && !['cargando', 'guardando'].includes(estado)) cargar();
   });
 
   /* ── Salir y borrar ────────────────────────────────────────────── */
 
   async function salir() {
     const s = sesion();
-    if (temporizador) await subir();
+    if (pendientes.size) await subir();
     escribirJson(localStorage, CLAVE_SESION, null);
     if (s?.refresh) {
-      // Revoca el refresh token (best-effort) y cierra la sesión de la página de login de Cognito.
       fetch(`${CONFIG.dominio}/oauth2/revoke`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -329,34 +325,47 @@
     location.assign(`${CONFIG.dominio}/logout?${new URLSearchParams({ client_id: CONFIG.clientId, logout_uri: VUELTA })}`);
   }
 
-  /** Borra el progreso guardado en Kopi para esta web (el de este navegador se queda). */
+  /** Borra el progreso de esta web en la cuenta Kopi. */
   async function borrarRemoto() {
-    const r = await llamarApi('DELETE');
+    const r = await llamarApi('DELETE', SITIO.site);
     if (!r.ok) { errorApi(r); return false; }
-    const sync = leerSync();
-    sync.cuenta = null;   // si se vuelve a sincronizar, se une de nuevo con lo local
-    guardarSync(sync);
+    memoria = {};
+    pendientes.clear();
     cambiarEstado('al-dia', 'Progreso borrado de tu cuenta Kopi.');
+    document.dispatchEvent(new CustomEvent(SITIO.eventoSincronizado || 'kopi:sincronizado'));
     return true;
   }
 
-  /* ── Aviso en la portada (#cuenta-resumen) ─────────────────────── */
+  /* ── Avisos para la web ────────────────────────────────────────── */
 
-  function pintarResumen() {
-    const el = document.getElementById('cuenta-resumen');
-    if (!el) return;
-    el.hidden = !ACTIVA;
-    if (!ACTIVA) return;
+  /** HTML del aviso que sustituye a una evaluación cuando no se puede evaluar. `que`: «evaluarte», «guardar tu cola»… */
+  function aviso(que = 'evaluarte y guardar tu progreso') {
     const i = info();
-    const enlace = `<a href="${D.esc(VUELTA)}">${i.conectado ? 'Gestionar' : 'Entrar con Kopi'}</a>`;
-    el.innerHTML = i.conectado
-      ? (i.estado === 'pendiente'
-        ? `Tu cuenta Kopi está pendiente de aprobación: de momento el progreso se guarda solo en este navegador. ${enlace}`
-        : `Tu progreso se guarda también en tu cuenta Kopi (${D.esc(i.email)}). ${enlace}`)
-      : `Tu progreso se guarda en este navegador. Si tienes cuenta Kopi, puedes guardarlo también allí y tenerlo en cualquier dispositivo. ${enlace}`;
+    if (!i.activa) return '<div class="kopi-aviso"><p>La cuenta Kopi no está disponible ahora mismo.</p></div>';
+    if (i.conectado && i.estado === 'pendiente') {
+      return `<div class="kopi-aviso"><p><strong>Tu cuenta Kopi está pendiente de aprobación.</strong> Cuando el administrador la apruebe podrás ${esc(que)}.</p></div>`;
+    }
+    if (i.conectado && (i.estado === 'cargando' || i.estado === 'fuera')) {
+      return '<div class="kopi-aviso"><p>Cargando tu progreso de Kopi…</p></div>';
+    }
+    if (i.conectado && i.estado === 'error') {
+      return `<div class="kopi-aviso"><p>${esc(i.detalle)}</p><p><button type="button" class="btn btn-secondary btn-secundario btn-sm" data-kopi-reintentar>Reintentar</button></p></div>`;
+    }
+    return `<div class="kopi-aviso">
+        <p><strong>Para ${esc(que)} necesitas tu cuenta Kopi.</strong> El contenido es libre; el progreso y las
+          evaluaciones se guardan en tu cuenta, así lo tienes en cualquier dispositivo.</p>
+        <p><button type="button" class="btn btn-primary btn-primario btn-sm" data-kopi-entrar>Entrar con Kopi</button>
+          <a class="kopi-aviso-mas" href="${esc(VUELTA)}">Qué se guarda</a></p>
+      </div>`;
   }
 
-  /* ── Enlace en el menú (antes de "Arquitechthor") ───────────────────── */
+  // Botones de los avisos (delegación: los avisos se pintan en cualquier momento).
+  document.addEventListener('click', (ev) => {
+    if (ev.target.closest('[data-kopi-entrar]')) entrar(location.href);
+    else if (ev.target.closest('[data-kopi-reintentar]')) cargar();
+  });
+
+  /* ── Enlace en el menú (antes de "Arquitechthor") ───────────────── */
 
   function pintarMenu() {
     const links = document.querySelector('.nav-links');
@@ -367,32 +376,46 @@
       a.href = VUELTA;
       a.dataset.cuentaMenu = '';
       if (document.querySelector('[data-cuenta]')) a.setAttribute('aria-current', 'page');
-      // Si el menú tiene un submenú marcado con data-cuenta-destino (p. ej. "Mi estudio" en
-      // aws-trainer), el enlace va al final de ese submenú; si no, antes de "Arquitechthor".
+      // Si el menú tiene un submenú marcado con data-cuenta-destino (p. ej. "Mi estudio" en aws-trainer), el
+      // enlace va al final de ese submenú; si no, antes de "Arquitechthor".
       const destino = links.querySelector('[data-cuenta-destino]');
       const ultimo = links.lastElementChild;
       if (destino) {
         destino.appendChild(a);
         if (a.hasAttribute('aria-current')) destino.closest('.nav-menu')?.querySelector('.nav-menu-btn')?.classList.add('is-actual');
-      } else if (ultimo && ultimo.tagName === 'A' && /arquitechthor|sobre m/i.test(ultimo.textContent)) links.insertBefore(a, ultimo);
+      } else if (ultimo && ultimo.tagName === 'A' && /arquitechthor/i.test(ultimo.textContent)) links.insertBefore(a, ultimo);
       else links.appendChild(a);
     }
     const i = info();
-    a.textContent = i.conectado ? 'Mi cuenta' : 'Guardar progreso';
-    a.title = i.conectado
-      ? `Progreso guardado en tu cuenta Kopi${i.email ? ` (${i.email})` : ''}`
-      : 'Guarda tu progreso en tu cuenta Kopi para tenerlo en cualquier dispositivo';
+    a.textContent = i.conectado ? 'Mi cuenta' : 'Entrar';
+    a.title = i.conectado ? `Cuenta Kopi${i.email ? ` (${i.email})` : ''}` : 'Entra con tu cuenta Kopi para evaluarte y guardar tu progreso';
   }
 
-  window.SpiderCuenta = {
-    activa: ACTIVA, info, entrar, completarEntrada, sincronizar, salir, borrarRemoto,
+  /** Aviso en la portada (#cuenta-resumen), si la página lo tiene. */
+  function pintarResumen() {
+    const el = document.getElementById('cuenta-resumen');
+    if (!el || !ACTIVA) return;
+    el.hidden = false;
+    const i = info();
+    el.innerHTML = i.conectado
+      ? (i.estado === 'pendiente'
+        ? `Tu cuenta Kopi está pendiente de aprobación: podrás evaluarte cuando el administrador la apruebe. <a href="${esc(VUELTA)}">Mi cuenta</a>`
+        : `Tu progreso se guarda en tu cuenta Kopi (${esc(i.email)}). <a href="${esc(VUELTA)}">Mi cuenta</a>`)
+      : `Puedes leerlo todo sin cuenta. Para evaluarte y guardar tu progreso, <button type="button" class="btn-texto" data-kopi-entrar>entra con tu cuenta Kopi</button>.`;
+  }
+
+  const api = {
+    activa: ACTIVA, info, puede, leer, escribir, cargar, sincronizar: cargar, entrar, completarEntrada, salir, borrarRemoto,
+    aviso, listo: null,
     alCambiar(fn) { oyentes.add(fn); return () => oyentes.delete(fn); },
   };
+  window.KopiCuenta = api;
+  window.SpiderCuenta = api;   // nombre histórico (pagina-cuenta.js y webs antiguas)
 
   const pintar = () => { pintarResumen(); pintarMenu(); };
   oyentes.add(pintar);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintar);
   else pintar();
-  // En cuenta.html la sincronización la lanza la propia página (tras completar el login).
-  if (ACTIVA && sesion() && !document.querySelector('[data-cuenta]')) sincronizar();
+  // En cuenta.html la carga la lanza la propia página (tras completar el login).
+  api.listo = (ACTIVA && sesion() && !new URLSearchParams(location.search).has('code')) ? cargar() : Promise.resolve(info());
 })();
