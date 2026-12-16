@@ -34,7 +34,7 @@ MESES_VOLATIL = 6
 RAIZ_AUDIO = __import__('pathlib').Path(__file__).resolve().parent.parent
 CAMPOS = {'id', 'nombre', 'nombreEs', 'nombreCorto', 'tipo', 'padre', 'area', 'accesos', 'color', 'frase', 'estado',
           'evaluable', 'prioridad', 'volatil', 'alias', 'relacionados', 'externo', 'revisado', 'audio',
-          'certificaciones', 'sitio'}
+          'certificaciones', 'sitio', 'indice'}
 # Webs hermanas (mismo origen y mismo formato): un nodo con "sitio" tiene su ficha y sus preguntas allí.
 # En Tech Trainer, el área de IA vive en AI Trainer; en AI Trainer, los temas de Tech Trainer con los que
 # se relaciona son nodos sueltos (sin padre) con "sitio": "tech-trainer".
@@ -166,6 +166,35 @@ def revisar_glosario(por_id):
         for u in c.get('fuentes', []):
             if not str(u.get('url', '')).startswith('https://'):
                 error(f'glosario: fuente sin https en {cid}')
+
+
+def revisar_indice(n):
+    """"indice": conceptos que se tratan dentro de la ficha, para que el buscador los encuentre.
+    Cada uno es {"nombre", "ancla", "alias"?} y su ancla tiene que ser un id de la ficha."""
+    nid, indice = n['id'], n.get('indice')
+    if indice is None:
+        return
+    if not isinstance(indice, list) or not indice:
+        error(f'{nid}: indice tiene que ser una lista no vacía')
+        return
+    if n.get('estado') != 'publicado':
+        error(f'{nid}: solo un tema publicado puede tener indice')
+    sitio = SITIOS.get(n.get('sitio'), RAIZ)
+    ficha = sitio / 'temas' / f'{nid}.html'
+    ids = set(re.findall(r'\bid="([^"]+)"', ficha.read_text(encoding='utf-8'))) if ficha.exists() else None
+    nombres = set()
+    for x in indice:
+        if not isinstance(x, dict) or set(x) - {'nombre', 'ancla', 'alias'} or not x.get('nombre') or not x.get('ancla'):
+            error(f'{nid}: cada entrada de indice es {{"nombre", "ancla", "alias"?}}: {x!r}')
+            continue
+        if x['nombre'] in nombres:
+            error(f'{nid}: indice repite {x["nombre"]!r}')
+        nombres.add(x['nombre'])
+        alias = x.get('alias', [])
+        if not isinstance(alias, list) or len(alias) != len(set(alias)):
+            error(f'{nid}: los alias de {x["nombre"]!r} tienen que ser una lista sin repetidos')
+        if ids is not None and x['ancla'] not in ids:
+            error(f'{nid}: el ancla #{x["ancla"]} de {x["nombre"]!r} no existe en su ficha')
 
 
 def revisar_sitio(n, por_id, paginas, preguntas_por_tema, hermanas):
@@ -301,6 +330,7 @@ def revisar():
             if repetidas:
                 error(f'{nid}: la frase repite palabras del nombre o del id: {sorted(repetidas)}')
 
+        revisar_indice(n)
         for campo in ('accesos', 'relacionados', 'alias'):
             valor = n.get(campo, [])
             if not isinstance(valor, list) or len(valor) != len(set(valor)):

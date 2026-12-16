@@ -7110,7 +7110,7 @@
     "evaluable": true,
     "prioridad": 2,
     "volatil": true,
-    "revisado": "2026-11-03",
+    "revisado": "2026-12-16",
     "alias": [
       "ML"
     ],
@@ -7118,6 +7118,101 @@
       "aws-machine-learning"
     ],
     "audio": true,
+    "indice": [
+      {
+        "nombre": "Aprendizaje supervisado",
+        "ancla": "supervisado",
+        "alias": [
+          "Supervised learning",
+          "Datos etiquetados"
+        ]
+      },
+      {
+        "nombre": "Aprendizaje no supervisado",
+        "ancla": "no-supervisado",
+        "alias": [
+          "Unsupervised learning",
+          "Detección de anomalías",
+          "Reducción de dimensionalidad",
+          "PCA"
+        ]
+      },
+      {
+        "nombre": "Aprendizaje por refuerzo",
+        "ancla": "refuerzo",
+        "alias": [
+          "Reinforcement learning",
+          "Recompensa",
+          "Política",
+          "Reward hacking"
+        ]
+      },
+      {
+        "nombre": "Clustering (agrupamiento)",
+        "ancla": "clustering",
+        "alias": [
+          "Agrupamiento",
+          "K-means",
+          "KMeans",
+          "K-medias",
+          "DBSCAN",
+          "Método del codo",
+          "Coeficiente de silueta",
+          "Segmentación de clientes"
+        ]
+      },
+      {
+        "nombre": "Regresión y clasificación",
+        "ancla": "regresion",
+        "alias": [
+          "Regression",
+          "Regresión lineal",
+          "Clasificación",
+          "Classification"
+        ]
+      },
+      {
+        "nombre": "Sesgo y varianza",
+        "ancla": "sesgo-varianza",
+        "alias": [
+          "Bias",
+          "Variance",
+          "Sobreajuste",
+          "Overfitting",
+          "Subajuste",
+          "Underfitting"
+        ]
+      },
+      {
+        "nombre": "Pipeline y ciclo de vida del modelo",
+        "ancla": "ciclo",
+        "alias": [
+          "Pipeline de ML",
+          "ML pipeline",
+          "Ciclo de vida",
+          "Lifecycle",
+          "MLOps",
+          "Deriva de datos",
+          "Data drift",
+          "Concept drift",
+          "Feature store",
+          "Ingeniería de características",
+          "Feature engineering",
+          "Registro de modelos"
+        ]
+      },
+      {
+        "nombre": "Parámetros, hiperparámetros y pérdida",
+        "ancla": "conceptos",
+        "alias": [
+          "Hiperparámetros",
+          "Hyperparameters",
+          "Función de pérdida",
+          "Loss function",
+          "Entrenamiento e inferencia"
+        ]
+      }
+    ],
     "sitio": "ai-trainer"
   },
   {
@@ -7137,6 +7232,43 @@
       "DL"
     ],
     "audio": true,
+    "indice": [
+      {
+        "nombre": "Redes neuronales",
+        "ancla": "conceptos",
+        "alias": [
+          "Neural networks",
+          "Neurona artificial",
+          "Función de activación",
+          "Retropropagación",
+          "Backpropagation",
+          "Descenso de gradiente"
+        ]
+      },
+      {
+        "nombre": "CNN y RNN",
+        "ancla": "arquitecturas",
+        "alias": [
+          "Redes convolucionales",
+          "Redes recurrentes",
+          "Arquitecturas de red"
+        ]
+      },
+      {
+        "nombre": "Transformer y autoatención",
+        "ancla": "transformer",
+        "alias": [
+          "Transformers",
+          "Self-attention",
+          "Autoatención",
+          "Atención multicabeza",
+          "Encoder",
+          "Decoder",
+          "BERT",
+          "GPT"
+        ]
+      }
+    ],
     "sitio": "ai-trainer"
   },
   {
@@ -7171,6 +7303,18 @@
     "revisado": "2026-11-13",
     "alias": [
       "LLM"
+    ],
+    "indice": [
+      {
+        "nombre": "NLP: procesamiento del lenguaje natural",
+        "ancla": "nlp",
+        "alias": [
+          "NLP",
+          "PLN",
+          "Natural language processing",
+          "Procesamiento del lenguaje natural"
+        ]
+      }
     ],
     "sitio": "ai-trainer"
   },
@@ -7450,7 +7594,7 @@
     "relacionados": [
       "rag"
     ],
-    "revisado": "2026-11-20",
+    "revisado": "2026-12-16",
     "alias": [
       "Ajuste fino",
       "Instruction tuning",
@@ -7458,6 +7602,31 @@
       "LoRA",
       "PEFT",
       "Preentrenamiento continuo"
+    ],
+    "indice": [
+      {
+        "nombre": "RLHF: ajuste con preferencias humanas",
+        "ancla": "rlhf",
+        "alias": [
+          "RLHF",
+          "Reinforcement learning from human feedback",
+          "Modelo de recompensa",
+          "Reward model",
+          "DPO",
+          "RLAIF",
+          "Constitutional AI"
+        ]
+      },
+      {
+        "nombre": "Formas de ajustar un modelo",
+        "ancla": "tipos",
+        "alias": [
+          "Instruction tuning",
+          "Destilación",
+          "Preentrenamiento continuo",
+          "Adaptación a un dominio"
+        ]
+      }
     ],
     "sitio": "ai-trainer"
   },
@@ -7478,7 +7647,7 @@
       "model-selection",
       "rag"
     ],
-    "revisado": "2026-11-20",
+    "revisado": "2026-12-16",
     "alias": [
       "Accuracy",
       "Precision",
@@ -7488,7 +7657,75 @@
       "BLEU",
       "BERTScore",
       "LLM-as-a-judge",
-      "Matriz de confusión"
+      "Matriz de confusión",
+      "Evaluación de modelos",
+      "Métricas"
+    ],
+    "indice": [
+      {
+        "nombre": "Matriz de confusión",
+        "ancla": "clasificacion",
+        "alias": [
+          "Confusion matrix",
+          "Verdaderos positivos",
+          "Falsos positivos",
+          "Falsos negativos"
+        ]
+      },
+      {
+        "nombre": "Exactitud, precisión, exhaustividad y F1",
+        "ancla": "clasificacion",
+        "alias": [
+          "Accuracy",
+          "Precision",
+          "Recall",
+          "Sensibilidad",
+          "F1 score",
+          "Métricas de clasificación"
+        ]
+      },
+      {
+        "nombre": "Curva ROC y AUC",
+        "ancla": "roc-auc",
+        "alias": [
+          "AUC-ROC",
+          "ROC-AUC",
+          "ROC",
+          "AUC",
+          "Umbral de decisión",
+          "Threshold",
+          "Área bajo la curva"
+        ]
+      },
+      {
+        "nombre": "Métricas de regresión",
+        "ancla": "regresion",
+        "alias": [
+          "MAE",
+          "RMSE",
+          "R²",
+          "Error cuadrático medio"
+        ]
+      },
+      {
+        "nombre": "Métricas de IA generativa",
+        "ancla": "generativa",
+        "alias": [
+          "ROUGE",
+          "BLEU",
+          "BERTScore",
+          "LLM como juez",
+          "Benchmarks",
+          "Evaluación humana"
+        ]
+      },
+      {
+        "nombre": "Métricas de negocio",
+        "ancla": "negocio",
+        "alias": [
+          "ROI"
+        ]
+      }
     ],
     "sitio": "ai-trainer"
   },
@@ -7949,7 +8186,19 @@
     "alias": [
       "Evaluaciones",
       "Golden dataset",
-      "LLM como juez"
+      "LLM como juez",
+      "Evaluación de modelos"
+    ],
+    "indice": [
+      {
+        "nombre": "Tipos de comprobación",
+        "ancla": "conceptos",
+        "alias": [
+          "Evaluación de modelos",
+          "LLM como juez",
+          "Revisión humana"
+        ]
+      }
     ],
     "sitio": "ai-trainer"
   },

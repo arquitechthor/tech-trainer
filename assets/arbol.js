@@ -40,8 +40,22 @@
   }
 
   /**
-   * Busca en nombre, nombre en español, alias y frase. Devuelve los nodos ordenados: primero los
-   * que coinciden en el nombre o un alias (y, dentro de ellos, los que empiezan por el texto).
+   * Entradas del "indice" de un nodo (conceptos tratados dentro de su ficha, con el ancla de su
+   * sección) cuyo nombre o alias contienen el texto. Así el buscador encuentra "curva ROC" o
+   * "clustering" aunque no sean temas por sí mismos.
+   */
+  function enIndice(n, texto) {
+    // Por comienzo de palabra: "roc" encuentra "curva ROC" pero no "procesamiento".
+    const palabras = (s) => ` ${normalizar(s).replace(/[^a-z0-9²]+/g, ' ').trim()}`;
+    const q = palabras(texto);
+    if (!q.trim() || !n.indice) return [];
+    return n.indice.filter((x) => [x.nombre, ...(x.alias || [])].some((s) => palabras(s).includes(q)));
+  }
+
+  /**
+   * Busca en nombre, nombre en español, alias, conceptos del índice y frase. Devuelve los nodos
+   * ordenados: primero los que coinciden en el nombre o un alias (y, dentro de ellos, los que empiezan
+   * por el texto), después los que tratan el concepto dentro de la ficha y por último por la frase.
    */
   function buscar(datos, texto, limite = Infinity) {
     const q = normalizar(texto).trim();
@@ -53,6 +67,7 @@
       let puntos = 0;
       if (nombres.some((x) => x.startsWith(q))) puntos = 3;
       else if (nombres.some((x) => x.includes(q))) puntos = 2;
+      else if (enIndice(n, q).length) puntos = 1.5;
       else if (normalizar(n.frase).includes(q)) puntos = 1;
       if (puntos) resultados.push({ n, puntos });
     }
@@ -71,5 +86,5 @@
     return { media, marcados: marcados.length, total: temas.length };
   }
 
-  window.SpiderArbol = { ancestros, ruta, area, tieneHijos, accesosDe, normalizar, buscar, nivelMedio };
+  window.SpiderArbol = { ancestros, ruta, area, tieneHijos, accesosDe, normalizar, enIndice, buscar, nivelMedio };
 })();
