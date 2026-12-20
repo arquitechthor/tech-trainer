@@ -30,7 +30,7 @@ memory (`GET /study/{site}/progress`) and saves every change straight to it (`PU
 (discarded on purpose). Only device preferences (voice, map view, game settings…) stay in `localStorage`.
 
 - `assets/cuenta.js` and `assets/pagina-cuenta.js` are **identical in every study site** (aws-trainer, tech-trainer,
-  ai-trainer, english-trainer, italian-trainer): never edit them in one repo only. A site only declares
+  ai-trainer, english-trainer, italian-trainer, gym-trainer, personal-trainer): never edit them in one repo only. A site only declares
   `window.KOPI_SITIO` (`site` id in the API, `nombre`, `claves` = API name → key the site asks for, optional `ajenas`
   read-only keys of another site, `clavesAntiguas` to delete, `eventoSincronizado`) **before** loading `cuenta.js`.
 - API of `window.KopiCuenta` (alias `SpiderCuenta`): `listo` (promise: progress loaded or no session), `puede()`,
