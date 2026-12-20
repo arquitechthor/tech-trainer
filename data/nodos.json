@@ -7316,6 +7316,9 @@
         ]
       }
     ],
+    "relacionados": [
+      "inference-vs-training"
+    ],
     "sitio": "ai-trainer"
   },
   {
@@ -7360,7 +7363,8 @@
       "reasoning-models",
       "hallucinations",
       "structured-outputs",
-      "evals"
+      "evals",
+      "inference-vs-training"
     ],
     "alias": [
       "Temperatura",
@@ -7376,10 +7380,42 @@
     "tipo": "tema",
     "padre": "llms",
     "area": "ai",
-    "estado": "pendiente",
+    "estado": "publicado",
     "evaluable": true,
     "prioridad": 2,
     "volatil": true,
+    "frase": "Entrenar ajusta los pesos del modelo; inferir los usa para responder a cada petición.",
+    "revisado": "2026-12-20",
+    "nombreEs": "Inferencia frente a entrenamiento",
+    "alias": [
+      "Inferencia",
+      "Entrenamiento",
+      "Training",
+      "Inference",
+      "Inferencia por lotes",
+      "Provisioned Throughput"
+    ],
+    "relacionados": [
+      "fine-tuning",
+      "llms",
+      "sampling-parameters",
+      "model-selection"
+    ],
+    "indice": [
+      {
+        "nombre": "Opciones de inferencia en SageMaker AI",
+        "ancla": "opciones-aws",
+        "alias": [
+          "Serverless Inference",
+          "Batch Transform",
+          "Asynchronous Inference"
+        ]
+      },
+      {
+        "nombre": "Coste de la inferencia",
+        "ancla": "costes"
+      }
+    ],
     "sitio": "ai-trainer"
   },
   {
@@ -7397,7 +7433,8 @@
     "relacionados": [
       "sampling-parameters",
       "responsible-ai",
-      "rag"
+      "rag",
+      "guardrails"
     ],
     "revisado": "2026-11-20",
     "alias": [
@@ -7422,7 +7459,8 @@
     "relacionados": [
       "model-evaluation-metrics",
       "reasoning-models",
-      "llm-cost-latency"
+      "llm-cost-latency",
+      "inference-vs-training"
     ],
     "revisado": "2026-11-20",
     "alias": [
@@ -7486,7 +7524,8 @@
     "prioridad": 2,
     "volatil": true,
     "relacionados": [
-      "prompt-engineering"
+      "prompt-engineering",
+      "prompt-injection"
     ],
     "sitio": "ai-trainer"
   },
@@ -7531,7 +7570,8 @@
       "spring-ai",
       "model-evaluation-metrics",
       "hallucinations",
-      "embeddings"
+      "embeddings",
+      "vector-databases"
     ],
     "revisado": "2026-11-20",
     "alias": [
@@ -7550,6 +7590,9 @@
     "evaluable": true,
     "prioridad": 2,
     "volatil": true,
+    "relacionados": [
+      "embeddings"
+    ],
     "sitio": "ai-trainer"
   },
   {
@@ -7563,7 +7606,8 @@
     "prioridad": 2,
     "volatil": true,
     "relacionados": [
-      "embeddings"
+      "embeddings",
+      "vector-databases"
     ],
     "sitio": "ai-trainer"
   },
@@ -7592,7 +7636,8 @@
     "prioridad": 2,
     "volatil": true,
     "relacionados": [
-      "rag"
+      "rag",
+      "inference-vs-training"
     ],
     "revisado": "2026-12-16",
     "alias": [
@@ -8020,14 +8065,35 @@
     "tipo": "tema",
     "padre": "ai-integration",
     "area": "ai",
-    "estado": "pendiente",
+    "estado": "publicado",
     "evaluable": true,
     "prioridad": 2,
     "volatil": true,
     "relacionados": [
       "semantic-hybrid-search",
       "vector-databases",
-      "rag"
+      "rag",
+      "chunking"
+    ],
+    "frase": "Vectores de números que representan el significado: textos parecidos quedan cerca.",
+    "revisado": "2026-12-20",
+    "nombreEs": "Embeddings (vectores de significado)",
+    "alias": [
+      "Embedding",
+      "Vectores",
+      "Representación vectorial",
+      "Similitud coseno",
+      "Titan Embeddings"
+    ],
+    "indice": [
+      {
+        "nombre": "Similitud coseno",
+        "ancla": "similitud",
+        "alias": [
+          "Distancia coseno",
+          "Producto escalar"
+        ]
+      }
     ],
     "sitio": "ai-trainer"
   },
@@ -8037,12 +8103,47 @@
     "tipo": "tema",
     "padre": "ai-integration",
     "area": "ai",
-    "estado": "pendiente",
+    "estado": "publicado",
     "evaluable": true,
     "prioridad": 2,
     "volatil": true,
     "relacionados": [
-      "embeddings"
+      "embeddings",
+      "pgvector",
+      "rag",
+      "semantic-hybrid-search"
+    ],
+    "frase": "Almacenes que guardan vectores y encuentran al instante los más parecidos a una consulta.",
+    "revisado": "2026-12-20",
+    "nombreEs": "Bases de datos vectoriales",
+    "alias": [
+      "Base de datos vectorial",
+      "Vector store",
+      "Almacén vectorial",
+      "Búsqueda vectorial",
+      "ANN",
+      "HNSW",
+      "OpenSearch",
+      "pgvector"
+    ],
+    "indice": [
+      {
+        "nombre": "Búsqueda aproximada (ANN)",
+        "ancla": "busqueda",
+        "alias": [
+          "k vecinos más cercanos",
+          "k-NN",
+          "HNSW"
+        ]
+      },
+      {
+        "nombre": "Almacenes vectoriales en AWS",
+        "ancla": "en-aws",
+        "alias": [
+          "OpenSearch Serverless",
+          "Aurora pgvector"
+        ]
+      }
     ],
     "sitio": "ai-trainer"
   },
@@ -8057,6 +8158,7 @@
     "prioridad": 2,
     "volatil": true,
     "relacionados": [
+      "vector-databases",
       "postgresql"
     ],
     "sitio": "ai-trainer"
@@ -8250,12 +8352,40 @@
     "tipo": "tema",
     "padre": "ai-security-governance",
     "area": "ai",
-    "estado": "pendiente",
+    "estado": "publicado",
     "evaluable": true,
     "prioridad": 2,
     "volatil": true,
     "relacionados": [
-      "prompt-engineering"
+      "prompt-engineering",
+      "guardrails",
+      "owasp-llm-top-10",
+      "least-privilege-agents",
+      "system-prompt",
+      "sensitive-data-leakage"
+    ],
+    "frase": "Instrucciones maliciosas escondidas en la entrada que secuestran lo que hace el modelo.",
+    "revisado": "2026-12-20",
+    "nombreEs": "Inyección de prompts",
+    "alias": [
+      "Prompt injection",
+      "Inyección indirecta",
+      "Jailbreak",
+      "Prompt leaking",
+      "Fuga del prompt de sistema"
+    ],
+    "indice": [
+      {
+        "nombre": "Inyección indirecta",
+        "ancla": "tipos",
+        "alias": [
+          "Inyección directa"
+        ]
+      },
+      {
+        "nombre": "Jailbreak",
+        "ancla": "jailbreak"
+      }
     ],
     "sitio": "ai-trainer"
   },
@@ -8265,12 +8395,37 @@
     "tipo": "tema",
     "padre": "ai-security-governance",
     "area": "ai",
-    "estado": "pendiente",
+    "estado": "publicado",
     "evaluable": true,
     "prioridad": 2,
     "volatil": true,
     "relacionados": [
+      "prompt-injection",
+      "sensitive-data-leakage",
+      "guardrails",
       "owasp-top-10"
+    ],
+    "frase": "La lista de los diez riesgos de seguridad más críticos de las aplicaciones con LLM.",
+    "revisado": "2026-12-20",
+    "nombreEs": "OWASP Top 10 para LLM",
+    "alias": [
+      "OWASP LLM",
+      "Top 10 LLM",
+      "Excessive Agency",
+      "Agencia excesiva",
+      "Data poisoning",
+      "Envenenamiento de datos"
+    ],
+    "indice": [
+      {
+        "nombre": "Agencia excesiva",
+        "ancla": "lista",
+        "alias": [
+          "Excessive Agency",
+          "Envenenamiento de datos",
+          "Consumo sin límites"
+        ]
+      }
     ],
     "sitio": "ai-trainer"
   },
@@ -8280,10 +8435,36 @@
     "tipo": "tema",
     "padre": "ai-security-governance",
     "area": "ai",
-    "estado": "pendiente",
+    "estado": "publicado",
     "evaluable": true,
     "prioridad": 2,
     "volatil": true,
+    "frase": "Cuando un sistema de IA revela datos personales o confidenciales que no debería mostrar.",
+    "revisado": "2026-12-20",
+    "nombreEs": "Fuga de datos sensibles",
+    "alias": [
+      "Fuga de datos",
+      "Datos personales",
+      "PII",
+      "Sensitive Information Disclosure",
+      "Privacidad"
+    ],
+    "relacionados": [
+      "guardrails",
+      "prompt-injection",
+      "responsible-ai",
+      "owasp-llm-top-10"
+    ],
+    "indice": [
+      {
+        "nombre": "Protección de datos en AWS",
+        "ancla": "en-aws",
+        "alias": [
+          "Amazon Macie",
+          "Amazon Comprehend PII"
+        ]
+      }
+    ],
     "sitio": "ai-trainer"
   },
   {
@@ -8297,6 +8478,7 @@
     "prioridad": 2,
     "volatil": true,
     "relacionados": [
+      "prompt-injection",
       "authorization"
     ],
     "sitio": "ai-trainer"
@@ -8307,12 +8489,46 @@
     "tipo": "tema",
     "padre": "ai-security-governance",
     "area": "ai",
-    "estado": "pendiente",
+    "estado": "publicado",
     "evaluable": true,
     "prioridad": 2,
     "volatil": true,
     "relacionados": [
-      "responsible-ai"
+      "responsible-ai",
+      "prompt-injection",
+      "sensitive-data-leakage",
+      "hallucinations",
+      "owasp-llm-top-10",
+      "eu-ai-act"
+    ],
+    "frase": "Controles que revisan entradas y salidas de un modelo y bloquean lo que no debe pasar.",
+    "revisado": "2026-12-20",
+    "nombreEs": "Guardrails (barreras de protección)",
+    "alias": [
+      "Barreras de protección",
+      "Bedrock Guardrails",
+      "Filtros de contenido",
+      "Temas denegados",
+      "Grounding check"
+    ],
+    "indice": [
+      {
+        "nombre": "Políticas de Amazon Bedrock Guardrails",
+        "ancla": "bedrock",
+        "alias": [
+          "Filtros de contenido",
+          "Temas denegados",
+          "Filtros de palabras"
+        ]
+      },
+      {
+        "nombre": "Comprobación de fundamentación",
+        "ancla": "fundamentacion",
+        "alias": [
+          "Contextual grounding check",
+          "Grounding"
+        ]
+      }
     ],
     "sitio": "ai-trainer"
   },
@@ -8331,7 +8547,8 @@
     "relacionados": [
       "guardrails",
       "eu-ai-act",
-      "hallucinations"
+      "hallucinations",
+      "sensitive-data-leakage"
     ],
     "revisado": "2026-11-20",
     "alias": [
@@ -8350,15 +8567,44 @@
     "tipo": "tema",
     "padre": "ai-security-governance",
     "area": "ai",
-    "estado": "pendiente",
+    "estado": "publicado",
     "evaluable": true,
     "prioridad": 2,
     "volatil": true,
     "alias": [
-      "Reglamento europeo de IA"
+      "Reglamento europeo de IA",
+      "Ley de IA",
+      "AI Act",
+      "Reglamento (UE) 2024/1689",
+      "Alto riesgo",
+      "Gobernanza de IA"
     ],
     "relacionados": [
-      "responsible-ai"
+      "responsible-ai",
+      "guardrails"
+    ],
+    "frase": "La ley de la UE que clasifica los sistemas de IA por su riesgo y fija obligaciones.",
+    "revisado": "2026-12-20",
+    "nombreEs": "Reglamento europeo de IA",
+    "indice": [
+      {
+        "nombre": "Niveles de riesgo",
+        "ancla": "riesgos",
+        "alias": [
+          "Riesgo inaceptable",
+          "Alto riesgo",
+          "Riesgo limitado"
+        ]
+      },
+      {
+        "nombre": "Gobernanza y cumplimiento en AWS",
+        "ancla": "en-aws",
+        "alias": [
+          "AWS Artifact",
+          "AWS Audit Manager",
+          "AI Service Cards"
+        ]
+      }
     ],
     "sitio": "ai-trainer"
   }
