@@ -178,6 +178,9 @@ Every page shares the same `<nav>` and footer as `kopi-web`, `aws-trainer` and
 first, "Arquitechthor" last, no call-to-action button, active link via `aria-current`, and the footer
 ends with `.footer-sitios` (Kopi Tools · AWS Trainer · Tech Trainer · AI Trainer · English Trainer · Italian Trainer · Kopi Chess · Prompt Quest · Arquitechthor). Copy the `<nav>` and
 `<footer>` from an existing page when creating a new one.
+"Trainers" dropdown (`.nav-menu`, opened by `assets/nav.js`) just before "Arquitechthor" on every page, with
+links to the other six trainers in footer order; when a trainer is added or renamed, update it in all seven
+repos.
 
 ## Commands
 
